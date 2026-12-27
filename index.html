@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2233">
+<title>KHANEX Equipment Pvt. Ltd. · Commercial Bakery Machines</title>
+<meta name="description" content="Planetary and spiral mixers, deck and rotary ovens, dough sheeters, dividers, slicers and proofers for bakeries, hotels and cloud kitchens. Get the best price on WhatsApp.">
+<!--
+  DEMO CONTENT TO CONFIRM WITH CLIENT: product list + specs (typical values), product photos,
+  full street address (area: Sakinaka, Andheri East, Mumbai), email (TechFami demo), service claims (installation, warranty, delivery).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+  /* "Flame & Steel": steel navy + flame orange + stainless grey */
+  @theme {
+    --font-display: "Unbounded", system-ui, sans-serif;
+    --font-sans: "Instrument Sans", system-ui, sans-serif;
+    --color-steel: #0f2233;
+    --color-steel-2: #18324a;
+    --color-flame: #f26b1d;
+    --color-flame-dark: #d9560c;
+    --color-tint: #fff4ec;
+    --color-mist: #eef2f5;
+    --color-line: #dde3ea;
+    --color-ink: #0f1c2a;
+    --color-wa: #1fa855;
+  }
+</style>
+<style>
+  /* Only custom CSS: safe-area padding, sheet animation, scrollbar hide, reveal, glow, reduced motion */
+  .pb-safe{padding-bottom:max(.6rem,env(safe-area-inset-bottom))}
+  .no-bar{scrollbar-width:none}.no-bar::-webkit-scrollbar{display:none}
+  .sheet{transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+  .sheet.open{transform:none}
+  @media (min-width:768px){.sheet{transform:translateY(16px) scale(.98);opacity:0;transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .2s}.sheet.open{transform:none;opacity:1}}
+  .drawer{transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+  @media (min-width:768px){.drawer{transform:translateX(100%)}}
+  .drawer.open{transform:none}
+  .menu-drawer{transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}.menu-drawer.open{transform:none}
+  .scrim{opacity:0;pointer-events:none;transition:opacity .25s}.scrim.open{opacity:1;pointer-events:auto}
+  /* reviews: endless right-to-left slide, pauses on hover/touch */
+  .rev-track{animation:revSlide 32s linear infinite}
+  .rev-track.paused,#revViewport:hover .rev-track{animation-play-state:paused}
+  @keyframes revSlide{to{transform:translateX(calc(-50% - .5rem))}}
+  @media (prefers-reduced-motion:reduce){.rev-track{animation:none}#revViewport{overflow-x:auto}}
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}.reveal.in{opacity:1;transform:none}
+  .fab-glow{animation:fabGlow 2.4s ease-out infinite}.fab-glow-delay{animation-delay:1.2s}
+  @keyframes fabGlow{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(1.7);opacity:0}}
+  .bump{animation:bump .4s ease}@keyframes bump{40%{transform:scale(1.35)}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body class="bg-mist text-ink font-sans antialiased pb-20 lg:pb-0">
+
+<!-- ============ DEMO: COLOUR STYLE PICKER (remove after the client chooses) ============ -->
+<div id="themeBar" class="bg-white border-b border-line text-[13px]">
+  <div class="mx-auto max-w-7xl px-4 md:px-6 py-2 flex items-center gap-3">
+    <span class="shrink-0 hidden sm:inline-flex items-center gap-1.5 font-semibold text-ink/70"><i data-lucide="palette" class="w-4 h-4 text-flame"></i>Choose colour style:</span>
+    <span class="shrink-0 sm:hidden"><i data-lucide="palette" class="w-4 h-4 text-flame"></i></span>
+    <div id="themeOptions" class="no-bar flex-1 flex gap-2 overflow-x-auto" role="radiogroup" aria-label="Colour style"></div>
+    <button id="themeHide" class="shrink-0 grid place-items-center w-7 h-7 rounded-full hover:bg-mist text-ink/50" aria-label="Hide colour picker"><i data-lucide="x" class="w-4 h-4"></i></button>
+  </div>
+</div>
+
+<!-- ============ TOP BAR (desktop) ============ -->
+<div class="hidden md:block bg-steel text-white/75 text-[13px]">
+  <div class="mx-auto max-w-7xl px-6 h-9 flex items-center justify-between">
+    <span class="flex items-center gap-2"><i data-lucide="truck" class="w-3.5 h-3.5 text-flame"></i>Mumbai based · Delivery & installation across India</span>
+    <span class="flex items-center gap-6">
+      <a href="mailto:info@techfami.com" class="flex items-center gap-1.5 hover:text-white"><i data-lucide="mail" class="w-3.5 h-3.5 text-flame"></i>info@techfami.com</a>
+      <a href="tel:+918887170711" class="flex items-center gap-1.5 hover:text-white"><i data-lucide="phone" class="w-3.5 h-3.5 text-flame"></i>+91 88871 70711</a>
+    </span>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header id="top" class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-line">
+  <div class="mx-auto max-w-7xl px-4 md:px-6 h-16 md:h-[72px] flex items-center justify-between gap-4">
+    <a href="#" class="flex items-center gap-2.5 min-w-0" aria-label="KHANEX Equipment home">
+      <span class="grid place-items-center shrink-0 w-10 h-10 rounded-xl bg-steel text-flame font-display font-bold text-lg">K</span>
+      <span class="min-w-0 leading-none">
+        <span class="block font-display font-bold text-[17px] md:text-lg tracking-tight text-steel">KHANEX</span>
+        <span class="block text-[10px] md:text-[11px] font-semibold uppercase tracking-[.14em] text-ink/50 mt-1 truncate">Equipment Pvt. Ltd.</span>
+      </span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-7 text-[15px] font-medium" aria-label="Main">
+      <a href="#categories" class="hover:text-flame transition-colors">Categories</a>
+      <a href="#products" class="hover:text-flame transition-colors">All products</a>
+      <a href="#about" class="hover:text-flame transition-colors">About</a>
+      <a href="#reviews" class="hover:text-flame transition-colors">Reviews</a>
+      <a href="#contact" class="hover:text-flame transition-colors">Contact</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <button data-open-search class="grid place-items-center w-10 h-10 rounded-xl hover:bg-mist transition-colors" aria-label="Search products"><i data-lucide="search" class="w-5 h-5"></i></button>
+      <a href="tel:+918887170711" class="md:hidden grid place-items-center w-10 h-10 rounded-xl bg-tint text-flame" aria-label="Call +91 88871 70711"><i data-lucide="phone" class="w-5 h-5"></i></a>
+      <button data-open-quote class="hidden md:inline-flex relative items-center gap-2 rounded-xl border border-line px-4 py-2.5 font-semibold text-sm hover:border-steel transition-colors">
+        <i data-lucide="clipboard-list" class="w-4 h-4"></i>Quote list
+        <span data-quote-count class="hidden absolute -top-2 -right-2 min-w-5 h-5 px-1 rounded-full bg-flame text-white text-[11px] font-bold grid place-items-center">0</span>
+      </button>
+      <a href="#contact" class="hidden md:inline-flex items-center gap-2 rounded-xl bg-flame text-white px-5 py-2.5 font-semibold text-sm hover:bg-flame-dark active:scale-95 transition">Get best price</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO: simple, centred, search-first ============ -->
+<section class="relative bg-white border-b border-line overflow-hidden">
+  <div class="pointer-events-none absolute left-1/2 -top-40 -translate-x-1/2 w-[720px] h-[420px] rounded-full bg-tint blur-3xl opacity-80"></div>
+  <div class="relative mx-auto max-w-3xl px-5 pt-10 pb-10 md:pt-24 md:pb-20 text-center reveal">
+    <p class="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-semibold text-ink/70"><span class="w-1.5 h-1.5 rounded-full bg-flame"></span>Commercial bakery equipment · Mumbai</p>
+    <h1 class="font-display font-bold text-steel text-[32px] leading-[1.1] sm:text-5xl md:text-6xl md:leading-[1.05] tracking-tight mt-5">Machines that keep your <span class="text-flame">bakery</span> running.</h1>
+    <p class="mt-4 md:mt-5 text-ink/60 text-[15px] md:text-lg max-w-lg mx-auto">Mixers, ovens, sheeters and more, with installation and service.</p>
+
+    <form id="heroSearch" class="mt-7 md:mt-9 mx-auto max-w-xl flex items-center gap-2 rounded-full bg-white border border-line p-1.5 pl-5 shadow-[0_18px_40px_-24px_rgba(15,34,51,.45)] focus-within:border-flame focus-within:ring-4 focus-within:ring-flame/15 transition" role="search">
+      <i data-lucide="search" class="w-5 h-5 text-ink/35 shrink-0"></i>
+      <input id="heroInput" type="search" placeholder="Search machines…" class="flex-1 min-w-0 bg-transparent py-2.5 md:py-3 focus:outline-none placeholder:text-ink/40" aria-label="Search products">
+      <button class="shrink-0 rounded-full bg-flame text-white px-5 md:px-7 py-3 font-semibold hover:bg-flame-dark active:scale-95 transition">Search</button>
+    </form>
+
+    <p class="mt-4 text-sm text-ink/50">Popular:
+      <button data-quick="spiral" class="font-medium text-ink/75 hover:text-flame underline-offset-4 hover:underline">Spiral mixer</button><span class="mx-1.5 text-ink/25">·</span><button data-quick="deck-gas" class="font-medium text-ink/75 hover:text-flame underline-offset-4 hover:underline">Gas oven</button><span class="mx-1.5 text-ink/25">·</span><button data-quick="sheeter" class="font-medium text-ink/75 hover:text-flame underline-offset-4 hover:underline">Dough sheeter</button>
+    </p>
+
+    <div class="mt-8 md:mt-12 inline-flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-ink/60">
+      <span class="inline-flex items-center gap-2"><i data-lucide="package" class="w-4 h-4 text-flame"></i><b id="statProducts" class="text-ink">0</b> machines</span>
+      <span class="inline-flex items-center gap-2"><i data-lucide="layout-grid" class="w-4 h-4 text-flame"></i><b id="statCats" class="text-ink">0</b> categories</span>
+      <span class="inline-flex items-center gap-2"><i data-lucide="wrench" class="w-4 h-4 text-flame"></i>Installation & service</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATEGORIES ============ -->
+<section id="categories" class="py-10 md:py-16 scroll-mt-20">
+  <div class="mx-auto max-w-7xl px-4 md:px-6">
+    <div class="flex items-end justify-between gap-4">
+      <h2 class="font-display font-bold text-xl md:text-3xl tracking-tight text-steel">Shop by category</h2>
+      <a href="#products" class="text-sm font-semibold text-flame whitespace-nowrap">View all →</a>
+    </div>
+    <div id="catGrid" class="no-bar mt-5 md:mt-10 -mx-4 px-4 flex gap-3 overflow-x-auto snap-x snap-mandatory [mask-image:linear-gradient(to_right,#000_82%,transparent)] md:[mask-image:none] md:mx-0 md:px-0 md:grid md:grid-cols-6 md:gap-y-10 md:gap-x-6 md:overflow-visible"></div>
+  </div>
+</section>
+
+<!-- ============ CATALOGUE ============ -->
+<section id="products" class="pb-14 md:pb-20 scroll-mt-16">
+  <div class="mx-auto max-w-7xl px-4 md:px-6">
+    <div class="flex items-end justify-between gap-4">
+      <h2 class="font-display font-bold text-xl md:text-3xl tracking-tight text-steel">All products</h2>
+      <p class="text-sm text-ink/55"><b id="resultCount" class="text-ink">0</b> machines</p>
+    </div>
+
+    <!-- sticky filter bar -->
+    <div class="sticky top-16 md:top-[72px] z-30 -mx-4 md:mx-0 mt-4 px-4 md:px-0 py-3 bg-mist/95 backdrop-blur">
+      <div class="flex items-center gap-2 rounded-2xl bg-white border border-line px-3 focus-within:border-flame focus-within:ring-4 focus-within:ring-flame/15 transition">
+        <i data-lucide="search" class="w-5 h-5 text-ink/40 shrink-0"></i>
+        <input id="searchInput" type="search" placeholder="Search by name, size or type" class="flex-1 min-w-0 bg-transparent py-3 focus:outline-none" aria-label="Search products">
+        <button id="clearSearch" class="hidden text-xs font-semibold text-ink/50 hover:text-ink px-2 py-1" type="button">Clear</button>
+      </div>
+      <div id="chips" class="no-bar mt-3 flex gap-2 overflow-x-auto" role="tablist" aria-label="Filter by category"></div>
+    </div>
+
+    <div id="grid" class="mt-3 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4 md:gap-5"></div>
+    <div id="empty" class="hidden mt-6 rounded-3xl bg-white border border-line p-8 text-center">
+      <i data-lucide="search-x" class="w-10 h-10 mx-auto text-ink/30"></i>
+      <p class="font-semibold mt-3">No machine matches that search.</p>
+      <p class="text-sm text-ink/60 mt-1">Tell us what you need and we'll find it for you.</p>
+      <a id="emptyWa" class="mt-5 inline-flex items-center gap-2 rounded-xl bg-wa text-white px-5 py-3 font-semibold">Ask on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT + COMPANY DETAILS ============ -->
+<section id="about" class="py-14 md:py-20 scroll-mt-16">
+  <div class="mx-auto max-w-7xl px-4 md:px-6 grid lg:grid-cols-12 gap-8 lg:gap-12">
+    <div class="lg:col-span-5">
+      <p class="text-xs font-semibold uppercase tracking-[.16em] text-flame">About us</p>
+      <h2 class="font-display font-bold text-2xl md:text-4xl tracking-tight text-steel mt-3 leading-tight">KHANEX Equipment Private Limited</h2>
+      <p class="mt-4 text-ink/65 leading-relaxed">We are a Mumbai-based supplier of commercial bakery and food-processing machines. We help bakeries, hotels, cloud kitchens and sweet shops choose the right machine, then deliver, install and service it, so your production never stops.</p>
+      <div class="mt-6 grid grid-cols-3 gap-3">
+        <div class="rounded-2xl bg-white border border-line p-4"><b data-stat="products" class="font-display text-2xl text-steel">0</b><p class="text-xs text-ink/55 mt-1">Machines</p></div>
+        <div class="rounded-2xl bg-white border border-line p-4"><b data-stat="cats" class="font-display text-2xl text-steel">0</b><p class="text-xs text-ink/55 mt-1">Categories</p></div>
+        <div class="rounded-2xl bg-white border border-line p-4"><b class="font-display text-2xl text-steel">India</b><p class="text-xs text-ink/55 mt-1">Delivery</p></div>
+      </div>
+      <div class="mt-6 flex flex-wrap gap-2">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-tint text-flame-dark px-3 py-1.5 text-xs font-semibold"><i data-lucide="badge-check" class="w-4 h-4"></i>Registered Pvt. Ltd. company</span>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-tint text-flame-dark px-3 py-1.5 text-xs font-semibold"><i data-lucide="receipt-text" class="w-4 h-4"></i>GST invoice</span>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-tint text-flame-dark px-3 py-1.5 text-xs font-semibold"><i data-lucide="shield-check" class="w-4 h-4"></i>Warranty & service</span>
+      </div>
+    </div>
+    <div class="lg:col-span-7">
+      <div class="rounded-3xl bg-white border border-line overflow-hidden">
+        <div class="px-5 md:px-6 py-4 bg-steel text-white flex items-center gap-2"><i data-lucide="building-2" class="w-5 h-5 text-flame"></i><b class="font-semibold">Company details</b></div>
+        <dl class="grid sm:grid-cols-2 text-sm">
+          <div class="px-5 md:px-6 py-4 border-b border-line sm:border-r"><dt class="text-xs text-ink/50">Company name</dt><dd class="font-semibold mt-0.5">KHANEX Equipment Private Limited</dd></div>
+          <div class="px-5 md:px-6 py-4 border-b border-line"><dt class="text-xs text-ink/50">Legal status</dt><dd class="font-semibold mt-0.5">Private Limited Company</dd></div>
+          <div class="px-5 md:px-6 py-4 border-b border-line sm:border-r"><dt class="text-xs text-ink/50">Nature of business</dt><dd class="font-semibold mt-0.5">Supplier & service provider</dd></div>
+          <div class="px-5 md:px-6 py-4 border-b border-line"><dt class="text-xs text-ink/50">Location</dt><dd class="font-semibold mt-0.5">Sakinaka, Andheri (East), Mumbai</dd></div>
+          <div class="px-5 md:px-6 py-4 border-b border-line sm:border-r"><dt class="text-xs text-ink/50">Year established</dt><dd class="mt-0.5"><span class="italic text-ink/40 border-b border-dashed border-ink/25">To be confirmed</span></dd></div>
+          <div class="px-5 md:px-6 py-4 border-b border-line"><dt class="text-xs text-ink/50">GSTIN</dt><dd class="mt-0.5"><span class="italic text-ink/40 border-b border-dashed border-ink/25">To be confirmed</span></dd></div>
+          <div class="px-5 md:px-6 py-4 border-b sm:border-b-0 border-line sm:border-r"><dt class="text-xs text-ink/50">Payment modes</dt><dd class="font-semibold mt-0.5">Bank transfer · UPI · Cheque</dd></div>
+          <div class="px-5 md:px-6 py-4"><dt class="text-xs text-ink/50">Contact person</dt><dd class="mt-0.5"><span class="italic text-ink/40 border-b border-dashed border-ink/25">To be confirmed</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY KHANEX ============ -->
+<section id="why" class="bg-white py-14 md:py-20 scroll-mt-16">
+  <div class="mx-auto max-w-7xl px-4 md:px-6">
+    <h2 class="font-display font-bold text-xl md:text-3xl tracking-tight text-steel max-w-xl">More than a machine. Support that stays.</h2>
+    <div class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
+      <div class="reveal rounded-3xl bg-mist p-5 md:p-6"><span class="grid place-items-center w-11 h-11 rounded-2xl bg-steel text-flame"><i data-lucide="wrench" class="w-5 h-5"></i></span><b class="block mt-4 font-semibold">Installation & demo</b><p class="text-sm text-ink/60 mt-1">Set up at your site, staff trained.</p></div>
+      <div class="reveal rounded-3xl bg-mist p-5 md:p-6"><span class="grid place-items-center w-11 h-11 rounded-2xl bg-steel text-flame"><i data-lucide="shield-check" class="w-5 h-5"></i></span><b class="block mt-4 font-semibold">Warranty</b><p class="text-sm text-ink/60 mt-1">On every new machine.</p></div>
+      <div class="reveal rounded-3xl bg-mist p-5 md:p-6"><span class="grid place-items-center w-11 h-11 rounded-2xl bg-steel text-flame"><i data-lucide="truck" class="w-5 h-5"></i></span><b class="block mt-4 font-semibold">Pan-India delivery</b><p class="text-sm text-ink/60 mt-1">Safely packed and insured.</p></div>
+      <div class="reveal rounded-3xl bg-mist p-5 md:p-6"><span class="grid place-items-center w-11 h-11 rounded-2xl bg-steel text-flame"><i data-lucide="cog" class="w-5 h-5"></i></span><b class="block mt-4 font-semibold">Spares & service</b><p class="text-sm text-ink/60 mt-1">Parts and repairs when you need them.</p></div>
+    </div>
+
+    <div class="mt-12 grid lg:grid-cols-2 gap-6">
+      <div class="rounded-3xl bg-steel text-white p-6 md:p-8">
+        <p class="text-xs font-semibold uppercase tracking-[.16em] text-flame">Who we supply</p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <span class="rounded-full bg-white/10 px-3.5 py-2 text-sm">Bakeries</span><span class="rounded-full bg-white/10 px-3.5 py-2 text-sm">Hotels & restaurants</span><span class="rounded-full bg-white/10 px-3.5 py-2 text-sm">Cloud kitchens</span><span class="rounded-full bg-white/10 px-3.5 py-2 text-sm">Sweet shops</span><span class="rounded-full bg-white/10 px-3.5 py-2 text-sm">Pizza outlets</span><span class="rounded-full bg-white/10 px-3.5 py-2 text-sm">Caterers</span><span class="rounded-full bg-white/10 px-3.5 py-2 text-sm">Biscuit & rusk units</span>
+        </div>
+      </div>
+      <div class="rounded-3xl bg-tint p-6 md:p-8">
+        <p class="text-xs font-semibold uppercase tracking-[.16em] text-flame-dark">How to order</p>
+        <ol class="mt-5 grid gap-4">
+          <li class="flex gap-4"><span class="grid place-items-center shrink-0 w-9 h-9 rounded-full bg-flame text-white font-bold">1</span><span><b class="font-semibold">Add machines to your quote list</b><span class="block text-sm text-ink/60">Tap "+ Quote" on any product.</span></span></li>
+          <li class="flex gap-4"><span class="grid place-items-center shrink-0 w-9 h-9 rounded-full bg-flame text-white font-bold">2</span><span><b class="font-semibold">Send the list on WhatsApp</b><span class="block text-sm text-ink/60">One tap, message is ready.</span></span></li>
+          <li class="flex gap-4"><span class="grid place-items-center shrink-0 w-9 h-9 rounded-full bg-flame text-white font-bold">3</span><span><b class="font-semibold">Get the best price & delivery date</b><span class="block text-sm text-ink/60">Usually the same day.</span></span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS (SAMPLE: replace with real Google reviews) ============ -->
+<section id="reviews" class="bg-white py-14 md:py-20 scroll-mt-16">
+  <div class="mx-auto max-w-7xl px-4 md:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div><p class="text-xs font-semibold uppercase tracking-[.16em] text-flame">Ratings & reviews</p><h2 class="font-display font-bold text-2xl md:text-4xl tracking-tight text-steel mt-3">What bakery owners say</h2></div>
+      <span class="inline-flex items-center gap-1.5 rounded-full border border-dashed border-ink/30 px-3 py-1 text-[11px] font-semibold text-ink/55"><i data-lucide="info" class="w-3.5 h-3.5"></i>Sample reviews for demo</span>
+    </div>
+    <div class="mt-8 grid lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-4 rounded-3xl border border-line p-6">
+        <div class="flex items-end gap-3"><b class="font-display text-5xl text-steel">4.7</b><div class="pb-1"><span class="text-flame tracking-[.15em]">★★★★★</span><p class="text-xs text-ink/55 mt-0.5">from 120 customer ratings</p></div></div>
+        <div class="mt-5 grid gap-2"><div class="flex items-center gap-2 text-xs"><span class="w-6 text-ink/60">5★</span><span class="flex-1 h-2 rounded-full bg-mist overflow-hidden"><span class="block h-full rounded-full bg-flame" style="width:78%"></span></span><span class="w-8 text-right text-ink/50">78%</span></div><div class="flex items-center gap-2 text-xs"><span class="w-6 text-ink/60">4★</span><span class="flex-1 h-2 rounded-full bg-mist overflow-hidden"><span class="block h-full rounded-full bg-flame" style="width:15%"></span></span><span class="w-8 text-right text-ink/50">15%</span></div><div class="flex items-center gap-2 text-xs"><span class="w-6 text-ink/60">3★</span><span class="flex-1 h-2 rounded-full bg-mist overflow-hidden"><span class="block h-full rounded-full bg-flame" style="width:4%"></span></span><span class="w-8 text-right text-ink/50">4%</span></div><div class="flex items-center gap-2 text-xs"><span class="w-6 text-ink/60">2★</span><span class="flex-1 h-2 rounded-full bg-mist overflow-hidden"><span class="block h-full rounded-full bg-flame" style="width:1%"></span></span><span class="w-8 text-right text-ink/50">1%</span></div><div class="flex items-center gap-2 text-xs"><span class="w-6 text-ink/60">1★</span><span class="flex-1 h-2 rounded-full bg-mist overflow-hidden"><span class="block h-full rounded-full bg-flame" style="width:2%"></span></span><span class="w-8 text-right text-ink/50">2%</span></div></div>
+        <div class="mt-6 grid grid-cols-3 gap-2 text-center">
+          <div class="rounded-2xl bg-mist p-3"><b class="font-display text-lg text-steel">92%</b><p class="text-[11px] text-ink/55">Response</p></div>
+          <div class="rounded-2xl bg-mist p-3"><b class="font-display text-lg text-steel">90%</b><p class="text-[11px] text-ink/55">Quality</p></div>
+          <div class="rounded-2xl bg-mist p-3"><b class="font-display text-lg text-steel">88%</b><p class="text-[11px] text-ink/55">Delivery</p></div>
+        </div>
+      </div>
+      <div id="revViewport" class="lg:col-span-8 min-w-0 -mx-4 md:mx-0 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]" aria-label="Customer reviews, sliding">
+        <div id="revTrack" class="rev-track flex w-max gap-4 py-1">
+        <figure class="shrink-0 w-[280px] md:w-[330px] rounded-3xl bg-mist p-5 md:p-6 flex flex-col">
+          <div class="flex items-center justify-between"><span class="text-flame tracking-[.15em]">★★★★★</span><span class="text-[11px] font-semibold text-ink/45">Bought: Spiral mixer</span></div>
+          <blockquote class="mt-3 text-[15px] leading-relaxed text-ink/80 flex-1">“Mixer runs smoothly every day. Their technician installed it and trained my staff the same day.”</blockquote>
+          <figcaption class="mt-4 flex items-center gap-3"><span class="grid place-items-center w-9 h-9 rounded-full bg-steel text-white text-sm font-bold">I</span><span><b class="block text-sm">Imran S.</b><span class="text-xs text-ink/50">Mumbai</span></span></figcaption>
+        </figure>
+        <figure class="shrink-0 w-[280px] md:w-[330px] rounded-3xl bg-mist p-5 md:p-6 flex flex-col">
+          <div class="flex items-center justify-between"><span class="text-flame tracking-[.15em]">★★★★★</span><span class="text-[11px] font-semibold text-ink/45">Bought: Gas deck oven</span></div>
+          <blockquote class="mt-3 text-[15px] leading-relaxed text-ink/80 flex-1">“Even baking on all trays and low gas use. Quick reply on WhatsApp whenever we had a question.”</blockquote>
+          <figcaption class="mt-4 flex items-center gap-3"><span class="grid place-items-center w-9 h-9 rounded-full bg-steel text-white text-sm font-bold">P</span><span><b class="block text-sm">Pooja K.</b><span class="text-xs text-ink/50">Pune</span></span></figcaption>
+        </figure>
+        <figure class="shrink-0 w-[280px] md:w-[330px] rounded-3xl bg-mist p-5 md:p-6 flex flex-col">
+          <div class="flex items-center justify-between"><span class="text-flame tracking-[.15em]">★★★★★</span><span class="text-[11px] font-semibold text-ink/45">Bought: Dough sheeter</span></div>
+          <blockquote class="mt-3 text-[15px] leading-relaxed text-ink/80 flex-1">“Good price and on-time delivery. Spare part was sent within two days when we needed it.”</blockquote>
+          <figcaption class="mt-4 flex items-center gap-3"><span class="grid place-items-center w-9 h-9 rounded-full bg-steel text-white text-sm font-bold">R</span><span><b class="block text-sm">Rakesh M.</b><span class="text-xs text-ink/50">Thane</span></span></figcaption>
+        </figure>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEAM CONTACTS ============ -->
+<section id="team" class="py-14 md:py-20 scroll-mt-16">
+  <div class="mx-auto max-w-7xl px-4 md:px-6">
+    <p class="text-xs font-semibold uppercase tracking-[.16em] text-flame">Our team</p>
+    <h2 class="font-display font-bold text-2xl md:text-4xl tracking-tight text-steel mt-3">Talk to the right person</h2>
+    <div class="mt-8 grid md:grid-cols-3 gap-4">
+      <div class="rounded-3xl bg-white border border-line p-6 flex flex-col">
+        <span class="grid place-items-center w-12 h-12 rounded-2xl bg-steel text-flame"><i data-lucide="badge-indian-rupee" class="w-6 h-6"></i></span>
+        <b class="mt-4 text-lg font-semibold">Sales & quotations</b><p class="mt-1 text-sm text-ink/60 flex-1">Prices, machine sizes, bulk orders and dealer enquiries.</p>
+        <div class="mt-5 grid grid-cols-2 gap-2"><a href="tel:+918887170711" class="inline-flex justify-center items-center gap-1.5 rounded-xl border border-line py-2.5 text-sm font-semibold hover:border-steel"><i data-lucide="phone" class="w-4 h-4"></i>Call</a><a data-wa-text="I'd like a quotation for bakery machines." class="inline-flex justify-center items-center gap-1.5 rounded-xl bg-wa text-white py-2.5 text-sm font-semibold"><span data-wa-icon></span>WhatsApp</a></div>
+      </div>
+      <div class="rounded-3xl bg-white border border-line p-6 flex flex-col">
+        <span class="grid place-items-center w-12 h-12 rounded-2xl bg-steel text-flame"><i data-lucide="wrench" class="w-6 h-6"></i></span>
+        <b class="mt-4 text-lg font-semibold">Installation & service</b><p class="mt-1 text-sm text-ink/60 flex-1">Machine setup, staff training, repairs and AMC.</p>
+        <div class="mt-5 grid grid-cols-2 gap-2"><a href="tel:+918887170711" class="inline-flex justify-center items-center gap-1.5 rounded-xl border border-line py-2.5 text-sm font-semibold hover:border-steel"><i data-lucide="phone" class="w-4 h-4"></i>Call</a><a data-wa-text="I need installation / service support for my machine.\nMachine: \nIssue: " class="inline-flex justify-center items-center gap-1.5 rounded-xl bg-wa text-white py-2.5 text-sm font-semibold"><span data-wa-icon></span>WhatsApp</a></div>
+      </div>
+      <div class="rounded-3xl bg-white border border-line p-6 flex flex-col">
+        <span class="grid place-items-center w-12 h-12 rounded-2xl bg-steel text-flame"><i data-lucide="cog" class="w-6 h-6"></i></span>
+        <b class="mt-4 text-lg font-semibold">Spare parts</b><p class="mt-1 text-sm text-ink/60 flex-1">Blades, belts, burners, heaters and other parts.</p>
+        <div class="mt-5 grid grid-cols-2 gap-2"><a href="tel:+918887170711" class="inline-flex justify-center items-center gap-1.5 rounded-xl border border-line py-2.5 text-sm font-semibold hover:border-steel"><i data-lucide="phone" class="w-4 h-4"></i>Call</a><a data-wa-text="I need a spare part.\nMachine: \nPart needed: " class="inline-flex justify-center items-center gap-1.5 rounded-xl bg-wa text-white py-2.5 text-sm font-semibold"><span data-wa-icon></span>WhatsApp</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="bg-white py-14 md:py-20 scroll-mt-16">
+  <div class="mx-auto max-w-3xl px-4 md:px-6">
+    <p class="text-xs font-semibold uppercase tracking-[.16em] text-flame text-center">FAQ</p>
+    <h2 class="font-display font-bold text-2xl md:text-4xl tracking-tight text-steel mt-3 text-center">Questions buyers ask</h2>
+    <div class="mt-8 grid gap-3">
+      <details class="group rounded-2xl border border-line bg-mist/50 px-5 py-4 open:bg-white open:shadow-sm"><summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold">Do you give a GST invoice?<i data-lucide="plus" class="w-5 h-5 shrink-0 text-flame group-open:rotate-45 transition-transform"></i></summary><p class="mt-3 text-sm text-ink/65 leading-relaxed">Yes. Every machine is billed with a proper GST invoice in your company name.</p></details><details class="group rounded-2xl border border-line bg-mist/50 px-5 py-4 open:bg-white open:shadow-sm"><summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold">Do you deliver outside Mumbai?<i data-lucide="plus" class="w-5 h-5 shrink-0 text-flame group-open:rotate-45 transition-transform"></i></summary><p class="mt-3 text-sm text-ink/65 leading-relaxed">Yes, we deliver across India. Machines are packed safely and sent by trusted transport.</p></details><details class="group rounded-2xl border border-line bg-mist/50 px-5 py-4 open:bg-white open:shadow-sm"><summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold">Is installation included?<i data-lucide="plus" class="w-5 h-5 shrink-0 text-flame group-open:rotate-45 transition-transform"></i></summary><p class="mt-3 text-sm text-ink/65 leading-relaxed">Our technician installs the machine and trains your staff. Charges, if any, are told upfront in the quotation.</p></details><details class="group rounded-2xl border border-line bg-mist/50 px-5 py-4 open:bg-white open:shadow-sm"><summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold">What warranty do machines have?<i data-lucide="plus" class="w-5 h-5 shrink-0 text-flame group-open:rotate-45 transition-transform"></i></summary><p class="mt-3 text-sm text-ink/65 leading-relaxed">New machines come with a warranty against manufacturing defects. The period depends on the machine and is written in the quotation.</p></details><details class="group rounded-2xl border border-line bg-mist/50 px-5 py-4 open:bg-white open:shadow-sm"><summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold">How can I pay?<i data-lucide="plus" class="w-5 h-5 shrink-0 text-flame group-open:rotate-45 transition-transform"></i></summary><p class="mt-3 text-sm text-ink/65 leading-relaxed">Bank transfer, UPI or cheque. We share the payment terms with the quotation.</p></details><details class="group rounded-2xl border border-line bg-mist/50 px-5 py-4 open:bg-white open:shadow-sm"><summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold">Can I become a dealer?<i data-lucide="plus" class="w-5 h-5 shrink-0 text-flame group-open:rotate-45 transition-transform"></i></summary><p class="mt-3 text-sm text-ink/65 leading-relaxed">Yes. Send us a WhatsApp message with your city and business details and our sales team will contact you.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="py-14 md:py-20 scroll-mt-16">
+  <div class="mx-auto max-w-7xl px-4 md:px-6 grid lg:grid-cols-5 gap-5">
+    <div class="lg:col-span-2 rounded-3xl bg-steel text-white p-6 md:p-8">
+      <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight">Talk to our team</h2>
+      <p class="text-white/65 mt-2">Prices, sizes, delivery or spare parts: we reply fast.</p>
+      <div class="mt-6 grid gap-3">
+        <a href="tel:+918887170711" class="flex items-center gap-3 rounded-2xl bg-white/10 p-4 hover:bg-white/15 transition-colors"><span class="grid place-items-center w-10 h-10 rounded-xl bg-flame"><i data-lucide="phone" class="w-5 h-5"></i></span><span><span class="block text-xs text-white/55">Call</span><b>+91 88871 70711</b></span></a>
+        <a data-wa-general class="flex items-center gap-3 rounded-2xl bg-white/10 p-4 hover:bg-white/15 transition-colors"><span class="grid place-items-center w-10 h-10 rounded-xl bg-wa"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></span><span><span class="block text-xs text-white/55">WhatsApp</span><b>+91 88871 70711</b></span></a>
+        <a href="mailto:info@techfami.com" class="flex items-center gap-3 rounded-2xl bg-white/10 p-4 hover:bg-white/15 transition-colors"><span class="grid place-items-center w-10 h-10 rounded-xl bg-white/15"><i data-lucide="mail" class="w-5 h-5"></i></span><span><span class="block text-xs text-white/55">Email</span><b class="break-all">info@techfami.com</b></span></a>
+        <div class="flex items-center gap-3 rounded-2xl bg-white/10 p-4"><span class="grid place-items-center w-10 h-10 rounded-xl bg-white/15"><i data-lucide="map-pin" class="w-5 h-5"></i></span><span><span class="block text-xs text-white/55">Office</span><b>Sakinaka, Andheri (East), Mumbai 400072</b></span></div>
+      </div>
+    </div>
+    <form id="enquiry" novalidate class="lg:col-span-3 rounded-3xl bg-white border border-line p-6 md:p-8 grid sm:grid-cols-2 gap-4 content-start">
+      <h3 class="sm:col-span-2 font-display font-bold text-xl tracking-tight text-steel">Get the best price</h3>
+      <label class="text-sm font-medium">Your name<input name="name" required autocomplete="name" class="mt-1.5 w-full rounded-xl border border-line bg-mist px-4 py-3 focus:outline-none focus:border-flame focus:ring-4 focus:ring-flame/15"></label>
+      <label class="text-sm font-medium">City<input name="city" required autocomplete="address-level2" class="mt-1.5 w-full rounded-xl border border-line bg-mist px-4 py-3 focus:outline-none focus:border-flame focus:ring-4 focus:ring-flame/15"></label>
+      <label class="text-sm font-medium sm:col-span-2">Machine you need<select name="cat" id="enqCat" class="mt-1.5 w-full rounded-xl border border-line bg-mist px-4 py-3 focus:outline-none focus:border-flame focus:ring-4 focus:ring-flame/15"></select></label>
+      <label class="text-sm font-medium sm:col-span-2">Details (size, quantity)<textarea name="msg" rows="3" placeholder="e.g. 2 deck 4 tray gas oven, 1 piece" class="mt-1.5 w-full rounded-xl border border-line bg-mist px-4 py-3 focus:outline-none focus:border-flame focus:ring-4 focus:ring-flame/15"></textarea></label>
+      <p data-form-error class="hidden sm:col-span-2 -mt-1 text-sm font-medium text-red-600" role="alert">Please enter your name and city.</p>
+      <button class="sm:col-span-2 inline-flex justify-center items-center gap-2 rounded-xl bg-wa text-white py-4 font-semibold hover:brightness-95 active:scale-[.98] transition"><i data-lucide="send" class="w-5 h-5"></i>Send on WhatsApp</button>
+    </form>
+    <div class="lg:col-span-5 rounded-3xl overflow-hidden border border-line bg-white">
+      <iframe title="KHANEX Equipment location: Sakinaka, Andheri East, Mumbai" src="https://www.google.com/maps?q=Sakinaka,+Andheri+East,+Mumbai&output=embed" class="w-full h-64 md:h-80 block" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4"><span class="text-sm"><b>Visit us:</b> Sakinaka, Andheri (East), Mumbai 400072</span><a href="https://www.google.com/maps/search/?api=1&query=Sakinaka%2C+Andheri+East%2C+Mumbai" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-xl bg-steel text-white px-4 py-2.5 text-sm font-semibold">Get directions<i data-lucide="arrow-up-right" class="w-4 h-4"></i></a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-steel text-white">
+  <div class="mx-auto max-w-7xl px-4 md:px-6 pt-14 pb-6">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <div class="flex items-center gap-2.5"><span class="grid place-items-center w-10 h-10 rounded-xl bg-flame text-steel font-display font-bold text-lg">K</span><span class="leading-none"><b class="block font-display text-lg">KHANEX</b><span class="block text-[11px] font-semibold uppercase tracking-[.14em] text-white/55 mt-1">Equipment Pvt. Ltd.</span></span></div>
+        <p class="mt-5 text-sm text-white/65 max-w-sm leading-relaxed">Commercial bakery and kitchen machines for bakeries, hotels, cloud kitchens and sweet shops, with installation and service support.</p>
+      </div>
+      <div class="lg:col-span-2"><p class="text-xs font-semibold uppercase tracking-[.16em] text-flame">Explore</p>
+        <ul class="mt-4 space-y-2.5 text-sm text-white/65"><li><a href="#categories" class="hover:text-white">Categories</a></li><li><a href="#products" class="hover:text-white">All products</a></li><li><a href="#about" class="hover:text-white">About us</a></li><li><a href="#reviews" class="hover:text-white">Reviews</a></li><li><a href="#faq" class="hover:text-white">FAQ</a></li><li><a href="#contact" class="hover:text-white">Contact</a></li></ul></div>
+      <div class="lg:col-span-3"><p class="text-xs font-semibold uppercase tracking-[.16em] text-flame">Top categories</p>
+        <ul id="footCats" class="mt-4 grid grid-cols-2 lg:grid-cols-1 gap-x-4 gap-y-2.5 text-sm text-white/65"></ul></div>
+      <div class="lg:col-span-3"><p class="text-xs font-semibold uppercase tracking-[.16em] text-flame">Contact</p>
+        <ul class="mt-4 space-y-3 text-sm text-white/65">
+          <li class="flex gap-3"><i data-lucide="phone" class="w-4 h-4 text-flame shrink-0 mt-0.5"></i><a href="tel:+918887170711" class="hover:text-white">+91 88871 70711</a></li>
+          <li class="flex gap-3"><i data-lucide="mail" class="w-4 h-4 text-flame shrink-0 mt-0.5"></i><a href="mailto:info@techfami.com" class="hover:text-white break-all">info@techfami.com</a></li>
+          <li class="flex gap-3"><i data-lucide="map-pin" class="w-4 h-4 text-flame shrink-0 mt-0.5"></i><span>Sakinaka, Andheri (East),<br>Mumbai, Maharashtra 400072</span></li>
+          <li class="flex gap-3"><i data-lucide="clock" class="w-4 h-4 text-flame shrink-0 mt-0.5"></i><span>Mon–Sat, 10 AM – 7 PM</span></li>
+        </ul></div>
+    </div>
+    <div class="mt-12 pt-6 border-t border-white/10 flex flex-wrap justify-between gap-2 text-xs text-white/50"><span>© 2026 KHANEX Equipment Private Limited. All rights reserved.</span><span>GSTIN: to be added</span></div>
+    <div class="mt-10 pb-4 lg:pb-24 text-center">
+      <p class="text-[11px] font-semibold uppercase tracking-[.35em] text-white/45">Designed & developed by</p>
+      <a href="https://techfami.com" target="_blank" rel="noopener" class="block mt-3 font-display font-bold lowercase leading-[.9] tracking-tighter whitespace-nowrap text-[11vw] lg:text-[130px] text-transparent bg-clip-text bg-gradient-to-b from-white/30 via-white/10 to-white/0 hover:from-flame/80 hover:via-flame/25 transition-colors duration-300" aria-label="Designed and developed by TechFami, techfami.com">techfami.com</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MOBILE BOTTOM NAV (app style) ============ -->
+<nav class="lg:hidden fixed inset-x-0 bottom-0 z-50 bg-white/95 backdrop-blur border-t border-line pb-safe" aria-label="Quick actions">
+  <div class="grid grid-cols-5 items-end text-[11px] font-semibold text-ink/60 pt-1.5">
+    <a href="#top" data-nav="home" class="flex flex-col items-center gap-1 py-1"><i data-lucide="house" class="w-6 h-6"></i>Home</a>
+    <button data-open-search data-nav="search" class="flex flex-col items-center gap-1 py-1"><i data-lucide="search" class="w-6 h-6"></i>Search</button>
+    <a data-wa-general class="flex flex-col items-center -mt-6" aria-label="WhatsApp">
+      <span class="relative grid place-items-center w-14 h-14 rounded-full bg-wa text-white ring-4 ring-white shadow-[0_8px_20px_-6px_rgba(31,168,85,.8)]">
+        <span class="fab-glow absolute inset-0 rounded-full bg-wa/50" aria-hidden="true"></span>
+        <svg class="relative w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      </span>
+      <span class="mt-1 text-wa">WhatsApp</span>
+    </a>
+    <button data-open-quote data-nav="quote" class="relative flex flex-col items-center gap-1 py-1"><i data-lucide="clipboard-list" class="w-6 h-6"></i>Quote
+      <span data-quote-count class="hidden absolute top-0 right-[22%] min-w-[18px] h-[18px] px-1 rounded-full bg-flame text-white text-[10px] font-bold grid place-items-center">0</span></button>
+    <button id="menuBtn" data-nav="menu" class="flex flex-col items-center gap-1 py-1" aria-label="Open menu" aria-controls="menu" aria-expanded="false"><i data-lucide="menu" class="w-6 h-6"></i>Menu</button>
+  </div>
+</nav>
+
+<!-- ============ DESKTOP FLOATING CALL + WHATSAPP ============ -->
+<div class="hidden lg:flex fixed right-6 bottom-6 z-50 flex-col items-end gap-3" aria-label="Quick contact">
+  <a href="tel:+918887170711" class="group relative grid place-items-center w-16 h-16 rounded-full bg-flame text-white ring-4 ring-flame/25 shadow-[0_10px_30px_-4px_color-mix(in_srgb,var(--color-flame)_75%,transparent)] hover:scale-110 active:scale-95 transition-transform" aria-label="Call +91 88871 70711">
+    <span class="fab-glow absolute inset-0 rounded-full bg-flame/50" aria-hidden="true"></span><i data-lucide="phone-call" class="relative w-7 h-7"></i>
+    <span class="absolute right-full mr-3 whitespace-nowrap rounded-full bg-flame text-white text-sm font-semibold px-4 py-2 shadow-lg opacity-0 translate-x-2 pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 transition">Call +91 88871 70711</span>
+  </a>
+  <a data-wa-general target="_blank" rel="noopener" class="group relative grid place-items-center w-16 h-16 rounded-full bg-wa text-white ring-4 ring-wa/25 shadow-[0_10px_30px_-4px_rgba(31,168,85,.8)] hover:scale-110 active:scale-95 transition-transform" aria-label="Chat on WhatsApp">
+    <span class="fab-glow fab-glow-delay absolute inset-0 rounded-full bg-wa/50" aria-hidden="true"></span>
+    <svg class="relative w-8 h-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+    <span class="absolute right-full mr-3 whitespace-nowrap rounded-full bg-wa text-white text-sm font-semibold px-4 py-2 shadow-lg opacity-0 translate-x-2 pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 transition">Chat on WhatsApp</span>
+  </a>
+</div>
+
+<!-- ============ OVERLAYS ============ -->
+<div id="scrim" class="scrim fixed inset-0 z-[60] bg-steel/50 backdrop-blur-[2px]"></div>
+
+<!-- product detail: tall bottom sheet on phone, two-column dialog on desktop -->
+<div id="detail" class="sheet fixed z-[70] inset-x-0 bottom-0 md:inset-auto md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[min(980px,94vw)] h-[94vh] md:h-[min(640px,90vh)] flex flex-col md:grid md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] overflow-hidden rounded-t-[28px] md:rounded-[32px] bg-white shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden>
+  <!-- big product image area -->
+  <div class="relative shrink-0 h-[42vh] md:h-full overflow-hidden">
+    <div id="dMedia" class="absolute inset-0 grid place-items-center"></div>
+    <span class="md:hidden absolute top-2.5 left-1/2 -translate-x-1/2 w-10 h-1.5 rounded-full bg-white/80"></span>
+    <button data-close class="absolute top-4 right-4 grid place-items-center w-10 h-10 rounded-full bg-white/95 shadow-lg hover:scale-105 active:scale-95 transition" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button>
+  </div>
+  <!-- details -->
+  <div class="flex-1 min-h-0 min-w-0 flex flex-col">
+    <div id="dBody" class="flex-1 overflow-y-auto p-5 md:p-8">
+      <span id="dCat" class="inline-flex items-center rounded-full bg-tint text-flame-dark px-3 py-1 text-xs font-semibold"></span>
+      <h3 id="dTitle" class="font-display font-bold text-[22px] md:text-[28px] leading-tight tracking-tight text-steel mt-3"></h3>
+      <p id="dDesc" class="mt-3 text-ink/65 leading-relaxed"></p>
+      <p class="mt-6 text-[11px] font-semibold uppercase tracking-[.16em] text-ink/45">Specifications</p>
+      <div id="dSpecs" class="mt-3 grid grid-cols-2 gap-2.5"></div>
+      <div class="mt-6 grid grid-cols-3 gap-2 text-center">
+        <div class="rounded-2xl border border-line p-3"><i data-lucide="wrench" class="w-5 h-5 mx-auto text-flame"></i><p class="mt-1.5 text-[11px] md:text-xs font-semibold leading-tight">Installation & demo</p></div>
+        <div class="rounded-2xl border border-line p-3"><i data-lucide="shield-check" class="w-5 h-5 mx-auto text-flame"></i><p class="mt-1.5 text-[11px] md:text-xs font-semibold leading-tight">Warranty</p></div>
+        <div class="rounded-2xl border border-line p-3"><i data-lucide="truck" class="w-5 h-5 mx-auto text-flame"></i><p class="mt-1.5 text-[11px] md:text-xs font-semibold leading-tight">Pan-India delivery</p></div>
+      </div>
+      <div id="dRelatedWrap">
+        <p class="mt-7 text-[11px] font-semibold uppercase tracking-[.16em] text-ink/45">More in this category</p>
+        <div id="dRelated" class="no-bar mt-3 -mx-5 px-5 md:mx-0 md:px-0 flex gap-2 overflow-x-auto pb-1"></div>
+      </div>
+    </div>
+    <!-- fixed action bar -->
+    <div class="shrink-0 border-t border-line bg-white px-4 pt-3 pb-safe md:px-8 md:py-5 flex items-center gap-2.5">
+      <a href="tel:+918887170711" class="grid place-items-center shrink-0 w-12 h-12 rounded-xl border border-line text-steel hover:border-steel transition" aria-label="Call +91 88871 70711"><i data-lucide="phone" class="w-5 h-5"></i></a>
+      <button id="dQuote" class="flex-1 inline-flex justify-center items-center gap-2 h-12 rounded-xl border-2 border-steel font-semibold active:scale-95 transition"><i data-lucide="plus" class="w-5 h-5"></i>Add to quote</button>
+      <a id="dWa" target="_blank" rel="noopener" class="flex-1 inline-flex justify-center items-center gap-2 h-12 rounded-xl bg-wa text-white font-semibold hover:brightness-95 active:scale-95 transition"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Ask price</a>
+    </div>
+  </div>
+</div>
+
+<!-- side menu (phones & tablets): opens from the right -->
+<aside id="menu" class="menu-drawer fixed z-[70] inset-y-0 right-0 w-[86%] max-w-sm bg-white shadow-2xl flex flex-col" aria-label="Menu" hidden>
+  <div class="flex items-center justify-between px-5 h-16 border-b border-line">
+    <span class="flex items-center gap-2.5"><span class="grid place-items-center w-9 h-9 rounded-xl bg-steel text-flame font-display font-bold">K</span><span class="leading-none"><b class="block font-display text-[15px] text-steel">KHANEX</b><span class="block text-[10px] font-semibold uppercase tracking-[.14em] text-ink/50 mt-1">Equipment Pvt. Ltd.</span></span></span>
+    <button data-close class="grid place-items-center w-10 h-10 rounded-xl bg-mist hover:bg-line transition-colors" aria-label="Close menu"><i data-lucide="x" class="w-5 h-5"></i></button>
+  </div>
+  <nav class="flex-1 overflow-y-auto p-3 grid content-start gap-0.5" aria-label="Site">
+    <a href="#top" data-menu-link class="flex items-center gap-3.5 rounded-2xl px-3 py-3 font-semibold hover:bg-mist active:bg-mist transition-colors"><span class="grid place-items-center w-9 h-9 rounded-xl bg-tint text-flame"><i data-lucide="house" class="w-[18px] h-[18px]"></i></span>Home<i data-lucide="chevron-right" class="w-4 h-4 ml-auto text-ink/30"></i></a>
+    <a href="#categories" data-menu-link class="flex items-center gap-3.5 rounded-2xl px-3 py-3 font-semibold hover:bg-mist active:bg-mist transition-colors"><span class="grid place-items-center w-9 h-9 rounded-xl bg-tint text-flame"><i data-lucide="layout-grid" class="w-[18px] h-[18px]"></i></span>Categories<i data-lucide="chevron-right" class="w-4 h-4 ml-auto text-ink/30"></i></a>
+    <a href="#products" data-menu-link class="flex items-center gap-3.5 rounded-2xl px-3 py-3 font-semibold hover:bg-mist active:bg-mist transition-colors"><span class="grid place-items-center w-9 h-9 rounded-xl bg-tint text-flame"><i data-lucide="package" class="w-[18px] h-[18px]"></i></span>All products<i data-lucide="chevron-right" class="w-4 h-4 ml-auto text-ink/30"></i></a>
+    <a href="#about" data-menu-link class="flex items-center gap-3.5 rounded-2xl px-3 py-3 font-semibold hover:bg-mist active:bg-mist transition-colors"><span class="grid place-items-center w-9 h-9 rounded-xl bg-tint text-flame"><i data-lucide="building-2" class="w-[18px] h-[18px]"></i></span>About us<i data-lucide="chevron-right" class="w-4 h-4 ml-auto text-ink/30"></i></a>
+    <a href="#why" data-menu-link class="flex items-center gap-3.5 rounded-2xl px-3 py-3 font-semibold hover:bg-mist active:bg-mist transition-colors"><span class="grid place-items-center w-9 h-9 rounded-xl bg-tint text-flame"><i data-lucide="wrench" class="w-[18px] h-[18px]"></i></span>Why Khanex<i data-lucide="chevron-right" class="w-4 h-4 ml-auto text-ink/30"></i></a>
+    <a href="#reviews" data-menu-link class="flex items-center gap-3.5 rounded-2xl px-3 py-3 font-semibold hover:bg-mist active:bg-mist transition-colors"><span class="grid place-items-center w-9 h-9 rounded-xl bg-tint text-flame"><i data-lucide="star" class="w-[18px] h-[18px]"></i></span>Reviews<i data-lucide="chevron-right" class="w-4 h-4 ml-auto text-ink/30"></i></a>
+    <a href="#team" data-menu-link class="flex items-center gap-3.5 rounded-2xl px-3 py-3 font-semibold hover:bg-mist active:bg-mist transition-colors"><span class="grid place-items-center w-9 h-9 rounded-xl bg-tint text-flame"><i data-lucide="users" class="w-[18px] h-[18px]"></i></span>Our team<i data-lucide="chevron-right" class="w-4 h-4 ml-auto text-ink/30"></i></a>
+    <a href="#faq" data-menu-link class="flex items-center gap-3.5 rounded-2xl px-3 py-3 font-semibold hover:bg-mist active:bg-mist transition-colors"><span class="grid place-items-center w-9 h-9 rounded-xl bg-tint text-flame"><i data-lucide="circle-help" class="w-[18px] h-[18px]"></i></span>FAQ<i data-lucide="chevron-right" class="w-4 h-4 ml-auto text-ink/30"></i></a>
+    <a href="#contact" data-menu-link class="flex items-center gap-3.5 rounded-2xl px-3 py-3 font-semibold hover:bg-mist active:bg-mist transition-colors"><span class="grid place-items-center w-9 h-9 rounded-xl bg-tint text-flame"><i data-lucide="map-pin" class="w-[18px] h-[18px]"></i></span>Contact & location<i data-lucide="chevron-right" class="w-4 h-4 ml-auto text-ink/30"></i></a>
+    <button data-open-quote class="mt-2 flex items-center gap-3.5 rounded-2xl px-3 py-3 font-semibold bg-steel text-white"><span class="grid place-items-center w-9 h-9 rounded-xl bg-white/10 text-flame"><i data-lucide="clipboard-list" class="w-[18px] h-[18px]"></i></span>My quote list<span data-quote-count class="hidden ml-auto min-w-6 h-6 px-1.5 rounded-full bg-flame text-white text-xs font-bold grid place-items-center">0</span></button>
+  </nav>
+  <div class="p-4 border-t border-line grid grid-cols-2 gap-2.5 pb-safe">
+    <a href="tel:+918887170711" class="inline-flex justify-center items-center gap-2 rounded-xl border border-line py-3 font-semibold"><i data-lucide="phone" class="w-4 h-4"></i>Call</a>
+    <a data-wa-general class="inline-flex justify-center items-center gap-2 rounded-xl bg-wa text-white py-3 font-semibold"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>WhatsApp</a>
+    <p class="col-span-2 text-center text-xs text-ink/50 mt-1">+91 88871 70711 · Mon–Sat 10 AM – 7 PM</p>
+  </div>
+</aside>
+
+<!-- quote list drawer -->
+<aside id="quote" class="drawer fixed z-[70] inset-x-0 bottom-0 md:inset-y-0 md:left-auto md:right-0 md:w-[420px] max-h-[88vh] md:max-h-none flex flex-col rounded-t-3xl md:rounded-none bg-white shadow-2xl" aria-label="Quote list" hidden>
+  <div class="flex items-center justify-between p-5 border-b border-line">
+    <div><h3 class="font-display font-bold text-lg text-steel">Quote list</h3><p class="text-xs text-ink/55">Send all machines in one WhatsApp message</p></div>
+    <button data-close class="grid place-items-center w-10 h-10 rounded-xl bg-mist hover:bg-line transition-colors" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button>
+  </div>
+  <ul id="qList" class="flex-1 overflow-y-auto p-5 grid gap-3 content-start"></ul>
+  <div id="qEmpty" class="flex-1 grid place-items-center p-8 text-center text-ink/60"><div><i data-lucide="clipboard-list" class="w-10 h-10 mx-auto text-ink/25"></i><p class="mt-3">Your list is empty.<br>Tap <b>+ Quote</b> on any machine.</p></div></div>
+  <form id="qForm" novalidate class="p-5 border-t border-line grid grid-cols-2 gap-3 pb-safe">
+    <input name="name" required placeholder="Your name *" autocomplete="name" class="rounded-xl border border-line bg-mist px-4 py-3 focus:outline-none focus:border-flame">
+    <input name="city" required placeholder="City *" autocomplete="address-level2" class="rounded-xl border border-line bg-mist px-4 py-3 focus:outline-none focus:border-flame">
+    <p data-form-error class="hidden col-span-2 -mt-1 text-sm font-medium text-red-600" role="alert">Please enter your name and city.</p>
+    <button class="col-span-2 inline-flex justify-center items-center gap-2 rounded-xl bg-wa text-white py-3.5 font-semibold active:scale-[.98] transition disabled:opacity-40" id="qSend"><i data-lucide="send" class="w-5 h-5"></i>Send quote request</button>
+  </form>
+</aside>
+
+<!-- toast -->
+<div id="toast" class="fixed z-[80] left-1/2 -translate-x-1/2 bottom-24 md:bottom-8 rounded-full bg-steel text-white text-sm font-semibold px-5 py-3 shadow-xl opacity-0 translate-y-3 pointer-events-none transition duration-300"></div>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+/* ============ DATA: edit here to change the catalogue ============ */
+const PHONE = '918887170711';
+const CATS = [
+  { id: 'planetary',  name: 'Planetary Mixers', short: 'Planetary Mixers',   icon: 'cooking-pot',    tone: ['#fff4ec', '#ffd9bf'] },
+  { id: 'spiral',     name: 'Spiral Dough Mixers', short: 'Spiral Mixers', icon: 'rotate-cw',     tone: ['#eef2f5', '#cfdbe6'] },
+  { id: 'deck-elec',  name: 'Electric Deck Ovens', short: 'Electric Ovens', icon: 'zap',           tone: ['#fff7e6', '#ffe2a8'] },
+  { id: 'deck-gas',   name: 'Gas Deck Ovens', short: 'Gas Ovens',      icon: 'flame',         tone: ['#fff0ea', '#ffc7ae'] },
+  { id: 'rotary',     name: 'Rotary & Convection Ovens', short: 'Rotary Ovens', icon: 'heater',  tone: ['#f3eefb', '#dcd0f2'] },
+  { id: 'sheeter',    name: 'Dough Sheeters', short: 'Sheeters',      icon: 'layers',        tone: ['#ecf6f1', '#c7e7d6'] },
+  { id: 'divider',    name: 'Dividers & Rounders', short: 'Dividers', icon: 'circle-dot',    tone: ['#eef4fb', '#cddff3'] },
+  { id: 'slicer',     name: 'Bread Slicers', short: 'Slicers',       icon: 'sandwich',      tone: ['#fbf3ea', '#f0d9bd'] },
+  { id: 'proofer',    name: 'Proofers', short: 'Proofers',            icon: 'thermometer-sun', tone: ['#fff1f1', '#f7cccc'] },
+  { id: 'cake',       name: 'Cake & Cream', short: 'Cake & Cream',        icon: 'cake',          tone: ['#fdf0f6', '#f5c9de'] },
+  { id: 'rusk',       name: 'Rusk & Biscuit', short: 'Rusk',      icon: 'cookie',        tone: ['#f8f3e9', '#e9d8b3'] },
+  { id: 'pizza',      name: 'Pizza Ovens', short: 'Pizza Ovens',         icon: 'pizza',         tone: ['#fff3ea', '#ffcfab'] },
+];
+// specs are typical values, to be confirmed with Khanex
+const P = (cat, name, badge, specs, desc) => ({ cat, name, badge, specs, desc });
+const PRODUCTS = [
+  P('planetary', 'Planetary Mixer 5 L', '5 L', { Capacity: '5 litres', Speeds: '3 speed', Body: 'Stainless steel', Use: 'Cream, batter, egg whites' }, 'Compact table-top mixer for small bakeries and cafés.'),
+  P('planetary', 'Planetary Mixer 7 L', '7 L', { Capacity: '7 litres', Speeds: '3 speed', Body: 'Stainless steel', Attachments: 'Whisk, beater, dough hook' }, 'Everyday cream and cake mixer with three attachments.'),
+  P('planetary', 'Planetary Mixer 10 L', '10 L', { Capacity: '10 litres', Speeds: '3 speed', Body: 'Stainless steel', Power: 'Electric, single phase' }, 'For growing cake shops and hotel pastry sections.'),
+  P('planetary', 'Planetary Mixer 20 L', '20 L', { Capacity: '20 litres', Speeds: '3 speed', Body: 'Stainless steel', Bowl: 'Lift-up bowl' }, 'Floor-standing workhorse for cream, batter and soft dough.'),
+  P('planetary', 'Planetary Mixer 30 L', '30 L', { Capacity: '30 litres', Speeds: '3 speed', Body: 'Stainless steel', Bowl: 'Lift-up bowl' }, 'High-volume mixing for commercial bakeries.'),
+  P('planetary', 'Planetary Mixer 40 L', '40 L', { Capacity: '40 litres', Speeds: '3 speed', Body: 'Stainless steel', Power: 'Electric, three phase' }, 'Large-batch mixer for production units.'),
+  P('spiral', 'Spiral Dough Mixer 10 L', '10 L', { Bowl: '10 litres', 'Dough capacity': 'approx. 3 kg', Body: 'Stainless steel bowl & hook', Power: 'Electric' }, 'Small spiral mixer for pizza and bread dough.'),
+  P('spiral', 'Spiral Dough Mixer 20 L', '20 L', { Bowl: '20 litres', 'Dough capacity': 'approx. 8 kg', Body: 'Stainless steel', Bowl_type: 'Fixed bowl' }, 'Gentle kneading for soft, even bread dough.'),
+  P('spiral', 'Spiral Dough Mixer 30 L', '30 L', { Bowl: '30 litres', 'Dough capacity': 'approx. 12 kg', Speeds: '2 speed', Body: 'Stainless steel' }, 'Two-speed spiral mixer for bakeries and pizza outlets.'),
+  P('spiral', 'Spiral Dough Mixer 40 L', '40 L', { Bowl: '40 litres', 'Dough capacity': 'approx. 16 kg', Speeds: '2 speed', Body: 'Stainless steel' }, 'Steady mixing for bread, bun and pav production.'),
+  P('spiral', 'Spiral Dough Mixer 60 L', '60 L', { Bowl: '60 litres', 'Dough capacity': 'approx. 25 kg', Speeds: '2 speed', Power: 'Three phase' }, 'Heavy-duty spiral mixer for commercial bakeries.'),
+  P('spiral', 'Spiral Dough Mixer 80 L', '80 L', { Bowl: '80 litres', 'Dough capacity': 'approx. 32 kg', Speeds: '2 speed', Power: 'Three phase' }, 'Production-scale dough mixing.'),
+  P('deck-elec', 'Electric Deck Oven 1 Deck 1 Tray', '1D · 1T', { Decks: '1', Trays: '1 (400 × 600 mm)', Control: 'Digital thermostat', Power: 'Electric' }, 'Compact oven for cafés and home bakers going commercial.'),
+  P('deck-elec', 'Electric Deck Oven 1 Deck 1 Tray with Stone', '1D · Stone', { Decks: '1', Trays: '1', Base: 'Baking stone', Best_for: 'Pizza, biscuits, cookies' }, 'Stone base for crisp pizza and even biscuit baking.'),
+  P('deck-elec', 'Electric Deck Oven 1 Deck 3 Tray', '1D · 3T', { Decks: '1', Trays: '3', Control: 'Separate top & bottom heat', Power: 'Electric' }, 'Single-deck production oven for breads and cakes.'),
+  P('deck-elec', 'Electric Deck Oven 2 Deck 4 Tray', '2D · 4T', { Decks: '2', Trays: '4', Control: 'Independent deck control', Power: 'Electric, three phase' }, 'Bake two products at different temperatures.'),
+  P('deck-elec', 'Electric Deck Oven 3 Deck 6 Tray', '3D · 6T', { Decks: '3', Trays: '6', Control: 'Independent deck control', Body: 'Stainless steel front' }, 'High-output electric oven for busy bakeries.'),
+  P('deck-gas', 'Gas Deck Oven 1 Deck 1 Tray', '1D · 1T', { Decks: '1', Trays: '1', Fuel: 'LPG / PNG', Best_for: 'Pizza, cookies' }, 'Low running cost gas oven for small outlets.'),
+  P('deck-gas', 'Gas Deck Oven 1 Deck 3 Tray', '1D · 3T', { Decks: '1', Trays: '3', Fuel: 'LPG / PNG', Ignition: 'Auto ignition' }, 'Reliable gas baking for bread, bun and biscuits.'),
+  P('deck-gas', 'Gas Deck Oven 2 Deck 4 Tray', '2D · 4T', { Decks: '2', Trays: '4', Fuel: 'LPG / PNG', Control: 'Independent decks' }, 'Popular choice for neighbourhood bakeries.'),
+  P('deck-gas', 'Gas Deck Oven 3 Deck 6 Tray', '3D · 6T', { Decks: '3', Trays: '6', Fuel: 'LPG / PNG', Body: 'Stainless steel front' }, 'Production gas oven with three independent decks.'),
+  P('rotary', 'Rotary Rack Oven 16 Tray', '16 T', { Trays: '16', Fuel: 'Diesel / gas / electric', Rack: 'Rotating trolley', Steam: 'Built-in steam' }, 'Even baking on every tray for bread and rusk units.'),
+  P('rotary', 'Rotary Rack Oven 32 Tray', '32 T', { Trays: '32', Fuel: 'Diesel / gas / electric', Rack: 'Rotating trolley', Steam: 'Built-in steam' }, 'Industrial capacity for large production lines.'),
+  P('rotary', 'Convection Oven 5 Tray', '5 T', { Trays: '5', Air: 'Fan-forced convection', Control: 'Digital', Power: 'Electric' }, 'Fast, even baking for cookies, puffs and croissants.'),
+  P('sheeter', 'Dough Sheeter 520 mm Table Top', '520 mm', { Width: '520 mm', Model: 'Table top', Body: 'Stainless steel', Best_for: 'Puff, croissant, pizza' }, 'Space-saving sheeter for pastry and pizza bases.'),
+  P('sheeter', 'Dough Sheeter 630 mm Floor Model', '630 mm', { Width: '630 mm', Model: 'Floor standing, foldable', Body: 'Stainless steel', Best_for: 'Puff, croissant, pastry' }, 'Full-size sheeter for laminated dough production.'),
+  P('divider', 'Semi Automatic Bun Divider Rounder', '30 pcs', { Output: '30 pieces per cycle', Type: 'Semi automatic', Body: 'Stainless steel', Use: 'Buns, pav, rolls' }, 'Divides and rounds dough into equal buns in seconds.'),
+  P('divider', 'Conical Dough Rounder', 'Conical', { Type: 'Conical rounder', Body: 'Stainless steel', Use: 'Bread & pizza dough balls', Power: 'Electric' }, 'Smooth, even dough balls for bread and pizza.'),
+  P('slicer', 'Bread Slicer 12 mm', '12 mm', { Slice: '12 mm', Blades: '31 blades', Body: 'Stainless steel', Use: 'Sandwich & milk bread' }, 'Clean, even slices for packed bread.'),
+  P('proofer', 'Bakery Proofer 16 Tray', '16 T', { Trays: '16', Control: 'Temperature & humidity', Body: 'Stainless steel', Power: 'Electric' }, 'Controlled proofing for consistent rise.'),
+  P('proofer', 'Bakery Proofer 32 Tray', '32 T', { Trays: '32', Control: 'Temperature & humidity', Rack: 'Trolley type', Power: 'Electric' }, 'Pairs with rotary rack ovens for production lines.'),
+  P('cake', 'Cake Icing / Cream Machine', 'Turntable', { Type: 'Motorised turntable', Shape: 'Round cakes', Body: 'Stainless steel', Power: 'Electric' }, 'Faster, smoother cake icing for cake shops.'),
+  P('rusk', 'Rusk Cutting Machine', 'Auto', { Type: 'Automatic', Body: 'SS304', Use: 'Rusk & toast slices', Power: 'Electric' }, 'Uniform rusk slices with less waste.'),
+  P('pizza', 'Pizza Oven Single Deck', '1D', { Decks: '1', Base: 'Stone', Fuel: 'Electric', Best_for: 'Pizza outlets & cafés' }, 'Compact pizza oven for quick, crisp bases.'),
+];
+
+/* ============ HELPERS ============ */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const catOf = id => CATS.find(c => c.id === id);
+const icon = (n, cls = 'w-5 h-5') => `<i data-lucide="${n}" class="${cls}"></i>`;
+const IS_PHONE = matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+// phones open the WhatsApp app; computers open WhatsApp Web straight in the chat (wa.me only shows a "Continue to chat" page there)
+const wa = text => { const t = encodeURIComponent(text.replace(/\u00a0/g, ' ')); return IS_PHONE
+  ? `https://wa.me/${PHONE}?text=${t}`
+  : `https://web.whatsapp.com/send?phone=${PHONE}&text=${t}`; };
+const GREET = 'Hello KHANEX Equipment, I saw your website.';
+const refreshIcons = () => lucide.createIcons();
+const WA_ICON = cls => `<svg class="${cls}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>`;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* general WhatsApp links */
+$$('[data-wa-general]').forEach(a => { a.href = wa(`${GREET}\nI'd like to know prices for your bakery machines.\n\nName: \nCity: \nMachine needed: \n\nThank you!`); a.target = '_blank'; a.rel = 'noopener'; });
+$('#emptyWa').href = wa(`${GREET}\nI am looking for a machine I could not find on the website.\n\nMachine: \nName: \nCity: `);
+
+/* stats (real counts from the data) */
+$('#statProducts').textContent = PRODUCTS.length; $('#statCats').textContent = CATS.length;
+$$('[data-stat="products"]').forEach(e => e.textContent = PRODUCTS.length); $$('[data-stat="cats"]').forEach(e => e.textContent = CATS.length);
+
+/* ============ CATEGORIES ============ */
+$('#catGrid').innerHTML = CATS.map(c => {
+  const n = PRODUCTS.filter(p => p.cat === c.id).length;
+  return `<button data-cat="${c.id}" class="group shrink-0 snap-start w-[68px] md:w-auto flex flex-col items-center text-center" aria-label="${c.name}, ${n} models">
+    <span class="relative grid place-items-center w-16 h-16 md:w-24 md:h-24 rounded-full bg-white border border-line text-steel shadow-[0_8px_20px_-14px_rgba(15,34,51,.5)] group-hover:bg-steel group-hover:text-flame group-hover:border-steel group-hover:-translate-y-1 transition duration-300">
+      ${icon(c.icon, 'w-6 h-6 md:w-9 md:h-9')}
+      <span class="absolute -top-0.5 -right-0.5 md:top-0 md:right-0 grid place-items-center min-w-5 h-5 px-1 rounded-full bg-flame text-white text-[10px] font-bold ring-2 ring-mist">${n}</span>
+    </span>
+    <span class="mt-2.5 text-[12px] md:text-sm font-semibold leading-tight text-ink/80 group-hover:text-flame transition-colors">${c.short}</span></button>`;
+}).join('');
+$('#footCats').innerHTML = CATS.slice(0, 6).map(c => `<li><button data-cat="${c.id}" class="hover:text-white text-left">${c.name}</button></li>`).join('');
+$('#enqCat').innerHTML = CATS.map(c => `<option>${c.name}</option>`).join('') + '<option>Other / not sure</option>';
+
+/* ============ CATALOGUE: filter + search ============ */
+const state = { cat: 'all', q: '' };
+$('#chips').innerHTML = [{ id: 'all', name: 'All' }, ...CATS].map(c =>
+  `<button role="tab" data-chip="${c.id}" class="shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition-colors">${c.name}</button>`).join('');
+
+function card(p, i) {
+  const c = catOf(p.cat), chips = Object.values(p.specs).slice(0, 2), added = quote.includes(i);
+  return `<article class="group relative flex flex-col rounded-2xl md:rounded-3xl bg-white border border-line p-2 md:p-3 hover:-translate-y-1 hover:border-flame/40 hover:shadow-[0_22px_44px_-26px_rgba(15,34,51,.5)] transition duration-300">
+    <button data-detail="${i}" class="relative aspect-square md:aspect-[4/3] rounded-xl md:rounded-2xl overflow-hidden grid place-items-center" style="background:radial-gradient(circle at 50% 42%,#ffffff 0%,${c.tone[0]} 52%,${c.tone[1]} 135%)" aria-label="View ${p.name}">
+      <span class="absolute inset-0 opacity-[.35] bg-[radial-gradient(#0f2233_1px,transparent_1px)] bg-[size:14px_14px] [mask-image:radial-gradient(circle_at_center,transparent_35%,#000_100%)]"></span>
+      <span class="relative grid place-items-center w-16 h-16 md:w-24 md:h-24 rounded-full bg-white text-steel shadow-[0_14px_30px_-14px_rgba(15,34,51,.45)] group-hover:scale-110 transition-transform duration-300">${icon(c.icon, 'w-7 h-7 md:w-10 md:h-10')}</span>
+      <span class="absolute left-2 top-2 rounded-full bg-steel text-white px-2 py-0.5 text-[10px] md:text-[11px] font-bold">${p.badge}</span>
+      <span class="hidden md:grid absolute right-2 top-2 place-items-center w-8 h-8 rounded-full bg-white/90 text-steel opacity-0 group-hover:opacity-100 transition">${icon('eye', 'w-4 h-4')}</span>
+    </button>
+    <div class="flex-1 flex flex-col px-1 pt-3 pb-0.5">
+      <p class="text-[10px] md:text-[11px] font-semibold uppercase tracking-[.12em] text-flame truncate">${c.short}</p>
+      <button data-detail="${i}" class="text-left font-semibold text-[14px] md:text-base leading-snug mt-1 line-clamp-2 hover:text-flame transition-colors">${p.name}</button>
+      <div class="hidden md:flex flex-wrap gap-1.5 mt-2.5">${chips.map(v => `<span class="rounded-full bg-mist px-2.5 py-1 text-[11px] font-medium text-ink/70">${v}</span>`).join('')}</div>
+      <div class="mt-auto pt-3 flex items-center gap-2">
+        ${addBtn(i, added)}
+        <a href="${wa(`${GREET}\nPlease share the best price for: ${p.name}.\n\nName: \nCity: \nQuantity: `)}" target="_blank" rel="noopener" class="grid place-items-center shrink-0 w-10 h-10 rounded-xl bg-wa text-white hover:brightness-95 active:scale-95 transition" aria-label="Ask price for ${p.name} on WhatsApp">${WA_ICON('w-5 h-5')}</a>
+      </div>
+    </div></article>`;
+}
+function addBtn(i, added) {
+  return `<button data-add="${i}" aria-pressed="${added}" class="flex-1 min-w-0 inline-flex justify-center items-center gap-1.5 rounded-xl h-10 px-2 text-sm font-semibold active:scale-95 transition ${added ? 'bg-flame text-white' : 'bg-steel text-white hover:bg-steel-2'}">${icon(added ? 'check' : 'plus', 'w-4 h-4 shrink-0')}<span class="truncate">${added ? 'Added' : 'Quote'}</span></button>`;
+}
+function syncAddButtons() {
+  $$('[data-add]').forEach(b => { const i = +b.dataset.add, added = quote.includes(i); if ((b.getAttribute('aria-pressed') === 'true') !== added) b.outerHTML = addBtn(i, added); });
+  refreshIcons();
+}
+function render() {
+  const q = state.q.trim().toLowerCase();
+  const list = PRODUCTS.map((p, i) => [p, i]).filter(([p]) =>
+    (state.cat === 'all' || p.cat === state.cat) &&
+    (!q || q.split(/\s+/).every(w => [p.name, catOf(p.cat).name, p.badge, p.desc, p.specs.Fuel || '', p.specs.Use || p.specs.Best_for || ''].join(' ').toLowerCase().includes(w))));
+  $('#grid').innerHTML = list.map(([p, i]) => card(p, i)).join('');
+  $('#resultCount').textContent = list.length;
+  $('#empty').classList.toggle('hidden', list.length > 0);
+  $$('#chips [data-chip]').forEach(b => { const on = b.dataset.chip === state.cat;
+    b.setAttribute('aria-selected', on); b.classList.toggle('bg-steel', on); b.classList.toggle('text-white', on); b.classList.toggle('border-steel', on);
+    b.classList.toggle('bg-white', !on); b.classList.toggle('border-line', !on); });
+  $('#clearSearch').classList.toggle('hidden', !state.q);
+  refreshIcons();
+}
+function setCat(id, scroll = true) {
+  state.cat = id; render();
+  const chip = $(`#chips [data-chip="${id}"]`); chip?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+  if (scroll) $('#products').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+}
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-cat]'); if (c) setCat(c.dataset.cat);
+  const ch = e.target.closest('[data-chip]'); if (ch) setCat(ch.dataset.chip, false);
+  const qk = e.target.closest('[data-quick]'); if (qk) setCat(qk.dataset.quick);
+});
+let t; $('#searchInput').addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { state.q = e.target.value; render(); }, 120); });
+$('#clearSearch').addEventListener('click', () => { $('#searchInput').value = ''; state.q = ''; render(); $('#searchInput').focus(); });
+$('#heroSearch').addEventListener('submit', e => { e.preventDefault(); state.cat = 'all'; state.q = $('#heroInput').value; $('#searchInput').value = state.q; render(); $('#products').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
+$$('[data-open-search]').forEach(b => b.addEventListener('click', () => {
+  $('#products').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  setTimeout(() => $('#searchInput').focus({ preventScroll: true }), reduce ? 0 : 450);
+}));
+
+/* ============ OVERLAYS ============ */
+let openEl = null, lastFocus = null;
+function openPanel(el) {
+  closePanel(); lastFocus = document.activeElement; openEl = el; el.hidden = false;
+  void el.offsetWidth; // apply the closed position first so the slide-in animates
+  el.classList.add('open'); $('#scrim').classList.add('open');
+  document.body.style.overflow = 'hidden'; setTimeout(() => el.querySelector('[data-close]')?.focus(), 50);
+}
+function closePanel() {
+  if (!openEl) return; const el = openEl; openEl = null;
+  el.classList.remove('open'); $('#scrim').classList.remove('open'); document.body.style.overflow = '';
+  setTimeout(() => { if (!el.classList.contains('open')) el.hidden = true; }, 320); lastFocus?.focus?.();
+}
+$('#scrim').addEventListener('click', closePanel);
+document.addEventListener('keydown', e => e.key === 'Escape' && closePanel());
+$$('[data-close]').forEach(b => b.addEventListener('click', closePanel));
+
+/* product detail */
+let current = null;
+function showDetail(i) {
+  const p = PRODUCTS[i], c = catOf(p.cat); current = i;
+  $('#dCat').textContent = c.name; $('#dTitle').textContent = p.name; $('#dDesc').textContent = p.desc;
+  $('#dMedia').style.background = `radial-gradient(circle at 50% 45%,#ffffff 0%,${c.tone[0]} 50%,${c.tone[1]} 130%)`;
+  $('#dMedia').innerHTML = `
+    <span class="absolute inset-0 opacity-30 bg-[radial-gradient(#0f2233_1px,transparent_1px)] bg-[size:16px_16px] [mask-image:radial-gradient(circle_at_center,transparent_30%,#000_100%)]"></span>
+    <span class="absolute w-[72%] md:w-[78%] aspect-square rounded-full border border-white/80"></span>
+    <span class="relative grid place-items-center w-40 h-40 md:w-60 md:h-60 rounded-full bg-white text-steel shadow-[0_30px_60px_-24px_rgba(15,34,51,.45)]">${icon(c.icon, 'w-16 h-16 md:w-24 md:h-24')}</span>
+    <span class="absolute left-4 top-4 md:left-6 md:top-6 rounded-full bg-steel text-white px-3 py-1 text-xs md:text-sm font-bold">${p.badge}</span>
+    <span class="absolute bottom-4 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 rounded-full bg-white/90 backdrop-blur px-3 py-1.5 text-xs font-medium text-ink/70 whitespace-nowrap">${icon('camera', 'w-3.5 h-3.5')}Real photo coming soon</span>`;
+  $('#dSpecs').innerHTML = Object.entries(p.specs).map(([k, v]) => `<div class="rounded-2xl bg-mist p-3 md:p-3.5"><p class="text-[11px] font-medium uppercase tracking-wide text-ink/50">${k.replace('_', ' ')}</p><p class="mt-0.5 font-semibold text-sm leading-snug">${v}</p></div>`).join('');
+  const rel = PRODUCTS.map((x, j) => [x, j]).filter(([x, j]) => x.cat === p.cat && j !== i);
+  $('#dRelatedWrap').classList.toggle('hidden', !rel.length);
+  $('#dRelated').innerHTML = rel.map(([x, j]) => `<button data-detail="${j}" class="shrink-0 inline-flex items-center gap-2 rounded-full border border-line pl-1.5 pr-3.5 py-1.5 text-sm font-medium hover:border-flame hover:text-flame transition-colors"><span class="rounded-full bg-steel text-white px-2 py-0.5 text-[10px] font-bold">${x.badge}</span>${x.name}</button>`).join('');
+  $('#dWa').href = wa(`${GREET}\nPlease share the best price for: ${p.name}.\n\nName: \nCity: \nQuantity: \n\nThank you!`);
+  $('#dBody').scrollTop = 0;
+  syncDetailBtn(); refreshIcons();
+}
+document.addEventListener('click', e => {
+  const d = e.target.closest('[data-detail]'); if (!d) return;
+  showDetail(+d.dataset.detail);
+  if (openEl !== $('#detail')) openPanel($('#detail'));
+});
+
+/* ============ QUOTE LIST (saved in this browser) ============ */
+let quote = JSON.parse(localStorage.getItem('khanexQuote') || '[]').filter(i => PRODUCTS[i]);
+const save = () => localStorage.setItem('khanexQuote', JSON.stringify(quote));
+/* open WhatsApp reliably: phones go straight to the app (same tab); desktop tries a new tab,
+   and if the browser blocks it, opens in this tab instead */
+function openWhatsApp(url) {
+  toast('Opening WhatsApp…');
+  if (IS_PHONE) { location.href = url; return; }
+  const w = window.open(url, '_blank');
+  if (!w) location.href = url;
+}
+
+function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.remove('opacity-0', 'translate-y-3'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.add('opacity-0', 'translate-y-3'), 1800); }
+function syncCount(bump) {
+  $$('[data-quote-count]').forEach(b => { b.textContent = quote.length; b.classList.toggle('hidden', !quote.length); if (bump) { b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); } });
+}
+function syncDetailBtn() {
+  if (current == null) return; const inList = quote.includes(current), b = $('#dQuote');
+  b.innerHTML = inList ? `${icon('check', 'w-5 h-5')}In quote list` : `${icon('plus', 'w-5 h-5')}Add to quote`;
+  b.classList.toggle('bg-steel', inList); b.classList.toggle('text-white', inList); refreshIcons();
+}
+function add(i) { if (!quote.includes(i)) { quote.push(i); save(); syncCount(true); toast('Added to quote list ✓'); } else toast('Already in your quote list'); syncDetailBtn(); renderQuote(); syncAddButtons(); }
+document.addEventListener('click', e => { const a = e.target.closest('[data-add]'); if (!a) return; const i = +a.dataset.add; if (quote.includes(i)) { quote = quote.filter(x => x !== i); save(); syncCount(); renderQuote(); syncDetailBtn(); syncAddButtons(); toast('Removed from quote list'); } else add(i); });
+$('#dQuote').addEventListener('click', () => { if (quote.includes(current)) { quote = quote.filter(x => x !== current); save(); syncCount(); syncDetailBtn(); renderQuote(); syncAddButtons(); } else add(current); });
+function renderQuote() {
+  $('#qList').innerHTML = quote.map(i => { const p = PRODUCTS[i], c = catOf(p.cat);
+    return `<li class="flex items-center gap-3 rounded-2xl border border-line p-3"><span class="grid place-items-center shrink-0 w-12 h-12 rounded-xl text-steel" style="background:linear-gradient(135deg,${c.tone[0]},${c.tone[1]})">${icon(c.icon)}</span>
+      <span class="flex-1 min-w-0"><b class="block text-sm font-semibold leading-snug">${p.name}</b><span class="text-xs text-ink/50">${c.name}</span></span>
+      <button data-remove="${i}" class="grid place-items-center w-9 h-9 rounded-lg hover:bg-mist text-ink/50 hover:text-ink" aria-label="Remove ${p.name}">${icon('trash-2', 'w-4 h-4')}</button></li>`; }).join('');
+  const empty = !quote.length; $('#qList').classList.toggle('hidden', empty); $('#qEmpty').classList.toggle('hidden', !empty); $('#qSend').disabled = empty; refreshIcons();
+}
+document.addEventListener('click', e => { const r = e.target.closest('[data-remove]'); if (!r) return; quote = quote.filter(x => x !== +r.dataset.remove); save(); syncCount(); renderQuote(); syncDetailBtn(); syncAddButtons(); });
+$$('[data-open-quote]').forEach(b => b.addEventListener('click', () => { renderQuote(); openPanel($('#quote')); }));
+/* required Name + City: highlight empty fields with a clear message (no tiny browser bubble) */
+function checkRequired(form) {
+  let first = null;
+  form.querySelectorAll('[required]').forEach(inp => {
+    const bad = !inp.value.trim();
+    inp.classList.toggle('border-red-500', bad); inp.classList.toggle('ring-4', bad); inp.classList.toggle('ring-red-500/15', bad);
+    inp.setAttribute('aria-invalid', bad);
+    if (bad && !first) first = inp;
+  });
+  form.querySelector('[data-form-error]')?.classList.toggle('hidden', !first);
+  if (first) { first.focus(); toast('Please enter your name and city'); }
+  return !first;
+}
+document.querySelectorAll('form[novalidate] [required]').forEach(inp => inp.addEventListener('input', () => {
+  if (inp.value.trim()) { inp.classList.remove('border-red-500', 'ring-4', 'ring-red-500/15'); inp.removeAttribute('aria-invalid'); }
+  const form = inp.form; if ([...form.querySelectorAll('[required]')].every(x => x.value.trim())) form.querySelector('[data-form-error]')?.classList.add('hidden');
+}));
+$('#qForm').addEventListener('submit', e => {
+  e.preventDefault(); if (!checkRequired(e.target)) return; const f = new FormData(e.target);
+  const items = quote.map((i, n) => `${n + 1}. ${PRODUCTS[i].name}`).join('\n');
+  openWhatsApp(wa(`${GREET}\nPlease send me a quotation for:\n${items}\n\nName: ${f.get('name').trim()}\nCity: ${f.get('city').trim()}\n\nThank you!`));
+});
+$('#enquiry').addEventListener('submit', e => {
+  e.preventDefault(); if (!checkRequired(e.target)) return; const f = new FormData(e.target);
+  openWhatsApp(wa(`${GREET}\nPlease share the best price.\n\nMachine: ${f.get('cat')}\nDetails: ${f.get('msg').trim() || '-'}\nName: ${f.get('name').trim()}\nCity: ${f.get('city').trim()}\n\nThank you!`));
+});
+
+/* ============ REVEAL ON SCROLL (once) ============ */
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .12 });
+function watchReveal() { $$('.reveal:not(.in)').forEach(el => io.observe(el)); }
+
+/* ============ DEMO: COLOUR STYLES (client picks one, then we keep only that) ============ */
+const THEMES = {
+  flame:    { name: 'Flame & Steel',  steel: '#0f2233', 'steel-2': '#18324a', flame: '#f26b1d', 'flame-dark': '#d9560c', tint: '#fff4ec', mist: '#eef2f5', line: '#dde3ea', ink: '#0f1c2a' },
+  teal:     { name: 'Ocean Teal',     steel: '#0b2e33', 'steel-2': '#12424a', flame: '#0d9488', 'flame-dark': '#0f766e', tint: '#e6f6f4', mist: '#eef4f4', line: '#d6e4e3', ink: '#0b1f22' },
+  charcoal: { name: 'Charcoal & Red', steel: '#1b1b1d', 'steel-2': '#2b2b2e', flame: '#d62839', 'flame-dark': '#b31f2e', tint: '#fdecee', mist: '#f3f3f1', line: '#e2e2df', ink: '#171717' },
+  royal:    { name: 'Royal & Amber',  steel: '#13245a', 'steel-2': '#1c3374', flame: '#d98306', 'flame-dark': '#b86e04', tint: '#fff5e3', mist: '#eef1f8', line: '#dbe1ee', ink: '#0f1733' },
+};
+function applyTheme(key, persist = true) {
+  const t = THEMES[key] || THEMES.flame; key = THEMES[key] ? key : 'flame';
+  const root = document.documentElement.style;
+  Object.entries(t).forEach(([k, v]) => k !== 'name' && root.setProperty('--color-' + k, v));
+  document.querySelector('meta[name="theme-color"]').content = t.steel;
+  $$('#themeOptions [data-theme]').forEach(b => { const on = b.dataset.theme === key; b.setAttribute('aria-checked', on);
+    b.classList.toggle('border-ink', on); b.classList.toggle('ring-2', on); b.classList.toggle('border-line', !on); });
+  if (persist) { localStorage.setItem('khanexTheme', key); const u = new URL(location); u.searchParams.set('theme', key); history.replaceState(null, '', u); }
+}
+$('#themeOptions').innerHTML = Object.entries(THEMES).map(([k, t]) => `<button data-theme="${k}" role="radio" class="shrink-0 inline-flex items-center gap-2 rounded-full border border-line bg-white pl-1.5 pr-3 py-1 font-semibold ring-ink/10 hover:border-ink/40 transition">
+  <span class="flex -space-x-1.5"><span class="w-4 h-4 rounded-full ring-2 ring-white" style="background:${t.steel}"></span><span class="w-4 h-4 rounded-full ring-2 ring-white" style="background:${t.flame}"></span><span class="w-4 h-4 rounded-full ring-2 ring-white border border-black/10" style="background:${t.tint}"></span></span>${t.name}</button>`).join('');
+$('#themeOptions').addEventListener('click', e => { const b = e.target.closest('[data-theme]'); if (b) { applyTheme(b.dataset.theme); toast(`Colour style: ${THEMES[b.dataset.theme].name}`); } });
+$('#themeHide').addEventListener('click', () => $('#themeBar').remove());
+applyTheme(new URLSearchParams(location.search).get('theme') || localStorage.getItem('khanexTheme') || 'flame', false);
+
+/* team contact WhatsApp links */
+$$('[data-wa-text]').forEach(a => { a.href = wa(`${GREET}\n${a.dataset.waText.replace(/\\n/g, '\n')}\n\nName: \nCity: `); a.target = '_blank'; a.rel = 'noopener'; });
+$$('[data-wa-icon]').forEach(e => e.outerHTML = WA_ICON('w-4 h-4'));
+/* reviews: duplicate cards once so the slide loops without a gap */
+(function () {
+  const track = $('#revTrack'); if (!track) return;
+  [...track.children].forEach(c => { const copy = c.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); track.appendChild(copy); });
+  const vp = $('#revViewport');
+  vp.addEventListener('touchstart', () => track.classList.add('paused'), { passive: true });
+  vp.addEventListener('touchend', () => setTimeout(() => track.classList.remove('paused'), 1500), { passive: true });
+})();
+
+/* side menu */
+$('#menuBtn').addEventListener('click', () => { openPanel($('#menu')); $('#menuBtn').setAttribute('aria-expanded', 'true'); });
+$$('[data-menu-link]').forEach(a => a.addEventListener('click', () => closePanel()));
+new MutationObserver(() => $('#menuBtn').setAttribute('aria-expanded', String($('#menu').classList.contains('open')))).observe($('#menu'), { attributes: true, attributeFilter: ['class'] });
+
+render(); renderQuote(); syncCount(); watchReveal(); refreshIcons();
+</script>
+</body>
+</html>
