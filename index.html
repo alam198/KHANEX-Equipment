@@ -548,7 +548,7 @@ const PRODUCTS = [
   P('rotary', 'Rotary Rack Oven 32 Tray', '32 T', { Trays: '32', Fuel: 'Diesel / gas / electric', Rack: 'Rotating trolley', Steam: 'Built-in steam' }, 'Industrial capacity for large production lines.'),
   P('rotary', 'Convection Oven 5 Tray', '5 T', { Trays: '5', Air: 'Fan-forced convection', Control: 'Digital', Power: 'Electric' }, 'Fast, even baking for cookies, puffs and croissants.'),
   P('sheeter', 'Dough Sheeter 520 mm Table Top', '520 mm', { Width: '520 mm', Model: 'Table top', Body: 'Stainless steel', Best_for: 'Puff, croissant, pizza' }, 'Space-saving sheeter for pastry and pizza bases.'),
-  P('sheeter', 'Dough Sheeter 630 mm Floor Model', '630 mm', { Width: '630 mm', Model: 'Floor standing, foldable', Body: 'Stainless steel', Best_for: 'Puff, croissant, pastry' }, 'Full-size sheeter for laminated dough production.'),
+  P('sheeter', 'Dough Sheeter 630', '630 mm', { Width: '630 mm', Model: 'Floor standing, foldable', Body: 'Stainless steel', Best_for: 'Puff, croissant, pastry' }, 'Full-size sheeter for laminated dough production.'),
   P('divider', 'Semi Automatic Bun Divider Rounder', '30 pcs', { Output: '30 pieces per cycle', Type: 'Semi automatic', Body: 'Stainless steel', Use: 'Buns, pav, rolls' }, 'Divides and rounds dough into equal buns in seconds.'),
   P('divider', 'Conical Dough Rounder', 'Conical', { Type: 'Conical rounder', Body: 'Stainless steel', Use: 'Bread & pizza dough balls', Power: 'Electric' }, 'Smooth, even dough balls for bread and pizza.'),
   P('slicer', 'Bread Slicer 12 mm', '12 mm', { Slice: '12 mm', Blades: '31 blades', Body: 'Stainless steel', Use: 'Sandwich & milk bread' }, 'Clean, even slices for packed bread.'),
@@ -560,14 +560,20 @@ const PRODUCTS = [
 ];
 
 /* real photos from KHANEX (others still show icons until photos arrive) */
-const PHOTOS = { 'Planetary Mixer 7\u00a0L': 'images/planetary-mixer-7l.jpg', 'Gas Deck Oven 2 Deck 4 Tray': 'images/gas-deck-oven-2d4t.jpg' };
-PRODUCTS.forEach(p => { if (PHOTOS[p.name]) p.img = PHOTOS[p.name]; });
+// fit: 'contain' for photos on a plain white background, 'cover' for photos with a real background
+const PHOTOS = {
+  'Planetary Mixer 7\u00a0L': [{ src: 'images/planetary-mixer-7l.jpg', fit: 'contain' }],
+  'Gas Deck Oven 2 Deck 4 Tray': [{ src: 'images/gas-deck-oven-2d4t.jpg', fit: 'cover' }],
+  'Dough Sheeter 630': [1, 2, 3, 4].map(n => ({ src: `images/dough-sheeter-${n}.jpg`, fit: 'cover' })),
+};
+PRODUCTS.forEach(p => { const ph = PHOTOS[p.name]; if (ph) { p.imgs = ph; p.img = ph[0].src; p.fit = ph[0].fit; } });
+const imgFitClass = fit => fit === 'cover' ? 'absolute inset-0 w-full h-full object-cover' : 'absolute inset-0 w-full h-full object-contain p-3 bg-white';
 /* slider: shown names + which product each slide opens */
 const SLIDES = [
   { title: 'Planetary Mixer 7Ltr',        product: 'Planetary Mixer 7\u00a0L' },
   { title: '2Deck 4Tray Gas Oven',        product: 'Gas Deck Oven 2 Deck 4 Tray' },
   { title: 'Spiral Dough Mixer 60Ltr',    product: 'Spiral Dough Mixer 60\u00a0L' },
-  { title: 'Dough Sheeter 630mm',         product: 'Dough Sheeter 630\u00a0mm Floor Model' },
+  { title: 'Dough Sheeter 630',           product: 'Dough Sheeter 630' },
   { title: 'Rotary Rack Oven 16 Tray',    product: 'Rotary Rack Oven 16 Tray' },
 ];
 
@@ -616,7 +622,7 @@ function card(p, i) {
   return `<article class="group relative flex flex-col rounded-2xl md:rounded-3xl bg-white border border-line p-2 md:p-3 hover:-translate-y-1 hover:border-flame/40 hover:shadow-[0_22px_44px_-26px_rgba(15,34,51,.5)] transition duration-300">
     <button data-detail="${i}" class="relative aspect-square md:aspect-[4/3] rounded-xl md:rounded-2xl overflow-hidden grid place-items-center" style="background:radial-gradient(circle at 50% 42%,#ffffff 0%,${c.tone[0]} 52%,${c.tone[1]} 135%)" aria-label="View ${p.name}">
       <span class="absolute inset-0 opacity-[.35] bg-[radial-gradient(#0f2233_1px,transparent_1px)] bg-[size:14px_14px] [mask-image:radial-gradient(circle_at_center,transparent_35%,#000_100%)]"></span>
-      <span class="relative grid place-items-center w-16 h-16 md:w-24 md:h-24 rounded-full bg-white text-steel shadow-[0_14px_30px_-14px_rgba(15,34,51,.45)] group-hover:scale-110 transition-transform duration-300">${icon(c.icon, 'w-7 h-7 md:w-10 md:h-10')}</span>${p.img ? `<img src="${p.img}" alt="${p.name}" class="absolute inset-0 w-full h-full object-contain p-3 bg-white" loading="lazy">` : ''}
+      <span class="relative grid place-items-center w-16 h-16 md:w-24 md:h-24 rounded-full bg-white text-steel shadow-[0_14px_30px_-14px_rgba(15,34,51,.45)] group-hover:scale-110 transition-transform duration-300">${icon(c.icon, 'w-7 h-7 md:w-10 md:h-10')}</span>${p.img ? `<img src="${p.img}" alt="${p.name}" class="${imgFitClass(p.fit)}" loading="lazy">${p.imgs.length > 1 ? `<span class="absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-full bg-steel/85 text-white px-2 py-0.5 text-[10px] font-bold">${icon('images', 'w-3 h-3')}${p.imgs.length}</span>` : ''}` : ''}
       <span class="absolute left-2 top-2 rounded-full bg-steel text-white px-2 py-0.5 text-[10px] md:text-[11px] font-bold">${p.badge}</span>
       <span class="hidden md:grid absolute right-2 top-2 place-items-center w-8 h-8 rounded-full bg-white/90 text-steel opacity-0 group-hover:opacity-100 transition">${icon('eye', 'w-4 h-4')}</span>
     </button>
@@ -688,11 +694,30 @@ $$('[data-close]').forEach(b => b.addEventListener('click', closePanel));
 
 /* product detail */
 let current = null;
+/* details photo gallery (arrows, thumbnails, swipe) */
+let gIdx = 0;
+function galleryHTML(p, n) {
+  const ph = p.imgs[n], many = p.imgs.length > 1;
+  const main = ph.fit === 'cover'
+    ? `<img src="${ph.src}" alt="${p.name}, photo ${n + 1}" class="absolute inset-0 w-full h-full object-cover" draggable="false">`
+    : `<span class="absolute inset-0 bg-white"></span><img src="${ph.src}" alt="${p.name}" class="relative max-h-[88%] max-w-[88%] object-contain" draggable="false">`;
+  return main + `<span class="absolute left-4 top-4 md:left-6 md:top-6 rounded-full bg-steel text-white px-3 py-1 text-xs md:text-sm font-bold">${p.badge}</span>` + (many ? `
+    <button data-gstep="-1" class="absolute left-3 top-1/2 -translate-y-1/2 grid place-items-center w-10 h-10 rounded-full bg-white/95 shadow-lg text-steel active:scale-95 transition" aria-label="Previous photo">${icon('chevron-left', 'w-5 h-5')}</button>
+    <button data-gstep="1" class="absolute right-3 top-1/2 -translate-y-1/2 grid place-items-center w-10 h-10 rounded-full bg-white/95 shadow-lg text-steel active:scale-95 transition" aria-label="Next photo">${icon('chevron-right', 'w-5 h-5')}</button>
+    <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 rounded-xl bg-white/85 backdrop-blur p-1.5">${p.imgs.map((x, k) => `<button data-gimg="${k}" class="w-12 h-9 md:w-14 md:h-10 rounded-lg overflow-hidden ring-2 ${k === n ? 'ring-flame' : 'ring-transparent opacity-70 hover:opacity-100'} transition" aria-label="Photo ${k + 1}"><img src="${x.src}" alt="" class="w-full h-full object-cover"></button>`).join('')}</div>` : '');
+}
+function showPhoto(n) { const p = PRODUCTS[current]; if (!p?.imgs) return; gIdx = (n + p.imgs.length) % p.imgs.length; $('#dMedia').innerHTML = galleryHTML(p, gIdx); refreshIcons(); }
+$('#dMedia').addEventListener('click', e => { const st = e.target.closest('[data-gstep]'), th = e.target.closest('[data-gimg]'); if (st) showPhoto(gIdx + +st.dataset.gstep); if (th) showPhoto(+th.dataset.gimg); });
+let gx = null;
+$('#dMedia').addEventListener('touchstart', e => { gx = e.touches[0].clientX; }, { passive: true });
+$('#dMedia').addEventListener('touchend', e => { if (gx === null) return; const dx = e.changedTouches[0].clientX - gx; if (Math.abs(dx) > 40) showPhoto(gIdx + (dx < 0 ? 1 : -1)); gx = null; }, { passive: true });
+
+
 function showDetail(i) {
-  const p = PRODUCTS[i], c = catOf(p.cat); current = i;
+  const p = PRODUCTS[i], c = catOf(p.cat); current = i; gIdx = 0;
   $('#dCat').textContent = c.name; $('#dTitle').textContent = p.name; $('#dDesc').textContent = p.desc;
   $('#dMedia').style.background = `radial-gradient(circle at 50% 45%,#ffffff 0%,${c.tone[0]} 50%,${c.tone[1]} 130%)`;
-  $('#dMedia').innerHTML = p.img ? `<span class="absolute inset-0 bg-white"></span><img src="${p.img}" alt="${p.name}" class="relative max-h-[88%] max-w-[88%] object-contain"><span class="absolute left-4 top-4 md:left-6 md:top-6 rounded-full bg-steel text-white px-3 py-1 text-xs md:text-sm font-bold">${p.badge}</span>` : `
+  $('#dMedia').innerHTML = p.img ? galleryHTML(p, 0) : `
     <span class="absolute inset-0 opacity-30 bg-[radial-gradient(#0f2233_1px,transparent_1px)] bg-[size:16px_16px] [mask-image:radial-gradient(circle_at_center,transparent_30%,#000_100%)]"></span>
     <span class="absolute w-[72%] md:w-[78%] aspect-square rounded-full border border-white/80"></span>
     <span class="relative grid place-items-center w-40 h-40 md:w-60 md:h-60 rounded-full bg-white text-steel shadow-[0_30px_60px_-24px_rgba(15,34,51,.45)]">${icon(c.icon, 'w-16 h-16 md:w-24 md:h-24')}</span>
@@ -821,7 +846,7 @@ new MutationObserver(() => $('#menuBtn').setAttribute('aria-expanded', String($(
   const slides = SLIDES.map(sl => ({ ...sl, i: PRODUCTS.findIndex(p => p.name === sl.product) })).filter(sl => sl.i > -1);
   track.innerHTML = slides.map(({ title, i }, n) => { const p = PRODUCTS[i], c = catOf(p.cat), specs = Object.entries(p.specs).slice(0, 3).map(([k, v]) => v.length <= 3 ? `${k.replace('_', ' ')} ${v}` : v);
     const media = p.img
-      ? `<img src="${p.img}" alt="${title}" class="relative max-h-[85%] max-w-[85%] object-contain drop-shadow-[0_24px_30px_rgba(15,34,51,.25)]" draggable="false">`
+      ? (p.fit === 'cover' ? `<img src="${p.img}" alt="${title}" class="absolute inset-0 w-full h-full object-cover" draggable="false">` : `<img src="${p.img}" alt="${title}" class="relative max-h-[85%] max-w-[85%] object-contain drop-shadow-[0_24px_30px_rgba(15,34,51,.25)]" draggable="false">`)
       : `<span class="relative grid place-items-center w-32 h-32 md:w-44 md:h-44 rounded-full bg-white text-steel shadow-[0_24px_50px_-20px_rgba(15,34,51,.45)]">${icon(c.icon, 'w-14 h-14 md:w-20 md:h-20')}</span><span class="absolute bottom-4 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-ink/60 whitespace-nowrap">${icon('camera', 'w-3.5 h-3.5')}Photo coming soon</span>`;
     return `<article class="shrink-0 w-full grid md:grid-cols-2" role="group" aria-roledescription="slide" aria-label="${n + 1} of ${slides.length}: ${title}">
       <div class="relative h-64 sm:h-80 md:h-[420px] grid place-items-center overflow-hidden" style="background:radial-gradient(circle at 50% 45%,#ffffff 0%,${c.tone[0]} 55%,${c.tone[1]} 140%)">${media}
