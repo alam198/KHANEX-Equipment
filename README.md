@@ -65,6 +65,17 @@ Names, specs and photos below come from KHANEX's own machine sheet ("Imported" +
 
 Sheet points to confirm: 30 L gear mixer lists a 25 L bowl; 80 L spiral (twin timer) lists a 70 L bowl; "Spiral Mixer 25 kg" lists 35 kg flour (same as 35 kg model); "Indian" tab "Spiral Mixer 30Kg" has the same specs as the 35 kg model (not added twice) and row 6 of that tab has no name (not added); the 3 Deck 6 Tray electric oven mentions a gas burner (left out); rotary 36 / 44 tray mention wood fuel.
 
+## Photos and loading speed
+
+`images/*.jpg` are the originals. The page loads WebP copies made from them: `images/thumb/` (max 480 px, about 9 KB each) for product cards, the category menu, the floating hero photos and gallery buttons, and `images/web/` (max 1200 px) for the slider, details view and zoom. The icon library loads in the background, so product cards appear without waiting for it.
+
+When you add or replace a photo, make both copies (macOS, `brew install webp`):
+
+```bash
+cd images && f=new-photo.jpg; b=${f%.jpg}; cwebp -q 72 -resize 480 0 "$f" -o "thumb/$b.webp"; cwebp -q 80 -resize 1200 0 "$f" -o "web/$b.webp"
+```
+(use `-resize 0 480` / `-resize 0 1200` for tall photos, and never enlarge a small photo). Then add it to `PHOTOS` as `pic('new-photo.jpg')`.
+
 ## Deploy
 
 Static site: `index.html` + `404.html`. Upload as-is to any host, or push to the client repo with `tools/push-client.sh khanex-equipment <repo-url>`.
