@@ -59,8 +59,8 @@
   .bump{animation:bump .4s ease}@keyframes bump{40%{transform:scale(1.35)}}
   /* desktop mega menu */
   .mega{visibility:hidden;pointer-events:none}
-  .mega .mega-box{opacity:0;transform:translateY(-8px);transition:opacity .18s ease,transform .22s cubic-bezier(.2,.8,.2,1)}
-  .mega.open{visibility:visible;pointer-events:auto}.mega.open .mega-box{opacity:1;transform:none}
+  .mega .mega-box{opacity:0;transform:translateY(-6px);transition:opacity .1s ease,transform .1s ease}
+  .mega.open{visibility:visible;pointer-events:auto}.mega.open .mega-box{opacity:1;transform:none;transition:opacity .18s ease,transform .22s cubic-bezier(.2,.8,.2,1)}
   #megaBtn[aria-expanded=true]{color:var(--color-flame)}#megaBtn[aria-expanded=true] .mega-chev{transform:rotate(180deg)}
   .mega-item[aria-current=true]{background:#fff;color:var(--color-flame);box-shadow:0 6px 16px -12px rgba(15,34,51,.4)}
   .mega-item[aria-current=true] .mega-arrow{opacity:1;transform:none}
@@ -913,12 +913,22 @@ $('#footCats').innerHTML = CATS.slice(0, 6).map(c => `<li><button data-cat="${c.
       <div class="mt-4 grid grid-cols-4 gap-3">${(many ? items.slice(0, MAX - 1) : items).map(tile).join('')}${many ? `<button type="button" data-cat="${c.id}" class="grid place-items-center content-center gap-1 rounded-2xl border border-dashed border-line text-sm font-semibold text-ink/60 hover:border-flame hover:text-flame transition"><span class="font-display text-2xl text-steel">+${items.length - MAX + 1}</span>more machines</button>` : ''}</div></div>`;
     refreshIcons();
   }
-  let t = null, open = false;
-  const setOpen = on => { clearTimeout(t); if (on === open) return; open = on; panel.classList.toggle('open', on); btn.setAttribute('aria-expanded', on); };
-  const later = on => { clearTimeout(t); t = setTimeout(() => setOpen(on), on ? 120 : 200); };
+  let open = false, openT = null, closeT = null;
+  const setOpen = on => { clearTimeout(openT); clearTimeout(closeT); openT = closeT = null; if (on === open) return; open = on; panel.classList.toggle('open', on); btn.setAttribute('aria-expanded', on); };
+  // hover: opens after a short pause, closes the moment the mouse leaves the link and the panel
+  // (only moving from the link straight down into the panel gets a tiny grace time)
+  const scheduleOpen = ms => { cancelClose(); clearTimeout(openT); openT = setTimeout(() => setOpen(true), ms); };
+  const cancelClose = () => { clearTimeout(closeT); closeT = null; };
+  const scheduleClose = ms => { clearTimeout(openT); openT = null; if (!open) return; if (!ms) return setOpen(false); if (!closeT) closeT = setTimeout(() => setOpen(false), ms); };
+  const box = panel.querySelector('.mega-box');
+  const overBox = (x, y) => { const r = box.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top - 2 && y <= r.bottom; };
   showCat(CATS[0].id);
   if (matchMedia('(pointer: fine)').matches) {
-    [btn, panel].forEach(el => { el.addEventListener('mouseenter', () => later(true)); el.addEventListener('mouseleave', () => later(false)); });
+    btn.addEventListener('mouseenter', () => open ? cancelClose() : scheduleOpen(110));
+    btn.addEventListener('mouseleave', e => { if (!open) { clearTimeout(openT); return; } scheduleClose(e.clientY >= btn.getBoundingClientRect().bottom - 6 ? 90 : 0); });
+    // the panel row is wider than the white box: only the box itself keeps it open
+    panel.addEventListener('mousemove', e => overBox(e.clientX, e.clientY) ? cancelClose() : scheduleClose(0));
+    panel.addEventListener('mouseleave', e => { const r = btn.getBoundingClientRect(); if (!(e.clientX >= r.left && e.clientX <= r.right && e.clientY <= r.bottom + 2)) scheduleClose(0); });
     let ht = null;
     list.addEventListener('mouseover', e => { const b = e.target.closest('[data-mega]'); if (!b) return; clearTimeout(ht); ht = setTimeout(() => showCat(b.dataset.mega), 70); });
   }
