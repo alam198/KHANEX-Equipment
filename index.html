@@ -57,6 +57,14 @@
   .fab-glow{animation:fabGlow 2.4s ease-out infinite}.fab-glow-delay{animation-delay:1.2s}
   @keyframes fabGlow{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(1.7);opacity:0}}
   .bump{animation:bump .4s ease}@keyframes bump{40%{transform:scale(1.35)}}
+  /* desktop mega menu */
+  .mega{visibility:hidden;pointer-events:none}
+  .mega .mega-box{opacity:0;transform:translateY(-8px);transition:opacity .18s ease,transform .22s cubic-bezier(.2,.8,.2,1)}
+  .mega.open{visibility:visible;pointer-events:auto}.mega.open .mega-box{opacity:1;transform:none}
+  #megaBtn[aria-expanded=true]{color:var(--color-flame)}#megaBtn[aria-expanded=true] .mega-chev{transform:rotate(180deg)}
+  .mega-item[aria-current=true]{background:#fff;color:var(--color-flame);box-shadow:0 6px 16px -12px rgba(15,34,51,.4)}
+  .mega-item[aria-current=true] .mega-arrow{opacity:1;transform:none}
+  #megaBody .mega-grid{animation:megaIn .25s ease}@keyframes megaIn{from{opacity:0;transform:translateX(6px)}}
   /* hero: the industry word turns like a dice (3D flip up), the rest of the line stays still */
   .dice{display:inline-grid;vertical-align:bottom;perspective:800px;height:1.12em;line-height:1.12}
   .dice>*{grid-area:1/1}
@@ -113,7 +121,7 @@
       </span>
     </a>
     <nav class="hidden lg:flex items-center gap-7 text-[15px] font-medium" aria-label="Main">
-      <a href="#categories" class="hover:text-flame transition-colors">Categories</a>
+      <a href="#categories" id="megaBtn" class="inline-flex items-center gap-1 h-[72px] hover:text-flame transition-colors" aria-haspopup="true" aria-expanded="false" aria-controls="megaPanel">Categories<i data-lucide="chevron-down" class="mega-chev w-4 h-4 transition-transform"></i></a>
       <a href="#products" class="hover:text-flame transition-colors">All products</a>
       <a href="#about" class="hover:text-flame transition-colors">About</a>
       <a href="#reviews" class="hover:text-flame transition-colors">Reviews</a>
@@ -127,6 +135,15 @@
         <span data-quote-count class="hidden absolute -top-2 -right-2 min-w-5 h-5 px-1 rounded-full bg-flame text-white text-[11px] font-bold grid place-items-center">0</span>
       </button>
       <a href="#contact" class="hidden md:inline-flex items-center gap-2 rounded-xl bg-flame text-white px-5 py-2.5 font-semibold text-sm hover:bg-flame-dark active:scale-95 transition">Get best price</a>
+    </div>
+  </div>
+  <!-- desktop mega menu: hover "Categories" -> list of categories; hover a category -> its machines -->
+  <div id="megaPanel" class="mega hidden lg:block absolute inset-x-0 top-full" role="region" aria-label="Machine categories">
+    <div class="mx-auto max-w-7xl px-4 md:px-6">
+      <div class="mega-box grid grid-cols-[320px_minmax(0,1fr)] max-h-[calc(100vh-96px)] overflow-hidden rounded-b-3xl border border-t-0 border-line bg-white shadow-[0_30px_60px_-30px_rgba(15,34,51,.45)]">
+        <ul id="megaList" class="p-3 bg-mist/70 border-r border-line overflow-y-auto"></ul>
+        <div id="megaBody" class="p-6 overflow-y-auto"></div>
+      </div>
     </div>
   </div>
 </header>
@@ -160,8 +177,19 @@
   </div>
 </section>
 
+<!-- ============ CATEGORIES ============ -->
+<section id="categories" class="pt-8 pb-10 md:pt-14 md:pb-14 scroll-mt-20">
+  <div class="mx-auto max-w-7xl px-4 md:px-6">
+    <div class="flex items-end justify-between gap-4">
+      <h2 class="font-display font-bold text-xl md:text-3xl tracking-tight text-steel">Shop by category</h2>
+      <a href="#products" class="text-sm font-semibold text-flame whitespace-nowrap">View all →</a>
+    </div>
+    <div id="catGrid" class="no-bar mt-5 md:mt-10 -mx-4 px-4 flex gap-3 overflow-x-auto snap-x snap-mandatory [mask-image:linear-gradient(to_right,#000_82%,transparent)] md:[mask-image:none] md:px-0 md:flex-wrap md:justify-center md:gap-y-9 md:gap-x-2 md:max-w-[960px] md:mx-auto md:overflow-visible"></div>
+  </div>
+</section>
+
 <!-- ============ PRODUCT SLIDER (auto-slides, swipe on phones) ============ -->
-<section id="featured" class="pt-8 md:pt-12" aria-roledescription="carousel" aria-label="Featured machines">
+<section id="featured" class="pb-10 md:pb-16 scroll-mt-20" aria-roledescription="carousel" aria-label="Featured machines">
   <div class="mx-auto max-w-7xl px-4 md:px-6">
     <div class="flex items-end justify-between gap-4">
       <h2 class="font-display font-bold text-xl md:text-3xl tracking-tight text-steel">Featured machines</h2>
@@ -174,17 +202,6 @@
       <div class="absolute left-0 right-0 md:right-1/2 bottom-0 h-1 bg-line/60"><div id="slProgress" class="h-full bg-flame w-0"></div></div>
     </div>
     <div id="slDots" class="mt-4 flex justify-center gap-2" role="tablist" aria-label="Choose machine"></div>
-  </div>
-</section>
-
-<!-- ============ CATEGORIES ============ -->
-<section id="categories" class="py-10 md:py-16 scroll-mt-20">
-  <div class="mx-auto max-w-7xl px-4 md:px-6">
-    <div class="flex items-end justify-between gap-4">
-      <h2 class="font-display font-bold text-xl md:text-3xl tracking-tight text-steel">Shop by category</h2>
-      <a href="#products" class="text-sm font-semibold text-flame whitespace-nowrap">View all →</a>
-    </div>
-    <div id="catGrid" class="no-bar mt-5 md:mt-10 -mx-4 px-4 flex gap-3 overflow-x-auto snap-x snap-mandatory [mask-image:linear-gradient(to_right,#000_82%,transparent)] md:[mask-image:none] md:mx-0 md:px-0 md:grid md:grid-cols-7 md:gap-y-10 md:gap-x-4 md:overflow-visible"></div>
   </div>
 </section>
 
@@ -411,7 +428,7 @@
     <div class="mt-12 pt-6 border-t border-white/10 flex flex-wrap justify-between gap-2 text-xs text-white/50"><span>© 2026 KHANEX Equipment Private Limited. All rights reserved.</span><span>GSTIN: to be added</span></div>
     <div class="mt-10 pb-4 lg:pb-24 text-center">
       <p class="text-[11px] font-semibold uppercase tracking-[.35em] text-white/45">Designed & developed by</p>
-      <a href="https://techfami.com" target="_blank" rel="noopener" class="block mt-3 font-display font-bold lowercase leading-[.9] tracking-tighter whitespace-nowrap text-[11vw] lg:text-[130px] text-transparent bg-clip-text bg-gradient-to-b from-white/30 via-white/10 to-white/0 hover:from-flame/80 hover:via-flame/25 transition-colors duration-300" aria-label="Designed and developed by TechFami, techfami.com">techfami.com</a>
+      <a href="https://techfami.com" target="_blank" rel="noopener" class="block mt-3 font-display font-bold lowercase leading-[.9] tracking-tighter whitespace-nowrap text-[11vw] xl:text-[130px] text-transparent bg-clip-text bg-gradient-to-b from-white/30 via-white/10 to-white/0 hover:from-flame/80 hover:via-flame/25 transition-colors duration-300" aria-label="Designed and developed by TechFami, techfami.com">techfami.com</a>
     </div>
   </div>
 </footer>
@@ -864,7 +881,7 @@ $$('[data-stat="products"]').forEach(e => e.textContent = PRODUCTS.length); $$('
 /* ============ CATEGORIES ============ */
 $('#catGrid').innerHTML = CATS.map(c => {
   const n = PRODUCTS.filter(p => p.cat === c.id).length;
-  return `<button data-cat="${c.id}" class="group shrink-0 snap-start w-[68px] md:w-auto flex flex-col items-center text-center" aria-label="${c.name}, ${n} models">
+  return `<button data-cat="${c.id}" class="group shrink-0 snap-start w-[68px] md:w-[128px] flex flex-col items-center text-center" aria-label="${c.name}, ${n} models">
     <span class="relative grid place-items-center w-16 h-16 md:w-24 md:h-24 rounded-full bg-white border border-line text-steel shadow-[0_8px_20px_-14px_rgba(15,34,51,.5)] group-hover:bg-steel group-hover:text-flame group-hover:border-steel group-hover:-translate-y-1 transition duration-300">
       ${icon(c.icon, 'w-6 h-6 md:w-9 md:h-9')}
       <span class="absolute -top-0.5 -right-0.5 md:top-0 md:right-0 grid place-items-center min-w-5 h-5 px-1 rounded-full bg-flame text-white text-[10px] font-bold ring-2 ring-mist">${n}</span>
@@ -872,6 +889,48 @@ $('#catGrid').innerHTML = CATS.map(c => {
     <span class="mt-2.5 text-[12px] md:text-sm font-semibold leading-tight text-ink/80 group-hover:text-flame transition-colors">${c.short}</span></button>`;
 }).join('');
 $('#footCats').innerHTML = CATS.slice(0, 6).map(c => `<li><button data-cat="${c.id}" class="hover:text-white text-left">${c.name}</button></li>`).join('');
+
+/* ============ DESKTOP MEGA MENU (hover Categories) ============ */
+(function () {
+  const btn = $('#megaBtn'), panel = $('#megaPanel'), list = $('#megaList'), body = $('#megaBody');
+  if (!btn || !panel) return;
+  const count = id => PRODUCTS.filter(p => p.cat === id).length;
+  list.innerHTML = CATS.map(c => `<li><button type="button" data-mega="${c.id}" class="mega-item w-full flex items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-semibold text-ink/80 transition">
+    <span class="grid place-items-center w-8 h-8 rounded-lg shrink-0" style="background:linear-gradient(135deg,${c.tone[0]},${c.tone[1]})">${icon(c.icon, 'w-4 h-4 text-steel')}</span>
+    <span class="flex-1 min-w-0 leading-snug">${c.name}</span><span class="text-xs font-medium text-ink/40">${count(c.id)}</span>
+    ${icon('chevron-right', 'mega-arrow w-4 h-4 opacity-0 -translate-x-1 transition')}</button></li>`).join('');
+  function showCat(id) {
+    const c = catOf(id), items = PRODUCTS.map((p, i) => [p, i]).filter(([p]) => p.cat === id), MAX = 8, many = items.length > MAX;
+    $$('.mega-item', list).forEach(b => b.setAttribute('aria-current', b.dataset.mega === id));
+    const tile = ([p, i]) => `<button type="button" data-detail="${i}" class="group text-left rounded-2xl border border-line p-2 hover:border-flame/50 hover:-translate-y-0.5 hover:shadow-[0_16px_30px_-22px_rgba(15,34,51,.5)] transition">
+      <span class="relative block aspect-[4/3] rounded-xl overflow-hidden bg-white">${p.img ? `<img src="${p.img}" alt="" loading="lazy" class="${p.fit === 'cover' ? 'w-full h-full object-cover' : 'w-full h-full object-contain p-1.5'} group-hover:scale-105 transition-transform duration-300">` : `<span class="grid place-items-center h-full text-steel">${icon(c.icon, 'w-8 h-8')}</span>`}
+        <span class="absolute left-1.5 top-1.5 rounded-full bg-steel text-white px-2 py-0.5 text-[10px] font-bold">${p.badge}</span></span>
+      <span class="block mt-2 px-0.5 text-[13px] font-semibold leading-snug line-clamp-2 group-hover:text-flame transition-colors">${p.name}</span></button>`;
+    body.innerHTML = `<div class="mega-grid">
+      <div class="flex items-end justify-between gap-4"><div><p class="text-xs font-semibold text-flame">${items.length} machines</p><h3 class="font-display font-bold text-xl text-steel mt-0.5">${c.name}</h3></div>
+        <button type="button" data-cat="${c.id}" class="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-steel text-white px-4 py-2 text-sm font-semibold hover:bg-steel-2 transition">View all ${items.length}${icon('arrow-right', 'w-4 h-4')}</button></div>
+      <div class="mt-4 grid grid-cols-4 gap-3">${(many ? items.slice(0, MAX - 1) : items).map(tile).join('')}${many ? `<button type="button" data-cat="${c.id}" class="grid place-items-center content-center gap-1 rounded-2xl border border-dashed border-line text-sm font-semibold text-ink/60 hover:border-flame hover:text-flame transition"><span class="font-display text-2xl text-steel">+${items.length - MAX + 1}</span>more machines</button>` : ''}</div></div>`;
+    refreshIcons();
+  }
+  let t = null, open = false;
+  const setOpen = on => { clearTimeout(t); if (on === open) return; open = on; panel.classList.toggle('open', on); btn.setAttribute('aria-expanded', on); };
+  const later = on => { clearTimeout(t); t = setTimeout(() => setOpen(on), on ? 120 : 200); };
+  showCat(CATS[0].id);
+  if (matchMedia('(pointer: fine)').matches) {
+    [btn, panel].forEach(el => { el.addEventListener('mouseenter', () => later(true)); el.addEventListener('mouseleave', () => later(false)); });
+    let ht = null;
+    list.addEventListener('mouseover', e => { const b = e.target.closest('[data-mega]'); if (!b) return; clearTimeout(ht); ht = setTimeout(() => showCat(b.dataset.mega), 70); });
+  }
+  // keyboard: arrow down on the link opens it, focus moves through the list, Escape closes
+  btn.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); list.querySelector('button')?.focus(); } });
+  list.addEventListener('focusin', e => { const b = e.target.closest('[data-mega]'); if (b) showCat(b.dataset.mega); });
+  list.addEventListener('click', e => { const b = e.target.closest('[data-mega]'); if (b) showCat(b.dataset.mega); });
+  panel.addEventListener('focusout', e => { if (!panel.contains(e.relatedTarget) && e.relatedTarget !== btn) setOpen(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && open) { setOpen(false); btn.focus(); } });
+  // picking a machine or "view all" closes the menu (the page's own handlers open the machine / filter the catalogue)
+  body.addEventListener('click', e => { if (e.target.closest('[data-detail],[data-cat]')) setOpen(false); });
+  btn.addEventListener('click', () => setOpen(false)); // clicking "Categories" still jumps to all categories
+})();
 $('#enqCat').innerHTML = CATS.map(c => `<option>${c.name}</option>`).join('') + '<option>Other / not sure</option>';
 
 /* ============ CATALOGUE: filter + search ============ */
