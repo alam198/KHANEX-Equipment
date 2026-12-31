@@ -42,6 +42,12 @@
   .drawer.open{transform:none}
   .menu-drawer{transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}.menu-drawer.open{transform:none}
   .scrim{opacity:0;pointer-events:none;transition:opacity .25s}.scrim.open{opacity:1;pointer-events:auto}
+  /* details photo: hover zoom (desktop mouse only) */
+  .zoom-hint{display:none}
+  @media (min-width:768px) and (pointer:fine){.zoom-hint{display:inline-flex}#dMedia.can-zoom{cursor:crosshair}}
+  #dZoom{opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s}#dZoom.on{opacity:1;visibility:visible}
+  /* Amazon-style lens: light grey box with a fine dot pattern */
+  #dLens{opacity:0;transition:opacity .12s;border:1px solid rgba(15,34,51,.35);background-color:rgba(255,255,255,.3);background-image:radial-gradient(rgba(15,34,51,.45) .8px,transparent 1px);background-size:4px 4px;box-shadow:0 1px 6px rgba(15,34,51,.18)}#dLens.on{opacity:1}
   /* reviews: endless right-to-left slide, pauses on hover/touch */
   .rev-track{animation:revSlide 32s linear infinite}
   .rev-track.paused,#revViewport:hover .rev-track{animation-play-state:paused}
@@ -51,6 +57,25 @@
   .fab-glow{animation:fabGlow 2.4s ease-out infinite}.fab-glow-delay{animation-delay:1.2s}
   @keyframes fabGlow{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(1.7);opacity:0}}
   .bump{animation:bump .4s ease}@keyframes bump{40%{transform:scale(1.35)}}
+  /* hero: the industry word turns like a dice (3D flip up), the rest of the line stays still */
+  .dice{display:inline-grid;vertical-align:bottom;perspective:800px;height:1.12em;line-height:1.12}
+  .dice>*{grid-area:1/1}
+  .dice-size{visibility:hidden;white-space:pre;text-align:center}
+  .dice-cube{position:relative;transform-style:preserve-3d;transform-origin:50% 50% -.56em}
+  .dice-cube.turn{transform:rotateX(90deg);transition:transform .7s cubic-bezier(.65,0,.35,1.2)}
+  .dice-face{position:absolute;inset:0;text-align:center;white-space:nowrap;backface-visibility:hidden}
+  .dice-next{transform-origin:50% 0;transform:translateY(100%) rotateX(-90deg);opacity:0}.dice-cube.turn .dice-next{opacity:1}
+  .hero-ping{animation:heroPing 2s cubic-bezier(0,0,.2,1) infinite}@keyframes heroPing{75%,100%{transform:scale(3);opacity:0}}
+  #heroGlow{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+  /* floating machines around the hero: parallax (outer) + gentle bob (inner) + hover lift */
+  .hf{position:absolute;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+  .hf-in{animation:hfBob var(--d,6s) ease-in-out var(--dl,0s) infinite}
+  @keyframes hfBob{50%{transform:translateY(-10px) rotate(var(--r,0deg))}}
+  .hf-card{opacity:0;transform:scale(.85) translateY(12px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1.3),box-shadow .3s}
+  .hf.show .hf-card{opacity:1;transform:none}
+  .hf-card:hover{transform:translateY(-4px) scale(1.06)!important;box-shadow:0 26px 50px -22px rgba(15,34,51,.45)}
+  .hf-tag{opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+  .hf-card:hover .hf-tag,.hf-card:focus-visible .hf-tag{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -109,20 +134,22 @@
 <main>
 <!-- ============ HERO: simple, centred, search-first ============ -->
 <section class="relative bg-white border-b border-line overflow-hidden">
-  <div class="pointer-events-none absolute left-1/2 -top-40 -translate-x-1/2 w-[720px] h-[420px] rounded-full bg-tint blur-3xl opacity-80"></div>
+  <div id="heroGlow" class="pointer-events-none absolute left-1/2 -top-40 -translate-x-1/2 w-[720px] h-[420px] rounded-full bg-tint blur-3xl opacity-80"></div>
+  <!-- floating machine cards around the headline (large screens only); filled from HERO_FLOAT in the script -->
+  <div id="heroFloat" class="hidden xl:block absolute inset-0 pointer-events-none"></div>
   <div class="relative mx-auto max-w-3xl px-5 pt-10 pb-10 md:pt-24 md:pb-20 text-center reveal">
-    <p class="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-semibold text-ink/70"><span class="w-1.5 h-1.5 rounded-full bg-flame"></span>Commercial bakery equipment · Mumbai</p>
-    <h1 class="font-display font-bold text-steel text-[32px] leading-[1.1] sm:text-5xl md:text-6xl md:leading-[1.05] tracking-tight mt-5">Machines that keep your <span class="text-flame">bakery</span> running.</h1>
+    <p class="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-semibold text-ink/70"><span class="relative grid place-items-center w-1.5 h-1.5"><span class="hero-ping absolute inset-0 rounded-full bg-flame"></span><span class="relative w-1.5 h-1.5 rounded-full bg-flame"></span></span>Commercial bakery &amp; kitchen equipment · Mumbai</p>
+    <h1 class="font-display font-bold text-steel text-[32px] leading-[1.1] sm:text-5xl md:text-6xl md:leading-[1.05] tracking-tight mt-5">Machines that keep your <span id="heroDice" class="dice text-flame" aria-hidden="true"><span class="dice-size"></span><span class="dice-cube"><span class="dice-face dice-front">bakery</span><span class="dice-face dice-next"></span></span></span><span class="sr-only">bakery, café, hotel, kitchen, pizzeria, canteen or factory</span> running.</h1>
     <p class="mt-4 md:mt-5 text-ink/60 text-[15px] md:text-lg max-w-lg mx-auto">Mixers, ovens, sheeters and more, with installation and service.</p>
 
     <form id="heroSearch" class="mt-7 md:mt-9 mx-auto max-w-xl flex items-center gap-2 rounded-full bg-white border border-line p-1.5 pl-5 shadow-[0_18px_40px_-24px_rgba(15,34,51,.45)] focus-within:border-flame focus-within:ring-4 focus-within:ring-flame/15 transition" role="search">
       <i data-lucide="search" class="w-5 h-5 text-ink/35 shrink-0"></i>
       <input id="heroInput" type="search" placeholder="Search machines…" class="flex-1 min-w-0 bg-transparent py-2.5 md:py-3 focus:outline-none placeholder:text-ink/40" aria-label="Search products">
-      <button class="shrink-0 rounded-full bg-flame text-white px-5 md:px-7 py-3 font-semibold hover:bg-flame-dark active:scale-95 transition">Search</button>
+      <button class="group/sb shrink-0 inline-flex items-center gap-1.5 rounded-full bg-flame text-white px-5 md:px-7 py-3 font-semibold hover:bg-flame-dark active:scale-95 transition">Search<i data-lucide="arrow-right" class="hidden sm:block w-4 h-4 transition-transform group-hover/sb:translate-x-1"></i></button>
     </form>
 
     <p class="mt-4 text-sm text-ink/50">Popular:
-      <button data-quick="spiral" class="font-medium text-ink/75 hover:text-flame underline-offset-4 hover:underline">Spiral mixer</button><span class="mx-1.5 text-ink/25">·</span><button data-quick="deck-gas" class="font-medium text-ink/75 hover:text-flame underline-offset-4 hover:underline">Gas oven</button><span class="mx-1.5 text-ink/25">·</span><button data-quick="sheeter" class="font-medium text-ink/75 hover:text-flame underline-offset-4 hover:underline">Dough sheeter</button>
+      <button data-quick="spiral" class="inline-block font-medium text-ink/75 hover:text-flame hover:-translate-y-px transition underline-offset-4 hover:underline">Spiral mixer</button><span class="mx-1.5 text-ink/25">·</span><button data-quick="deck-gas" class="inline-block font-medium text-ink/75 hover:text-flame hover:-translate-y-px transition underline-offset-4 hover:underline">Gas oven</button><span class="mx-1.5 text-ink/25">·</span><button data-quick="sheeter" class="inline-block font-medium text-ink/75 hover:text-flame hover:-translate-y-px transition underline-offset-4 hover:underline">Dough sheeter</button>
     </p>
 
     <div class="mt-8 md:mt-12 inline-flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-ink/60">
@@ -157,7 +184,7 @@
       <h2 class="font-display font-bold text-xl md:text-3xl tracking-tight text-steel">Shop by category</h2>
       <a href="#products" class="text-sm font-semibold text-flame whitespace-nowrap">View all →</a>
     </div>
-    <div id="catGrid" class="no-bar mt-5 md:mt-10 -mx-4 px-4 flex gap-3 overflow-x-auto snap-x snap-mandatory [mask-image:linear-gradient(to_right,#000_82%,transparent)] md:[mask-image:none] md:mx-0 md:px-0 md:grid md:grid-cols-6 md:gap-y-10 md:gap-x-6 md:overflow-visible"></div>
+    <div id="catGrid" class="no-bar mt-5 md:mt-10 -mx-4 px-4 flex gap-3 overflow-x-auto snap-x snap-mandatory [mask-image:linear-gradient(to_right,#000_82%,transparent)] md:[mask-image:none] md:mx-0 md:px-0 md:grid md:grid-cols-7 md:gap-y-10 md:gap-x-4 md:overflow-visible"></div>
   </div>
 </section>
 
@@ -424,33 +451,31 @@
 <div id="scrim" class="scrim fixed inset-0 z-[60] bg-steel/50 backdrop-blur-[2px]"></div>
 
 <!-- product detail: tall bottom sheet on phone, two-column dialog on desktop -->
-<div id="detail" class="sheet fixed z-[70] inset-x-0 bottom-0 md:inset-auto md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[min(980px,94vw)] h-[94vh] md:h-[min(640px,90vh)] flex flex-col md:grid md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] overflow-hidden rounded-t-[28px] md:rounded-[32px] bg-white shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden>
+<div id="detail" class="sheet fixed z-[70] inset-x-0 bottom-0 md:inset-auto md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[min(940px,94vw)] max-h-[92vh] md:max-h-none md:h-[min(560px,90vh)] flex flex-col md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] overflow-hidden rounded-t-[28px] md:rounded-[32px] bg-white shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden>
   <!-- big product image area -->
-  <div class="relative shrink-0 h-[42vh] md:h-full overflow-hidden">
+  <div id="dMediaWrap" class="relative shrink-0 h-[min(30vh,250px)] [@media(max-height:740px)]:h-[23vh] md:h-full overflow-hidden">
     <div id="dMedia" class="absolute inset-0 grid place-items-center"></div>
+    <span id="dLens" class="hidden md:block pointer-events-none absolute z-10" aria-hidden="true"></span>
     <span class="md:hidden absolute top-2.5 left-1/2 -translate-x-1/2 w-10 h-1.5 rounded-full bg-white/80"></span>
     <button data-close class="absolute top-4 right-4 grid place-items-center w-10 h-10 rounded-full bg-white/95 shadow-lg hover:scale-105 active:scale-95 transition" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button>
   </div>
   <!-- details -->
-  <div class="flex-1 min-h-0 min-w-0 flex flex-col">
-    <div id="dBody" class="flex-1 overflow-y-auto p-5 md:p-8">
-      <span id="dCat" class="inline-flex items-center rounded-full bg-tint text-flame-dark px-3 py-1 text-xs font-semibold"></span>
-      <h3 id="dTitle" class="font-display font-bold text-[22px] md:text-[28px] leading-tight tracking-tight text-steel mt-3"></h3>
-      <p id="dDesc" class="mt-3 text-ink/65 leading-relaxed"></p>
-      <p class="mt-6 text-[11px] font-semibold uppercase tracking-[.16em] text-ink/45">Specifications</p>
-      <div id="dSpecs" class="mt-3 grid grid-cols-2 gap-2.5"></div>
-      <div class="mt-6 grid grid-cols-3 gap-2 text-center">
-        <div class="rounded-2xl border border-line p-3"><i data-lucide="wrench" class="w-5 h-5 mx-auto text-flame"></i><p class="mt-1.5 text-[11px] md:text-xs font-semibold leading-tight">Installation & demo</p></div>
-        <div class="rounded-2xl border border-line p-3"><i data-lucide="shield-check" class="w-5 h-5 mx-auto text-flame"></i><p class="mt-1.5 text-[11px] md:text-xs font-semibold leading-tight">Warranty</p></div>
-        <div class="rounded-2xl border border-line p-3"><i data-lucide="truck" class="w-5 h-5 mx-auto text-flame"></i><p class="mt-1.5 text-[11px] md:text-xs font-semibold leading-tight">Pan-India delivery</p></div>
-      </div>
-      <div id="dRelatedWrap">
-        <p class="mt-7 text-[11px] font-semibold uppercase tracking-[.16em] text-ink/45">More in this category</p>
-        <div id="dRelated" class="no-bar mt-3 -mx-5 px-5 md:mx-0 md:px-0 flex gap-2 overflow-x-auto pb-1"></div>
+  <div class="relative flex-1 min-h-0 min-w-0 flex flex-col">
+    <!-- hover zoom: covers the text side while the mouse is on the photo -->
+    <div id="dZoom" class="hidden md:block absolute inset-0 z-20 bg-white bg-no-repeat" aria-hidden="true"><span class="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-steel/85 text-white px-3 py-1 text-xs font-semibold"><i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>Zoomed view</span></div>
+    <div id="dBody" class="flex-1 min-h-0 overflow-y-auto px-5 pt-3.5 pb-3 md:px-8 md:pt-7">
+      <p id="dCat" class="text-[11px] font-semibold uppercase tracking-[.14em] text-flame"></p>
+      <h3 id="dTitle" class="font-display font-bold text-[20px] md:text-[26px] leading-tight tracking-tight text-steel mt-1"></h3>
+      <p id="dDesc" class="mt-1.5 text-sm text-ink/60 leading-snug line-clamp-2 [@media(max-height:740px)]:line-clamp-1"></p>
+      <dl id="dSpecs" class="mt-3 grid grid-cols-2 gap-x-4 rounded-2xl bg-mist px-3.5 py-1"></dl>
+      <p class="mt-3 flex flex-wrap gap-x-3 gap-y-1 [@media(max-height:740px)]:hidden text-[11px] font-medium text-ink/55"><span class="inline-flex items-center gap-1"><i data-lucide="wrench" class="w-3.5 h-3.5 text-flame"></i>Installation & demo</span><span class="inline-flex items-center gap-1"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-flame"></i>Warranty</span><span class="inline-flex items-center gap-1"><i data-lucide="truck" class="w-3.5 h-3.5 text-flame"></i>Pan-India delivery</span></p>
+      <div id="dRelatedWrap" class="hidden md:block">
+        <p class="mt-5 text-[11px] font-semibold uppercase tracking-[.16em] text-ink/45">More in this category</p>
+        <div id="dRelated" class="no-bar mt-2 flex gap-2 overflow-x-auto pb-1"></div>
       </div>
     </div>
     <!-- fixed action bar -->
-    <div class="shrink-0 border-t border-line bg-white px-4 pt-3 pb-safe md:px-8 md:py-5 flex items-center gap-2.5">
+    <div class="shrink-0 border-t border-line bg-white px-4 pt-2.5 pb-safe md:px-8 md:py-4 flex items-center gap-2.5">
       <a href="tel:+918887170711" class="grid place-items-center shrink-0 w-12 h-12 rounded-xl border border-line text-steel hover:border-steel transition" aria-label="Call +91 88871 70711"><i data-lucide="phone" class="w-5 h-5"></i></a>
       <button id="dQuote" class="flex-1 inline-flex justify-center items-center gap-2 h-12 rounded-xl border-2 border-steel font-semibold active:scale-95 transition"><i data-lucide="plus" class="w-5 h-5"></i>Add to quote</button>
       <a id="dWa" target="_blank" rel="noopener" class="flex-1 inline-flex justify-center items-center gap-2 h-12 rounded-xl bg-wa text-white font-semibold hover:brightness-95 active:scale-95 transition"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Ask price</a>
@@ -513,58 +538,235 @@ const CATS = [
   { id: 'deck-gas',   name: 'Gas Deck Ovens', short: 'Gas Ovens',      icon: 'flame',         tone: ['#fff0ea', '#ffc7ae'] },
   { id: 'rotary',     name: 'Rotary & Convection Ovens', short: 'Rotary Ovens', icon: 'heater',  tone: ['#f3eefb', '#dcd0f2'] },
   { id: 'sheeter',    name: 'Dough Sheeters', short: 'Sheeters',      icon: 'layers',        tone: ['#ecf6f1', '#c7e7d6'] },
-  { id: 'divider',    name: 'Dividers & Rounders', short: 'Dividers', icon: 'circle-dot',    tone: ['#eef4fb', '#cddff3'] },
+  { id: 'divider',    name: 'Dividers, Rounders & Moulders', short: 'Dividers', icon: 'circle-dot',    tone: ['#eef4fb', '#cddff3'] },
   { id: 'slicer',     name: 'Bread Slicers', short: 'Slicers',       icon: 'sandwich',      tone: ['#fbf3ea', '#f0d9bd'] },
   { id: 'proofer',    name: 'Proofers', short: 'Proofers',            icon: 'thermometer-sun', tone: ['#fff1f1', '#f7cccc'] },
   { id: 'cake',       name: 'Cake & Cream', short: 'Cake & Cream',        icon: 'cake',          tone: ['#fdf0f6', '#f5c9de'] },
-  { id: 'rusk',       name: 'Rusk & Biscuit', short: 'Rusk',      icon: 'cookie',        tone: ['#f8f3e9', '#e9d8b3'] },
-  { id: 'pizza',      name: 'Pizza Ovens', short: 'Pizza Ovens',         icon: 'pizza',         tone: ['#fff3ea', '#ffcfab'] },
+  { id: 'pizza',      name: 'Pizza Ovens & Rollers', short: 'Pizza',         icon: 'pizza',         tone: ['#fff3ea', '#ffcfab'] },
+  { id: 'cafe',       name: 'Café & Snack Equipment', short: 'Café & Snacks', icon: 'utensils',     tone: ['#eef7f6', '#c9e6e1'] },
+  { id: 'packing',    name: 'Packaging Machines', short: 'Packaging',     icon: 'package',       tone: ['#f1f1f6', '#d6d6e6'] },
 ];
-// specs are typical values, to be confirmed with Khanex
+// specs come from KHANEX's machine sheet (MACHINE DETAILS-2025)
 const P = (cat, name, badge, specs, desc) => ({ cat, name, badge, specs, desc });
 const PRODUCTS = [
-  P('planetary', 'Planetary Mixer 5 L', '5 L', { Capacity: '5 litres', Speeds: '3 speed', Body: 'Stainless steel', Use: 'Cream, batter, egg whites' }, 'Compact table-top mixer for small bakeries and cafés.'),
-  P('planetary', 'Planetary Mixer 7 L', '7 L', { Capacity: '7 litres', Speeds: '3 speed', Body: 'Stainless steel', Attachments: 'Whisk, beater, dough hook' }, 'Everyday cream and cake mixer with three attachments.'),
-  P('planetary', 'Planetary Mixer 10 L', '10 L', { Capacity: '10 litres', Speeds: '3 speed', Body: 'Stainless steel', Power: 'Electric, single phase' }, 'For growing cake shops and hotel pastry sections.'),
-  P('planetary', 'Planetary Mixer 20 L', '20 L', { Capacity: '20 litres', Speeds: '3 speed', Body: 'Stainless steel', Bowl: 'Lift-up bowl' }, 'Floor-standing workhorse for cream, batter and soft dough.'),
-  P('planetary', 'Planetary Mixer 30 L', '30 L', { Capacity: '30 litres', Speeds: '3 speed', Body: 'Stainless steel', Bowl: 'Lift-up bowl' }, 'High-volume mixing for commercial bakeries.'),
-  P('planetary', 'Planetary Mixer 40 L', '40 L', { Capacity: '40 litres', Speeds: '3 speed', Body: 'Stainless steel', Power: 'Electric, three phase' }, 'Large-batch mixer for production units.'),
-  P('spiral', 'Spiral Dough Mixer 10 L', '10 L', { Bowl: '10 litres', 'Dough capacity': 'approx. 3 kg', Body: 'Stainless steel bowl & hook', Power: 'Electric' }, 'Small spiral mixer for pizza and bread dough.'),
-  P('spiral', 'Spiral Dough Mixer 20 L', '20 L', { Bowl: '20 litres', 'Dough capacity': 'approx. 8 kg', Body: 'Stainless steel', Bowl_type: 'Fixed bowl' }, 'Gentle kneading for soft, even bread dough.'),
-  P('spiral', 'Spiral Dough Mixer 30 L', '30 L', { Bowl: '30 litres', 'Dough capacity': 'approx. 12 kg', Speeds: '2 speed', Body: 'Stainless steel' }, 'Two-speed spiral mixer for bakeries and pizza outlets.'),
-  P('spiral', 'Spiral Dough Mixer 40 L', '40 L', { Bowl: '40 litres', 'Dough capacity': 'approx. 16 kg', Speeds: '2 speed', Body: 'Stainless steel' }, 'Steady mixing for bread, bun and pav production.'),
-  P('spiral', 'Spiral Dough Mixer 60 L', '60 L', { Bowl: '60 litres', 'Dough capacity': 'approx. 25 kg', Speeds: '2 speed', Power: 'Three phase' }, 'Heavy-duty spiral mixer for commercial bakeries.'),
-  P('spiral', 'Spiral Dough Mixer 80 L', '80 L', { Bowl: '80 litres', 'Dough capacity': 'approx. 32 kg', Speeds: '2 speed', Power: 'Three phase' }, 'Production-scale dough mixing.'),
-  P('deck-elec', 'Electric Deck Oven 1 Deck 1 Tray', '1D · 1T', { Decks: '1', Trays: '1 (400 × 600 mm)', Control: 'Digital thermostat', Power: 'Electric' }, 'Compact oven for cafés and home bakers going commercial.'),
-  P('deck-elec', 'Electric Deck Oven 1 Deck 1 Tray with Stone', '1D · Stone', { Decks: '1', Trays: '1', Base: 'Baking stone', Best_for: 'Pizza, biscuits, cookies' }, 'Stone base for crisp pizza and even biscuit baking.'),
-  P('deck-elec', 'Electric Deck Oven 1 Deck 3 Tray', '1D · 3T', { Decks: '1', Trays: '3', Control: 'Separate top & bottom heat', Power: 'Electric' }, 'Single-deck production oven for breads and cakes.'),
-  P('deck-elec', 'Electric Deck Oven 2 Deck 4 Tray', '2D · 4T', { Decks: '2', Trays: '4', Control: 'Independent deck control', Power: 'Electric, three phase' }, 'Bake two products at different temperatures.'),
-  P('deck-elec', 'Electric Deck Oven 3 Deck 6 Tray', '3D · 6T', { Decks: '3', Trays: '6', Control: 'Independent deck control', Body: 'Stainless steel front' }, 'High-output electric oven for busy bakeries.'),
-  P('deck-gas', 'Gas Deck Oven 1 Deck 1 Tray', '1D · 1T', { Decks: '1', Trays: '1', Fuel: 'LPG / PNG', Best_for: 'Pizza, cookies' }, 'Low running cost gas oven for small outlets.'),
-  P('deck-gas', 'Gas Deck Oven 1 Deck 3 Tray', '1D · 3T', { Decks: '1', Trays: '3', Fuel: 'LPG / PNG', Ignition: 'Auto ignition' }, 'Reliable gas baking for bread, bun and biscuits.'),
-  P('deck-gas', 'Gas Deck Oven 2 Deck 4 Tray', '2D · 4T', { Decks: '2', Trays: '4', Fuel: 'LPG / PNG', Control: 'Independent decks' }, 'Popular choice for neighbourhood bakeries.'),
-  P('deck-gas', 'Gas Deck Oven 3 Deck 6 Tray', '3D · 6T', { Decks: '3', Trays: '6', Fuel: 'LPG / PNG', Body: 'Stainless steel front' }, 'Production gas oven with three independent decks.'),
-  P('rotary', 'Rotary Rack Oven 16 Tray', '16 T', { Trays: '16', Fuel: 'Diesel / gas / electric', Rack: 'Rotating trolley', Steam: 'Built-in steam' }, 'Even baking on every tray for bread and rusk units.'),
-  P('rotary', 'Rotary Rack Oven 32 Tray', '32 T', { Trays: '32', Fuel: 'Diesel / gas / electric', Rack: 'Rotating trolley', Steam: 'Built-in steam' }, 'Industrial capacity for large production lines.'),
-  P('rotary', 'Convection Oven 5 Tray', '5 T', { Trays: '5', Air: 'Fan-forced convection', Control: 'Digital', Power: 'Electric' }, 'Fast, even baking for cookies, puffs and croissants.'),
-  P('sheeter', 'Dough Sheeter 520 mm Table Top', '520 mm', { Width: '520 mm', Model: 'Table top', Body: 'Stainless steel', Best_for: 'Puff, croissant, pizza' }, 'Space-saving sheeter for pastry and pizza bases.'),
-  P('sheeter', 'Dough Sheeter 630', '630 mm', { Width: '630 mm', Model: 'Floor standing, foldable', Body: 'Stainless steel', Best_for: 'Puff, croissant, pastry' }, 'Full-size sheeter for laminated dough production.'),
-  P('divider', 'Semi Automatic Bun Divider Rounder', '30 pcs', { Output: '30 pieces per cycle', Type: 'Semi automatic', Body: 'Stainless steel', Use: 'Buns, pav, rolls' }, 'Divides and rounds dough into equal buns in seconds.'),
-  P('divider', 'Conical Dough Rounder', 'Conical', { Type: 'Conical rounder', Body: 'Stainless steel', Use: 'Bread & pizza dough balls', Power: 'Electric' }, 'Smooth, even dough balls for bread and pizza.'),
-  P('slicer', 'Bread Slicer 12 mm', '12 mm', { Slice: '12 mm', Blades: '31 blades', Body: 'Stainless steel', Use: 'Sandwich & milk bread' }, 'Clean, even slices for packed bread.'),
-  P('proofer', 'Bakery Proofer 16 Tray', '16 T', { Trays: '16', Control: 'Temperature & humidity', Body: 'Stainless steel', Power: 'Electric' }, 'Controlled proofing for consistent rise.'),
-  P('proofer', 'Bakery Proofer 32 Tray', '32 T', { Trays: '32', Control: 'Temperature & humidity', Rack: 'Trolley type', Power: 'Electric' }, 'Pairs with rotary rack ovens for production lines.'),
-  P('cake', 'Cake Icing / Cream Machine', 'Turntable', { Type: 'Motorised turntable', Shape: 'Round cakes', Body: 'Stainless steel', Power: 'Electric' }, 'Faster, smoother cake icing for cake shops.'),
-  P('rusk', 'Rusk Cutting Machine', 'Auto', { Type: 'Automatic', Body: 'SS304', Use: 'Rusk & toast slices', Power: 'Electric' }, 'Uniform rusk slices with less waste.'),
-  P('pizza', 'Pizza Oven Single Deck', '1D', { Decks: '1', Base: 'Stone', Fuel: 'Electric', Best_for: 'Pizza outlets & cafés' }, 'Compact pizza oven for quick, crisp bases.'),
+  /* ---- Planetary mixers ---- */
+  P('planetary', 'Planetary Mixer 7\u00a0L', '7\u00a0L', { Bowl: '7 litres, stainless steel', Power: '220V · 0.35 kW', Speed: 'Stepless dial', Attachments: 'Hook, whip, beater', Drive: 'Belt', Size: '42 × 25 × 42.5 cm', Weight: '16.3 kg' }, 'Table-top stand mixer for cream, batter and small dough batches.'),
+  P('planetary', 'Stand Food Mixer 6.2\u00a0L', '6.2\u00a0L', { Bowl: '6.2 litres, stainless steel', Power: '220V · 1200 W', Speeds: '3 speed', Attachments: 'Hook, whip, beater', Drive: 'Gear', Size: '42 × 25 × 42.5 cm', Weight: '5–7 kg' }, 'Light stand mixer for home bakers, cafés and cake studios.'),
+  P('planetary', 'Planetary Mixer 10\u00a0L', '10\u00a0L', { Bowl: '10 litres', Power: '220V · 0.37 kW', Speeds: '3 speed (110/17/390 rpm)', Attachments: 'Hook, ball, beater', Drive: 'Gear', Safety: 'Safety guard', Size: '450 × 366 × 606 mm', Weight: '56 kg net' }, 'Three-speed planetary mixer for growing cake shops.'),
+  P('planetary', 'Planetary Mixer 20\u00a0L', '20\u00a0L', { Bowl: '20 litres', Power: '220V · 0.75 kW', Speeds: '3 speed (110/220/420 rpm)', Attachments: 'Hook, ball, beater', Drive: 'Belt', Safety: 'Safety guard', Size: '55 × 40 × 86 cm', Weight: '80 kg net' }, 'Floor-standing workhorse for cream, batter and soft dough.'),
+  P('planetary', 'Planetary Mixer 20\u00a0L Gear Drive', '20\u00a0L', { Bowl: '20 litres', Power: '220V · 1.1 kW', Speeds: '3 speed (105/180/425 rpm)', Attachments: 'Hook, ball, beater', Drive: 'Gear', Safety: 'Safety guard', Size: '58 × 44 × 77 cm', Weight: '80 kg gross' }, 'Gear-driven 20 litre mixer for daily heavy use.'),
+  P('planetary', 'Planetary Mixer 20\u00a0L N201 Premium', '20\u00a0L', { Model: 'N201 Premium', Bowl: '20 litres', Power: '220V · 0.38 kW', Speeds: '131/288/518 rpm', Attachments: 'Ball, whisk, hook', Drive: 'Belt', Guard: 'Without cover net', Size: '50 × 60 × 95 cm', Weight: '83 kg net' }, 'Premium 20 litre planetary mixer with three attachments.'),
+  P('planetary', 'Planetary Mixer 30\u00a0L', '30\u00a0L', { Bowl: '30 litres', Power: '220V/380V · 1.5 kW', Speeds: '3 speed (110/200/420 rpm)', Attachments: 'Hook, ball, beater', Drive: 'Belt', Safety: 'Safety guard', Size: '55 × 40 × 96 cm', Weight: '90 kg net' }, 'High-volume mixing for commercial bakeries.'),
+  P('planetary', 'Planetary Mixer 30\u00a0L Gear Drive', '30\u00a0L', { Bowl: '25 litres (as per sheet)', Power: '220V · 1.5 kW', Speeds: '3 speed (125/204/483 rpm)', Attachments: 'Hook, ball, beater', Drive: 'Gear', Safety: 'Safety guard', Size: '56 × 60 × 82 cm', Weight: '95 kg gross' }, 'Gear-driven mixer for bakeries that mix all day.'),
+  P('planetary', 'Planetary Mixer 40\u00a0L', '40\u00a0L', { Bowl: '40 litres', Power: '220V/380V · 1.13 kW', Speeds: '120/240/468 rpm', Attachments: 'Ball, whisk, hook', Drive: 'Belt', Guard: 'Without safety guard', Size: '61 × 64 × 107 cm', Weight: '162 kg net' }, 'Large-batch mixer for production units.'),
+  P('planetary', 'Planetary Mixer 40\u00a0L Three Phase', '40\u00a0L', { Bowl: '40 litres', Power: '380V · 1.5 kW', 'Max kneading': '4.5 kg', Speeds: '80/160/288 rpm', Size: '620 × 630 × 1011 mm', Weight: '150 kg net' }, 'Three-phase 40 litre mixer for cake and cream production.'),
+  P('planetary', 'Planetary Mixer 45\u00a0L Indian Make', '45\u00a0L', { Make: 'India', Bowl: '45 litres SS (10–13 kg)', Power: '220V · 1.5 kW (2 HP)', Speeds: '3 speed', Attachments: '3 stainless steel tools', Body: 'Mild steel, Jeep gearbox', Size: '21 × 26 × 60 inch', Weight: '170 kg' }, 'Sturdy Indian-made planetary mixer with three steel attachments.'),
+  P('planetary', 'Planetary Mixer 60\u00a0L Auto Lifter', '60\u00a0L', { Bowl: '60 litres', Power: '380V · 2 kW', 'Max kneading': '8 kg', Speeds: '74/150/288 rpm', Lift: 'Automatic bowl lifter', Drive: 'Belt', Size: '724 × 652 × 1300 mm', Weight: '230 kg net' }, 'Big-bowl mixer with automatic lifter for easy unloading.'),
+  P('planetary', 'Planetary Mixer 60\u00a0L Heavy Duty', '60\u00a0L', { Bowl: '60 litres', Power: '380V · 2.3 kW', 'Max flour': '25 kg', Speeds: '114/221/457 rpm', Lift: 'Auto + hand lifter', Safety: 'Guard, overload & overheat protection', Size: '92 × 67 × 163 cm', Weight: '438 kg net' }, 'Heavy-duty mixer that stops when the guard opens.'),
+  P('planetary', 'Planetary Mixer 60\u00a0L Indian Make', '60\u00a0L', { Make: 'India', Bowl: '60 litres SS (15–20 kg)', Power: '220V · 2.23 kW (3 HP)', Speeds: '3 speed', Attachments: '3 stainless steel tools', Body: 'Mild steel, Jeep gearbox', Size: '21 × 26 × 60 inch', Weight: '180 kg' }, 'Indian-made 60 litre mixer for cakes, cream and cookie dough.'),
+  P('planetary', 'Planetary Mixer 80\u00a0L', '80\u00a0L', { Bowl: '80 litres', Power: '380V · 2.7 kW', 'Max flour': '30 kg', Speeds: '114/221/458 rpm', Lift: 'Auto + hand lifter', Safety: 'Guard, overload & overheat protection', Size: '94 × 72 × 173 cm', Weight: '470 kg net' }, 'Production-size planetary mixer with automatic bowl lift.'),
+  P('planetary', 'Planetary Mixer 140\u00a0L', '140\u00a0L', { Bowl: '140 litres', Power: '440V three phase · 5 HP', Speed: 'Variable (AC drive)', Capacity: '30 kg flour, 60 kg total dough', Gearbox: 'Bonfiglioli, oil filled', Body: 'MS body, SS contact parts' }, 'Special heavy-duty automatic mixer for cookie and biscuit units.'),
+  /* ---- Spiral mixers ---- */
+  P('spiral', 'Spiral Dough Mixer 10\u00a0L', '10\u00a0L', { Bowl: '10 litres', 'Flour capacity': '4 kg', Power: '220V', 'Hook speed': '0–240 rpm', 'Bowl speed': '0–20 rpm', Weight: '45 kg net' }, 'Small spiral mixer for pizza and bread dough.'),
+  P('spiral', 'Spiral Dough Mixer 20\u00a0L', '20\u00a0L', { Model: 'BS-20H', Bowl: '20 litres', 'Flour capacity': '8 kg', Power: '220V · 1.1 kW', 'Arm speed': '125/250 rpm', 'Bowl speed': '12/25 rpm', Size: '700 × 390 × 770 mm', Weight: '93 kg' }, 'Gentle kneading for soft, even bread dough.'),
+  P('spiral', 'Spiral Dough Mixer 21\u00a0L', '21\u00a0L', { Bowl: '21 litres', 'Flour capacity': '8 kg', Power: '220V · 1.2 kW', 'Hook speed': '112/198 rpm', 'Bowl speed': '12/20 rpm', Features: 'Single motor, 2 speed, timer', Size: '73 × 39 × 90 cm', Weight: '92 kg net' }, 'Two-speed spiral mixer with timer for small bakeries.'),
+  P('spiral', 'Spiral Dough Mixer 30\u00a0L', '30\u00a0L', { Model: 'BS-30H', Bowl: '30 litres', 'Flour capacity': '12 kg', Power: '220V · 1.5 kW', 'Arm speed': '125/250 rpm', 'Bowl speed': '12/25 rpm', Size: '770 × 440 × 850 mm', Weight: '117 kg' }, 'Two-speed spiral mixer for bakeries and pizza outlets.'),
+  P('spiral', 'Spiral Dough Mixer 30\u00a0L Twin Timer', '30\u00a0L', { Bowl: '30 litres', 'Flour capacity': '12 kg', Power: '220V · 2 kW', 'Hook speed': '110/240 rpm', 'Bowl speed': '10/20 rpm', Features: '2 speed, slow & fast timer, belt drive', Size: '73 × 45 × 86 cm', Weight: '125 kg gross' }, 'Separate slow and fast timers for repeatable dough.'),
+  P('spiral', 'Spiral Dough Mixer 35\u00a0L', '35\u00a0L', { Bowl: '35 litres', 'Flour capacity': '12.5 kg', Power: '220V · 1.5 kW', 'Hook speed': '112/198 rpm', 'Bowl speed': '12/20 rpm', Features: 'Single motor, 2 speed, timer', Size: '75 × 43.5 × 90 cm', Weight: '100 kg net' }, 'Mid-size spiral mixer for bread and pav.'),
+  P('spiral', 'Spiral Dough Mixer 40\u00a0L', '40\u00a0L', { Bowl: '40 litres', 'Flour capacity': '16 kg', Power: '220V · 1.8 kW', 'Hook speed': '112/198 rpm', 'Bowl speed': '12/20 rpm', Features: 'Single motor, 2 speed, timer', Size: '84 × 48 × 100 cm', Weight: '155 kg net' }, 'Steady mixing for bread, bun and pav production.'),
+  P('spiral', 'Spiral Dough Mixer 40\u00a0L BS-40H', '40\u00a0L', { Model: 'BS-40H', Bowl: '40 litres', 'Flour capacity': '15 kg', Power: '380V · 1.8 kW', 'Hook speed': '125/250 rpm', 'Bowl speed': '12/25 rpm', Size: '770 × 440 × 850 mm', Weight: '125 kg' }, 'Three-phase 40 litre spiral mixer.'),
+  P('spiral', 'Spiral Dough Mixer 40\u00a0L Twin Timer', '40\u00a0L', { Bowl: '40 litres', 'Flour capacity': '16 kg', Power: '220V · 2.8 kW', 'Hook speed': '125/250 rpm', 'Bowl speed': '12/24 rpm', Features: 'Fast & slow timers, belt drive', Size: '75.4 × 49 × 105.5 cm', Weight: '153 kg gross' }, 'Twin-timer spiral mixer for consistent bread dough.'),
+  P('spiral', 'Spiral Dough Mixer 50\u00a0L', '50\u00a0L', { Bowl: '54 litres', 'Flour capacity': '20 kg', Power: '220V · 2.2 kW', 'Hook speed': '112/198 rpm', 'Bowl speed': '12/20 rpm', Features: 'Single motor, 2 speed, timer', Size: '84 × 48 × 100 cm', Weight: '170 kg net' }, 'Large spiral mixer that still runs on single phase.'),
+  P('spiral', 'Spiral Dough Mixer 60\u00a0L', '60\u00a0L', { Bowl: '64 litres', 'Flour capacity': '25 kg', Power: '220V · 2.2 kW', 'Hook speed': '112/198 rpm', 'Bowl speed': '12/20 rpm', Features: 'Single motor, 2 speed, timer', Size: '84 × 48 × 100 cm', Weight: '180 kg net' }, 'Heavy-duty spiral mixer for commercial bakeries.'),
+  P('spiral', 'Spiral Dough Mixer 60\u00a0L BS-60H', '60\u00a0L', { Model: 'BS-60H', Bowl: '60 litres', 'Flour capacity': '25 kg', Power: '220V · 3 kW', 'Hook speed': '125/250 rpm', 'Bowl speed': '12/25 rpm', Size: '880 × 530 × 920 mm', Weight: '160 kg' }, '60 litre spiral mixer with two speeds.'),
+  P('spiral', 'Spiral Dough Mixer 60\u00a0L Twin Timer', '60\u00a0L', { Bowl: '60 litres', 'Flour capacity': '25 kg', Power: '380V · 2.8 kW', 'Hook speed': '138/285 rpm', 'Bowl speed': '21 rpm', Features: 'Fast & slow timers, belt drive', Size: '87.6 × 52.6 × 112 cm', Weight: '215 kg gross' }, 'Production spiral mixer with two timers.'),
+  P('spiral', 'Spiral Dough Mixer 80\u00a0L', '80\u00a0L', { Bowl: '70 litres (as per sheet)', 'Flour capacity': '30 kg', Power: '380V · 2.8 kW', 'Hook speed': '138/285 rpm', 'Bowl speed': '21 rpm', Features: 'Fast & slow timers, belt drive', Size: '92 × 58 × 112 cm', Weight: '233 kg gross' }, 'Production-scale dough mixing.'),
+  P('spiral', 'Spiral Dough Mixer 80\u00a0L Heavy Duty', '80\u00a0L', { Bowl: '80 litres', 'Max kneading': '35 kg', Power: '380V · 1.5/2.4 kW', Speed: '120/240 rpm', Size: '920 × 580 × 1142 mm' }, 'Heavy-duty 80 litre spiral mixer for bread lines.'),
+  P('spiral', 'Spiral Dough Mixer 130\u00a0L', '130\u00a0L', { Bowl: '130 litres, SS304', 'Flour capacity': '50 kg', Power: '380V 3 phase · 7.5 kW', Speeds: '135/267 rpm, bowl 22 rpm', Motors: '2 motors, 2 speeds', Control: 'Digital micro-computer', Parts: 'German electricals, USA belt, Japan bearings' }, 'Big-batch spiral mixer with digital control and protection guard.'),
+  P('spiral', 'Spiral Dough Mixer N-50T', '25\u00a0kg', { Model: 'N-50T', Capacity: '25 kg flour, 50 kg dough', Power: '380V · 3.37 kW', Size: '600 × 970 × 1250 mm', Weight: '320 kg net' }, 'Industrial spiral mixer for 50 kg dough batches.'),
+  P('spiral', 'Spiral Dough Mixer N-80T', '50\u00a0kg', { Model: 'N-80T', Capacity: '50 kg flour, 80 kg dough', Power: '380V · 5.25 kW', 'Arm speed': '125/250 rpm', 'Bowl speed': '17.2 rpm', Size: '750 × 1120 × 1300 mm', Weight: '385 kg net' }, 'Industrial spiral mixer for 80 kg dough batches.'),
+  P('spiral', 'Spiral Dough Mixer N-120T', '75\u00a0kg', { Model: 'N-120T', Capacity: '75 kg flour, 120 kg dough', Power: '380V · 6.75 kW', 'Arm speed': '131/262 rpm', 'Bowl speed': '13 rpm', Size: '830 × 1324 × 1450 mm', Weight: '600 kg net' }, 'Our largest spiral mixer for 120 kg dough batches.'),
+  P('spiral', 'Spiral Dough Mixer 25\u00a0kg Indian Make', '25\u00a0kg', { Make: 'India', Capacity: '35 kg flour, 55 kg dough (as per sheet)', Power: '380V · 4 kW', Motors: '2 motors (2 / 0.5 HP)', Features: 'Double speed, bowl reverse/forward', Parts: 'SS bowl & arm, MS body', Size: '21 × 41 × 50 inch' }, 'Indian-made two-motor spiral mixer with reversible bowl.'),
+  P('spiral', 'Spiral Dough Mixer 35\u00a0kg Indian Make', '35\u00a0kg', { Make: 'India', Capacity: '35 kg flour, 55 kg dough', Power: '380V · 4 kW', Motors: '2 motors (3 / 0.5 HP)', Features: 'Double speed, bowl reverse/forward', Parts: 'SS bowl & arm, MS body', Size: '26 × 47 × 55 inch' }, 'Indian-made spiral mixer for bread and pav units.'),
+  P('spiral', 'Spiral Dough Mixer 60\u00a0kg Indian Make', '60\u00a0kg', { Make: 'India', Capacity: '60 kg flour, 90–100 kg dough', Power: '380V · 6.34 kW', Motors: '2 motors (7.5 / 1 HP)', Features: 'Double speed, bowl reverse/forward', Parts: 'SS bowl & arm, MS body', Size: '30 × 51 × 63 inch' }, 'Heavy Indian-made spiral mixer for production bakeries.'),
+  P('spiral', 'Spiral Dough Mixer 100\u00a0kg Indian Make', '100\u00a0kg', { Make: 'India', Capacity: '100 kg flour, 150 kg dough', Power: '380V · 10.44 kW', Motors: '2 motors (12 / 2 HP)', Features: 'Double speed, bowl reverse/forward', Parts: 'SS bowl & arm, MS body', Size: '35 × 57 × 70 inch' }, 'Indian-made spiral mixer for 150 kg dough batches.'),
+  /* ---- Electric deck ovens ---- */
+  P('deck-elec', 'Electric Deck Oven 1 Deck 1 Tray', '1D · 1T', { Decks: '1', Trays: '1 (400 × 600 mm)', Power: '220V · 3.2 kW', Temperature: '20–300 °C', Chamber: '645 × 510 × 160 mm', Body: 'SS430 front, aluminium-plated chamber', Size: '98 × 67 × 40.5 cm' }, 'Compact oven for cafés and home bakers going commercial.'),
+  P('deck-elec', 'Electric Deck Oven 1 Deck 2 Tray', '1D · 2T', { Decks: '1', Trays: '2 (400 × 600 mm)', Power: '220/380V · 6.8 kW', Chamber: '877 × 655 × 200 mm', Safety: 'Overheat & leakage protection', Control: 'Timer', Size: '126 × 85 × 57 cm' }, 'Single-deck oven for bread, cakes and cookies.'),
+  P('deck-elec', 'Electric Deck Oven 1 Deck 2 Tray with 10 Tray Proofer', '1D · 2T + P', { Decks: '1', Trays: '2 (400 × 600 mm)', Proofer: '10 tray, built in', Power: '380V · 13.2 kW', Temperature: '25–400 °C', Control: 'Micro-computer', Body: 'Full stainless steel, 12 heating tubes', Size: '131 × 82 × 152 cm' }, 'Oven and proofer in one unit, saves floor space.'),
+  P('deck-elec', 'Electric Deck Oven 1 Deck 3 Tray', '1D · 3T', { Decks: '1', Trays: '3 (400 × 600 mm)', Power: '380V · 8.2 kW', Safety: 'Overheat & leakage protection', Control: 'Timer', Chamber: 'Alusteel', Size: '168 × 85 × 58 cm' }, 'Single-deck production oven for breads and cakes.'),
+  P('deck-elec', 'Electric Deck Oven 2 Deck 4 Tray', '2D · 4T', { Decks: '2', Trays: '4 (400 × 600 mm)', Power: '380V · 13.6 kW', Chamber: '870 × 655 × 200 mm', Safety: 'Overheat & leakage protection', Control: 'Timer', Size: '126 × 85 × 126 cm' }, 'Bake two products at different temperatures.'),
+  P('deck-elec', 'Electric Deck Oven 2 Deck 6 Tray', '2D · 6T', { Decks: '2', Trays: '6 (400 × 600 mm)', Power: '380V · 12.6 kW', Chamber: '870 × 720 × 200 mm', Heaters: '6 top + 6 bottom per deck', Safety: 'Overheat, overload & leakage protection', Warranty: '1 year', Size: '126 × 85 × 126 cm' }, 'Six-tray electric oven with timer control.'),
+  P('deck-elec', 'Electric Deck Oven 3 Deck 6 Tray', '3D · 6T', { Decks: '3', Trays: '6 (400 × 600 mm)', Power: '380V · 25.2 kW', Temperature: '25–400 °C', Chamber: '870 × 665 × 185 mm', Size: '1340 × 950 × 1690 mm', Weight: '258 kg' }, 'High-output electric oven for busy bakeries.'),
+  /* ---- Gas deck ovens ---- */
+  P('deck-gas', 'Gas Deck Oven 1 Deck 1 Tray', '1D · 1T', { Decks: '1', Trays: '1 (400 × 600 mm)', Fuel: 'Gas', Temperature: '25–350 °C', Chamber: '460 × 640 × 185 mm', Burner: 'Stainless steel', Size: '101 × 59 × 57 cm' }, 'Low running cost gas oven for small outlets.'),
+  P('deck-gas', 'Gas Deck Oven 1 Deck 2 Tray', '1D · 2T', { Decks: '1', Trays: '2 (400 × 600 mm)', Fuel: 'Gas', Temperature: '25–400 °C', Chamber: '870 × 665 × 185 mm', Burner: 'Stainless steel', Size: '131 × 85 × 66 cm' }, 'Two-tray gas oven for bread, bun and biscuits.'),
+  P('deck-gas', 'Gas Deck Oven 1 Deck 2 Tray Digital', '1D · 2T', { Decks: '1', Trays: '2 (400 × 600 mm)', Fuel: 'Gas', Control: 'Digital', Temperature: '25–400 °C', Chamber: '870 × 665 × 185 mm', Extras: 'Baking net', Size: '133 × 85 × 66 cm' }, 'Digital-control gas oven with baking net.'),
+  P('deck-gas', 'Gas Deck Oven 1 Deck 3 Tray', '1D · 3T', { Decks: '1', Trays: '3 (16 × 24 inch)', Fuel: 'Gas', Temperature: '25–400 °C', Chamber: '1290 × 700 × 185 mm', Burner: 'Stainless steel', Size: '181.5 × 92.5 × 71 cm' }, 'Reliable gas baking for bread, bun and biscuits.'),
+  P('deck-gas', 'Gas Deck Oven 2 Deck 4 Tray', '2D · 4T', { Decks: '2', Trays: '4 (400 × 600 mm)', Fuel: 'Gas', Temperature: '25–400 °C', Chamber: '870 × 670 × 185 mm', Extras: 'Baking net', Size: '133 × 85 × 140 cm' }, 'Popular choice for neighbourhood bakeries.'),
+  P('deck-gas', 'Gas Deck Oven 2 Deck 4 Tray Digital', '2D · 4T', { Decks: '2', Trays: '4 (400 × 600 mm)', Fuel: 'Gas', Control: 'Digital', Temperature: '25–400 °C', Chamber: '870 × 665 × 185 mm', Extras: 'Baking net', Size: '133 × 85 × 140 cm' }, 'Digital two-deck gas oven with separate deck control.'),
+  P('deck-gas', 'Gas Deck Oven 2 Deck 6 Tray', '2D · 6T', { Decks: '2', Trays: '6 (400 × 600 mm)', Fuel: 'Gas', Temperature: '25–400 °C', Chamber: '1290 × 700 × 185 mm', Extras: 'Baking net', Size: '181.5 × 92.5 × 140 cm' }, 'Wide two-deck gas oven for higher output.'),
+  P('deck-gas', 'Gas Deck Oven 3 Deck 6 Tray', '3D · 6T', { Decks: '3', Trays: '6 (400 × 600 mm)', Fuel: 'Gas', Temperature: '25–400 °C', Chamber: '870 × 665 × 185 mm', Burner: 'Stainless steel', Size: '131 × 85 × 168 cm' }, 'Production gas oven with three independent decks.'),
+  P('deck-gas', 'Gas Deck Oven 3 Deck 9 Tray', '3D · 9T', { Decks: '3', Trays: '9 (400 × 600 mm)', Fuel: 'Gas', Temperature: '25–400 °C', Chamber: '1325 × 710 × 185 mm', Extras: 'Baking net', Weight: '450 kg net' }, 'Our biggest deck oven: nine trays in three decks.'),
+  /* ---- Rotary & convection ovens ---- */
+  P('rotary', 'Rotary Rack Oven 12 Tray Gas', '12\u00a0T', { Trays: '12 (15 × 18 inch), 2 trolleys', Fuel: 'Gas (Indian burner)', Output: '42 breads of 225 g per batch', Gas: 'Approx. 500–600 g per hour', Power: '220V single phase', Temperature: 'Up to 300 °C', Size: '30 × 40 × 66 inch' }, 'Fully automatic rotary oven with glass door and lights.'),
+  P('rotary', 'Rotary Rack Oven 12 Tray Diesel', '12\u00a0T', { Trays: '12 (15 × 18 inch), 2 trolleys', Fuel: 'Diesel (Riello G5 burner)', Output: '42 breads of 225 g per batch', Diesel: 'Approx. 0.5–0.75 L per hour', Tank: '10 litre with filter', Temperature: 'Up to 300 °C', Size: '30 × 40 × 66 inch' }, 'Diesel rotary oven with imported Riello burner.'),
+  P('rotary', 'Rotary Rack Oven 18 Tray', '18\u00a0T', { Model: 'AL-64', Trays: '18 shelves (18 × 18 inch), 2 trolleys', Fuel: 'Diesel (Riello G5 burner)', Output: '64 breads of 225 g per batch', Diesel: 'Approx. 0.75–1 L per hour', Tank: '30 litre with filter', Temperature: 'Up to 300 °C', Size: '1070 × 1300 × 1550 mm' }, 'Mid-size diesel rotary oven for bread and rusk.'),
+  P('rotary', 'Rotary Rack Oven 24 Tray', '24\u00a0T', { Trays: '24 (13 × 18 inch), 2 trolleys', Fuel: 'Diesel (LPG, wood, coal, electric also)', Burner: 'Riello (Italy)', Motors: 'Crompton Greaves, 1 HP + 1.5 HP', Temperature: '50–300 °C', Body: 'SS 202 / 304 / 310', Panel: 'Automatic / manual', Size: '62 × 42 × 88 inch' }, 'Rotary oven with your choice of fuel.'),
+  P('rotary', 'Rotary Rack Oven 36 Tray', '36\u00a0T', { Trays: '36 (18 × 27 inch), 12-step trolley', Fuel: 'Wood fired', Output: '144 breads of 225 g per batch', Power: '440V three phase', Blower: '2 HP', Temperature: 'Up to 300 °C', Size: '1400 × 1700 × 2000 mm' }, 'Large rotary oven for bread factories.'),
+  P('rotary', 'Rotary Rack Oven 44 Tray', '44\u00a0T', { Trays: '44 (18 × 27 inch), 14-step trolley', Fuel: 'Wood fired', Output: '168 breads of 225 g per batch', Power: '440V three phase', Blower: '2 HP', Temperature: 'Up to 300 °C', Size: '1400 × 1700 × 2200 mm' }, 'High-output rotary oven for bread factories.'),
+  P('rotary', 'Rotary Rack Oven 84 Tray', '84\u00a0T', { Model: 'AL336', Trays: '84 (18 × 14 inch), 4 trolleys', Fuel: 'Diesel (Riello G10 burner)', Output: 'Approx. 336 breads of 225 g per batch', Diesel: 'Approx. 2.5–3 L per hour', Power: '440V three phase', Temperature: 'Up to 300 °C', Size: '1800 × 2200 × 2200 mm' }, 'Industrial rotary oven for large bread plants.'),
+  P('rotary', 'Convection Oven 4 Tray with Steam', '4\u00a0T', { Trays: '4 (320 × 440 mm)', Power: '220–240V · 2.67 kW', Temperature: '50–300 °C', Chamber: '460 × 373 × 358 mm', Features: 'Steam, top heater, timer', Body: 'Full stainless steel', Size: '59.5 × 60 × 57.1 cm' }, 'Counter-top convection oven with steam for cafés.'),
+  P('rotary', 'Convection Oven 5 Tray', '5\u00a0T', { Trays: '5 (400 × 600 mm)', Power: '380V 3 phase · 9 kW', Temperature: '20–350 °C', Features: 'Steam, high-speed fan', Parts: 'Schneider contactor, Omron relay', 'Tray gap': '110 mm', Weight: '120 kg net' }, 'Fast, even baking for bread, cakes, cookies and puffs.'),
+  P('rotary', 'Gas Convection Oven 5 Tray', '5\u00a0T', { Trays: '5 (400 × 600 mm)', Fuel: 'Gas', Power: '380V · 0.5 kW', Temperature: '0–350 °C', 'Tray gap': '110 mm', Size: '1420 × 930 × 1100 mm', Weight: '260 kg net' }, 'Gas-fired convection oven for low running cost.'),
+  P('rotary', 'Gas Convection Oven 5 Tray Digital', '5\u00a0T', { Trays: '5 (400 × 600 mm)', Fuel: 'Gas (LPG)', Temperature: '0–300 °C', Control: 'Micro-computer panel', Features: 'Steam', Body: 'Full SS#201', Size: '85 × 122 × 86.5 cm' }, 'Digital gas convection oven with steam.'),
+  P('rotary', 'Electric Convection Oven 6 Tray', '6\u00a0T', { Model: 'AE6', Trays: '6 (18 × 15 inch)', Power: '220/380V · 3 kW', Output: 'Cookies 5–6 kg per hour', Size: '25 × 40 × 41 inch' }, 'Electric convection oven sized for cookie production.'),
+  P('rotary', 'Gas Convection Oven 8 Tray', '8\u00a0T', { Trays: '8 (400 × 600 mm)', Fuel: 'Gas (LPG)', Power: '220V · 1.2 kW', Temperature: '0–350 °C', Features: 'Steam', Body: 'Full SS#201', Size: '92 × 142 × 160 cm' }, 'Eight-tray gas convection oven with steam.'),
+  P('rotary', 'Gas Convection Oven 10 Tray', '10\u00a0T', { Trays: '10 (400 × 600 mm)', Fuel: 'Gas (LPG)', Power: '220V · 0.8 kW', Temperature: '0–350 °C', Features: 'Steam', Body: 'Full SS#201', 'Tray gap': '110 mm' }, 'Ten-tray gas convection oven for bakery production.'),
+  P('rotary', 'Gas Convection Oven 10 Tray Digital', '10\u00a0T', { Trays: '10 (400 × 600 mm)', Fuel: 'Gas (LPG)', Power: '220V · 1.1 kW', Temperature: '0–300 °C', Control: 'Micro-computer panel', Features: 'Steam', Body: 'Full SS#201', Size: '85 × 122.5 × 143 cm' }, 'Digital ten-tray gas convection oven with steam.'),
+  /* ---- Sheeters ---- */
+  P('sheeter', 'Dough Sheeter 520\u00a0mm Table Top', '520\u00a0mm', { Width: '520 mm', Model: 'Table top', 'Max dough': '5 kg per time', Gap: '1–40 mm', Power: '380V · 0.55 kW', Body: 'Full SS#201', Size: 'Folded 91 × 74 cm, open 189 × 59 cm' }, 'Space-saving sheeter for pastry and pizza bases.'),
+  P('sheeter', 'Dough Sheeter 520\u00a0mm Floor Model', '520\u00a0mm', { Width: '520 mm', Model: 'Floor standing', 'Max dough': '5 kg per time', Gap: '1–40 mm', Power: '220/380V · 0.5 kW', Belt: '52 × 220 cm', Size: 'Folded 70 × 162 cm, open 270 × 110 cm' }, 'Floor sheeter for puff, croissant and pastry.'),
+  P('sheeter', 'Dough Sheeter 630', '630\u00a0mm', { Width: '630 mm, with roller pin', Model: 'Floor standing, foldable', 'Max dough': '6 kg per time', Gap: '1–40 mm', Power: '220/380V · 0.5 kW', Belt: '52 × 220 cm', Size: 'Folded 70 × 162 cm, open 270 × 110 cm' }, 'Full-size sheeter for laminated dough production.'),
+  P('sheeter', 'Dough Sheeter JDR-520', '520\u00a0mm', { Model: 'JDR-520', Belt: '500 × 2160 mm', 'Max dough': '5 kg', Gap: '1–40 mm', Power: '220–380V · 0.56 kW', Size: '880 × 2550 × 1180 mm', Weight: '190 kg net' }, 'Folding floor sheeter for bakeries and pastry shops.'),
+  P('sheeter', 'Dough Sheeter JDR-650', '630\u00a0mm', { Model: 'JDR-650', Belt: '630 × 2400 mm', 'Max dough': '6.5 kg', Gap: '1–40 mm', Power: '220–380V · 0.75 kW', Size: '1100 × 2950 × 1180 mm', Weight: '225 kg net' }, 'Wide-belt sheeter for bigger pastry batches.'),
+  /* ---- Dividers, rounders & moulders ---- */
+  P('divider', 'Semi Automatic Bun Divider Rounder', '30 pcs', { Output: '30 pieces per cycle', Type: 'Manual divide, automatic round', 'Dough weight': '30–100 g', Cycle: 'About 10–13 seconds', Power: '220V · 0.75 kW', Size: '64 × 54 × 210 cm', Use: 'Buns, pav, rolls' }, 'Divides and rounds dough into equal buns in seconds.'),
+  P('divider', 'Automatic Dough Divider Rounder', '30 pcs', { Output: '30 pieces per cycle', Type: 'Automatic divide & round', 'Dough weight': '30–100 g', Cycle: 'About 7–8 seconds', Power: '220V · 0.75 kW', Options: '10, 20, 26 or 30 pcs', Use: 'Buns, pav, rolls' }, 'Fully automatic divider rounder for high bun output.'),
+  P('divider', 'Bread / Toast Moulder', '50–1200\u00a0g', { 'Dough weight': '50–1200 g', Output: '1000–3000 pcs per hour', Power: '380V · 0.75 kW', Features: 'Oil-immersed, low noise', Size: '58 × 134 × 110 cm', Weight: '210 kg gross', Use: 'Bread loaves & toast' }, 'Moulds bread and toast dough evenly at speed.'),
+  /* ---- Bread slicers ---- */
+  P('slicer', 'Bread Slicer 10\u00a0mm (37 Blades)', '10\u00a0mm', { Slice: '10 mm', Blades: '37 blades', 'Max bread length': '380 mm', Output: '200–300 pcs per hour', Power: '220V · 0.37 kW', Size: '72 × 54 × 72 cm', Use: 'Sandwich & milk bread' }, 'Thin, even slices for sandwich bread.'),
+  P('slicer', 'Bread Slicer 12\u00a0mm', '12\u00a0mm', { Slice: '12 mm', Blades: '31 blades (Japan)', 'Max bread length': '380 mm', Output: '200–300 pcs per hour', Power: '220V · 0.37 kW', Body: 'Full stainless steel, copper motor', Use: 'Sandwich & milk bread' }, 'Clean, even slices for packed bread.'),
+  P('slicer', 'Bread Slicer 15\u00a0mm (25 Blades)', '15\u00a0mm', { Slice: '15 mm', Blades: '25 blades', 'Max bread length': '380 mm', Output: '200–300 pcs per hour', Power: '220V · 0.37 kW', Size: '72 × 54 × 72 cm', Use: 'Toast & milk bread' }, 'Thick slices for toast and milk bread.'),
+  P('slicer', 'Bread Slicer Table Top', 'Table top', { Output: '200–300 loaves per hour', Thickness: 'Made to order', Power: '220V · 0.37 kW', Parts: 'SS contact parts, MS body', Size: '24 × 26 × 28 inch' }, 'Indian-made table-top slicer, thickness as you need.'),
+  P('slicer', 'Bread Slicer Stand Model', 'Stand', { Output: '300 loaves per hour', Power: '220V · 0.37 kW', Parts: 'SS contact parts, MS body', Size: '60 × 26 × 40 inch' }, 'Floor-standing slicer for daily bread production.'),
+  P('slicer', 'Double Frame Bread Slicer', 'Double', { Output: '700–800 loaves per hour', Thickness: '12 + 14 mm (can be customised)', Power: '220V · 0.37 kW', Parts: 'SS contact parts, MS body', Size: '60 × 31 × 40 inch' }, 'Two slicing frames for high-volume bread plants.'),
+  /* ---- Proofers ---- */
+  P('proofer', 'Bakery Proofer 6 Tray', '6\u00a0T', { Model: 'XF-6D', Trays: '6 (40 × 60 cm)', Power: '1.9 kW', Air: 'Circulating fan', Body: 'Full SS430 inside & outside', Timer: 'Without timer', Size: '50 × 70 × 105 cm' }, 'Compact proofer for small bakeries and cafés.'),
+  P('proofer', 'Bakery Proofer 16 Tray', '16\u00a0T', { Trays: '16 (40 × 60 cm)', Power: '220V · 2.35 kW', Body: 'Full SS inside & outside', Size: '50 × 77 × 198 cm', Weight: '65 kg gross' }, 'Controlled proofing for consistent rise.'),
+  /* ---- Cake & pizza ---- */
+  P('cake', 'Cake Icing / Cream Machine', 'Turntable', { Type: 'Cream spreading, manual panel', Disc: '36 cm', 'Cake size': '4–12 inch', 'Cake height': 'Up to 12 cm', Power: '220V · 80 W', Colours: 'White, pink, blue', Size: '51 × 37 × 48 cm' }, 'Faster, smoother cake icing for cake shops.'),
+  P('pizza', 'Pizza Oven Single Deck', '1D', { Decks: '1', 'Baking area': '400 × 400 mm', Base: 'Pizza stone', Temperature: 'Up to 350 °C', Control: 'Top & bottom heat, timer', Power: '220V · 2.6 kW', Best_for: 'Pizza outlets & cafés' }, 'Compact pizza oven for quick, crisp bases.'),
+  P('pizza', 'Pizza Oven Double Deck', '2D', { Decks: '2', 'Baking area': '400 × 400 mm each', Base: 'Pizza stone', Temperature: 'Up to 350 °C', Control: 'Top & bottom heat, timer', Power: '220V · 3.9 kW', Best_for: 'Pizza outlets & cafés' }, 'Two stone decks for busy pizza counters.'),
+  P('pizza', 'Pizza Dough Roller 15 inch', '15 inch', { 'Dough range': '50–500 g', 'Pizza size': '100–381 mm (3–15 inch)', Power: '220V · 0.37 kW', Size: '53 × 48 × 56 cm', Weight: '50 kg gross', Best_for: 'Pizza bases' }, 'Rolls even pizza bases in seconds.'),
+  /* ---- Café & snack equipment ---- */
+  P('cafe', 'Waffle Cone Maker', 'Cone', { Plate: 'Non-stick, round', Power: '1000 W', Body: 'Metal, silver', Includes: 'Cone mould', Use: 'Ice-cream cones' }, 'Makes crisp waffle cones for ice-cream counters.'),
+  P('cafe', 'Waffle Baker', 'Waffle', { Power: '1000 W', Body: 'Stainless steel', Includes: 'Handle', Use: 'Round waffles' }, 'Commercial waffle maker for cafés and dessert shops.'),
+  P('cafe', 'Sandwich Griller', 'Griller', { Power: '220–240V · 2.2 kW', Temperature: '50–320 °C', 'Cooking area': '338 × 220 mm', Body: 'Stainless steel', Size: '410 × 305 × 210 mm', Weight: '19 kg' }, 'Ribbed contact grill for sandwiches and paninis.'),
+  P('cafe', 'Electric Fryer 6\u00a0L', '6\u00a0L', { Oil: '6 litres', Power: '220–240V · 2.5 kW', Body: 'Stainless steel', Size: '280 × 480 × 350 mm', Weight: '5.5 kg' }, 'Single-tank counter fryer for snacks.'),
+  P('cafe', 'Electric Fryer 6+6\u00a0L', '6+6\u00a0L', { Oil: '2 × 6 litres', Power: '2.5 + 2.5 kW', Basket: '205 × 180 × 105 mm', Tank: '325 × 265 × 150 mm', Size: '550 × 435 × 300 mm', Weight: '10 kg' }, 'Twin-tank fryer: fry two items at once.'),
+  P('cafe', 'Gas Fryer 6\u00a0L', '6\u00a0L', { Oil: '6 litres', Fuel: 'Gas', Body: 'Stainless steel', Weight: '8.6 kg' }, 'Commercial gas deep fryer for snack counters.'),
+  P('cafe', 'Food Display Warmer', 'Warmer', { Temperature: '30–85 °C', Power: '220V · 1.8 kW', Finish: 'Black, glass, with light', Size: '66 × 43.7 × 64 cm', Weight: '28 kg net' }, 'Keeps puffs, patties and snacks warm on the counter.'),
+  P('cafe', 'Softy Ice Cream Machine', '2 × 6.5\u00a0L', { Hoppers: '2 × 6.5 litres, SS304', Output: '25–28 litres per hour', Power: '220V · 2 kW', Compressor: 'GMCC, R22', Size: '56 × 72 × 138 cm', Weight: '105 kg net' }, 'Floor-standing softy machine with two flavours.'),
+  P('cafe', 'Meat Mincer 12 No.', '120\u00a0kg/h', { Model: 'RC-12', Output: '120 kg per hour', Power: '220V · 750 W', Speed: '170 rpm', Size: '370 × 220 × 420 mm', Weight: '16.5 kg' }, 'Counter-top mincer for meat and fillings.'),
+  /* ---- Packaging ---- */
+  P('packing', 'Pouch Packing Machine BR PPL 404 D', '50–400\u00a0g', { Model: 'BR PPL 404 D', Pack: '50–400 g, 1 to 4 rows', Seal: 'Centre seal', Speed: '20–60 pouches per minute', Feeding: 'Automatic / manual', Power: '2 kW, single / three phase', Size: '4000 × 1800 × 1700 mm', Weight: 'Approx. 1500 kg' }, 'Automatic pouch packing for rusk, biscuits and snacks.'),
 ];
 
-/* real photos from KHANEX (others still show icons until photos arrive) */
+/* real photos from KHANEX and the client machine sheet (others still show icons until photos arrive) */
 // fit: 'contain' for photos on a plain white background, 'cover' for photos with a real background
+const pic = (f, fit = 'contain') => ({ src: `images/${f}`, fit });
 const PHOTOS = {
-  'Planetary Mixer 7\u00a0L': [{ src: 'images/planetary-mixer-7l.jpg', fit: 'contain' }],
-  'Gas Deck Oven 2 Deck 4 Tray': [{ src: 'images/gas-deck-oven-2d4t.jpg', fit: 'cover' }],
-  'Dough Sheeter 630': [1, 2, 3, 4].map(n => ({ src: `images/dough-sheeter-${n}.jpg`, fit: 'cover' })),
+  'Planetary Mixer 7\u00a0L': [pic('planetary-mixer-7l.jpg'), pic('stand-mixer-7l.jpg', 'cover')],
+  'Stand Food Mixer 6.2\u00a0L': [pic('stand-mixer-6-2l.jpg')],
+  'Planetary Mixer 10\u00a0L': [pic('planetary-mixer-10l-20l-gear.jpg')],
+  'Planetary Mixer 20\u00a0L': [pic('planetary-mixer-20l-30l-belt.jpg'), pic('real-planetary-mixer-20l-2.jpg'), pic('real-planetary-mixer-20l-1.jpg')],
+  'Planetary Mixer 20\u00a0L Gear Drive': [pic('planetary-mixer-10l-20l-gear.jpg')],
+  'Planetary Mixer 20\u00a0L N201 Premium': [pic('planetary-mixer-20l-n201.jpg', 'cover')],
+  'Planetary Mixer 30\u00a0L': [pic('planetary-mixer-20l-30l-belt.jpg')],
+  'Planetary Mixer 30\u00a0L Gear Drive': [pic('planetary-mixer-30l-gear.jpg')],
+  'Planetary Mixer 40\u00a0L': [pic('planetary-mixer-40l.jpg'), pic('real-planetary-mixer-40l-1.jpg'), pic('real-planetary-mixer-40l-2.jpg')],
+  'Planetary Mixer 40\u00a0L Three Phase': [pic('planetary-mixer-40l-60l-three-phase.jpg')],
+  'Planetary Mixer 45\u00a0L Indian Make': [pic('planetary-mixer-indian-45l-60l.jpg')],
+  'Planetary Mixer 60\u00a0L Auto Lifter': [pic('planetary-mixer-40l-60l-three-phase.jpg')],
+  'Planetary Mixer 60\u00a0L Heavy Duty': [pic('planetary-mixer-60l-80l-lifter.jpg'), pic('real-planetary-mixer-60l-1.jpg'), pic('real-planetary-mixer-60l-2.jpg')],
+  'Planetary Mixer 60\u00a0L Indian Make': [pic('planetary-mixer-indian-45l-60l.jpg')],
+  'Planetary Mixer 80\u00a0L': [pic('planetary-mixer-60l-80l-lifter.jpg')],
+  'Planetary Mixer 140\u00a0L': [pic('planetary-mixer-140l.jpg')],
+  'Spiral Dough Mixer 10\u00a0L': [pic('spiral-mixer-10l.jpg')],
+  'Spiral Dough Mixer 20\u00a0L': [pic('spiral-mixer-bs-20h-30h.jpg'), pic('real-spiral-mixer-orange-3.jpg')],
+  'Spiral Dough Mixer 21\u00a0L': [pic('spiral-mixer-21l.jpg')],
+  'Spiral Dough Mixer 30\u00a0L': [pic('spiral-mixer-bs-20h-30h.jpg'), pic('real-spiral-mixer-orange-3.jpg')],
+  'Spiral Dough Mixer 30\u00a0L Twin Timer': [pic('spiral-mixer-twin-timer.jpg')],
+  'Spiral Dough Mixer 35\u00a0L': [pic('spiral-mixer-35l-40l.jpg')],
+  'Spiral Dough Mixer 40\u00a0L': [pic('spiral-mixer-35l-40l.jpg'), pic('real-spiral-mixer-40l-1.jpg'), pic('real-spiral-mixer-40l-2.jpg')],
+  'Spiral Dough Mixer 40\u00a0L BS-40H': [pic('spiral-mixer-bs-40h-60h.jpg'), pic('real-spiral-mixer-orange-1.jpg'), pic('real-spiral-mixer-orange-2.jpg')],
+  'Spiral Dough Mixer 40\u00a0L Twin Timer': [pic('spiral-mixer-twin-timer.jpg')],
+  'Spiral Dough Mixer 50\u00a0L': [pic('spiral-mixer-50l-60l.jpg')],
+  'Spiral Dough Mixer 60\u00a0L': [pic('spiral-mixer-50l-60l.jpg')],
+  'Spiral Dough Mixer 60\u00a0L BS-60H': [pic('spiral-mixer-bs-40h-60h.jpg'), pic('real-spiral-mixer-orange-1.jpg'), pic('real-spiral-mixer-orange-2.jpg')],
+  'Spiral Dough Mixer 60\u00a0L Twin Timer': [pic('spiral-mixer-twin-timer.jpg')],
+  'Spiral Dough Mixer 80\u00a0L': [pic('spiral-mixer-twin-timer.jpg')],
+  'Spiral Dough Mixer 80\u00a0L Heavy Duty': [pic('spiral-mixer-80l-heavy-duty.jpg')],
+  'Spiral Dough Mixer 130\u00a0L': [pic('spiral-mixer-130l.jpg')],
+  'Spiral Dough Mixer N-50T': [pic('spiral-mixer-n-series.jpg')],
+  'Spiral Dough Mixer N-80T': [pic('spiral-mixer-n-series.jpg')],
+  'Spiral Dough Mixer N-120T': [pic('spiral-mixer-n-series.jpg')],
+  'Spiral Dough Mixer 25\u00a0kg Indian Make': [pic('spiral-mixer-indian-25kg.jpg')],
+  'Spiral Dough Mixer 35\u00a0kg Indian Make': [pic('spiral-mixer-indian-35kg.jpg')],
+  'Spiral Dough Mixer 60\u00a0kg Indian Make': [pic('spiral-mixer-indian-60-100kg.jpg')],
+  'Spiral Dough Mixer 100\u00a0kg Indian Make': [pic('spiral-mixer-indian-60-100kg.jpg')],
+  'Electric Deck Oven 1 Deck 1 Tray': [pic('electric-deck-oven-1d1t.jpg')],
+  'Electric Deck Oven 1 Deck 2 Tray': [pic('electric-deck-oven-1d2t.jpg')],
+  'Electric Deck Oven 1 Deck 2 Tray with 10 Tray Proofer': [pic('electric-deck-oven-1d2t-proofer.jpg')],
+  'Electric Deck Oven 1 Deck 3 Tray': [pic('electric-deck-oven-1d3t.jpg')],
+  'Electric Deck Oven 2 Deck 4 Tray': [pic('electric-deck-oven-2d4t.jpg')],
+  'Electric Deck Oven 2 Deck 6 Tray': [pic('electric-deck-oven-2d6t.jpg')],
+  'Electric Deck Oven 3 Deck 6 Tray': [pic('electric-deck-oven-3d6t.jpg')],
+  'Gas Deck Oven 1 Deck 1 Tray': [pic('gas-deck-oven-1d1t.jpg')],
+  'Gas Deck Oven 1 Deck 2 Tray': [pic('gas-deck-oven-1d2t.jpg'), pic('real-gas-deck-oven-1d2t-1.jpg'), pic('real-gas-deck-oven-1d2t-3.jpg')],
+  'Gas Deck Oven 1 Deck 2 Tray Digital': [pic('gas-deck-oven-1d2t-digital.jpg')],
+  'Gas Deck Oven 1 Deck 3 Tray': [pic('gas-deck-oven-1d3t.jpg')],
+  'Gas Deck Oven 2 Deck 4 Tray': [pic('gas-deck-oven-2d4t.jpg', 'cover'), pic('gas-deck-oven-2d4t-b.jpg')],
+  'Gas Deck Oven 2 Deck 4 Tray Digital': [pic('gas-deck-oven-2d4t-digital.jpg'), pic('real-gas-deck-oven-2d4t-digital.jpg')],
+  'Gas Deck Oven 2 Deck 6 Tray': [pic('gas-deck-oven-2d6t.jpg')],
+  'Gas Deck Oven 3 Deck 6 Tray': [pic('gas-deck-oven-3d6t.jpg')],
+  'Gas Deck Oven 3 Deck 9 Tray': [pic('gas-deck-oven-3d9t.jpg')],
+  'Rotary Rack Oven 12 Tray Gas': [pic('rotary-rack-oven-12t-gas.jpg')],
+  'Rotary Rack Oven 12 Tray Diesel': [pic('rotary-rack-oven-12t-diesel.jpg', 'cover')],
+  'Rotary Rack Oven 18 Tray': [pic('rotary-rack-oven-18t-24t.jpg')],
+  'Rotary Rack Oven 24 Tray': [pic('rotary-rack-oven-18t-24t.jpg')],
+  'Rotary Rack Oven 36 Tray': [pic('rotary-rack-oven-36t-44t.jpg')],
+  'Rotary Rack Oven 44 Tray': [pic('rotary-rack-oven-36t-44t.jpg')],
+  'Rotary Rack Oven 84 Tray': [pic('rotary-rack-oven-84t.jpg')],
+  'Convection Oven 4 Tray with Steam': [pic('convection-oven-4t-steam.jpg'), pic('real-convection-oven-4t-2.jpg'), pic('real-convection-oven-4t-3.jpg'), pic('real-convection-oven-4t-1.jpg')],
+  'Convection Oven 5 Tray': [pic('convection-oven-5t.jpg')],
+  'Gas Convection Oven 5 Tray': [pic('convection-oven-5t.jpg')],
+  'Gas Convection Oven 5 Tray Digital': [pic('gas-convection-oven-5t-digital.jpg')],
+  'Electric Convection Oven 6 Tray': [pic('electric-convection-oven-6t.jpg')],
+  'Gas Convection Oven 8 Tray': [pic('gas-convection-oven-8t.jpg')],
+  'Gas Convection Oven 10 Tray': [pic('gas-convection-oven-10t.jpg')],
+  'Gas Convection Oven 10 Tray Digital': [pic('gas-convection-oven-10t-digital.jpg')],
+  'Dough Sheeter 520\u00a0mm Table Top': [pic('dough-sheeter-520-table.jpg')],
+  'Dough Sheeter 520\u00a0mm Floor Model': [pic('dough-sheeter-520-floor.jpg')],
+  'Dough Sheeter 630': [1, 2, 3, 4].map(n => pic(`dough-sheeter-${n}.jpg`, 'cover')),
+  'Dough Sheeter JDR-520': [pic('dough-sheeter-jdr.jpg')],
+  'Dough Sheeter JDR-650': [pic('dough-sheeter-jdr.jpg')],
+  'Semi Automatic Bun Divider Rounder': [pic('divider-rounder-semi-auto.jpg')],
+  'Automatic Dough Divider Rounder': [pic('divider-rounder-auto.jpg')],
+  'Bread / Toast Moulder': [pic('bread-toast-moulder.jpg')],
+  'Bread Slicer 10\u00a0mm (37 Blades)': [pic('bread-slicer-25-37-blades.jpg')],
+  'Bread Slicer 12\u00a0mm': [pic('bread-slicer-12mm.jpg')],
+  'Bread Slicer 15\u00a0mm (25 Blades)': [pic('bread-slicer-25-37-blades.jpg')],
+  'Bread Slicer Table Top': [pic('bread-slicer-table-top.jpg')],
+  'Bread Slicer Stand Model': [pic('bread-slicer-stand.jpg')],
+  'Double Frame Bread Slicer': [pic('bread-slicer-double-frame.jpg')],
+  'Bakery Proofer 6 Tray': [pic('proofer-6t.jpg')],
+  'Bakery Proofer 16 Tray': [pic('proofer-16t.jpg')],
+  'Cake Icing / Cream Machine': [pic('cake-cream-machine.jpg')],
+  'Pizza Oven Single Deck': [pic('pizza-oven-1-tier.jpg')],
+  'Pizza Oven Double Deck': [pic('pizza-oven-2-tier.jpg')],
+  'Pizza Dough Roller 15 inch': [pic('pizza-dough-roller.jpg')],
+  'Waffle Cone Maker': [pic('waffle-cone-maker.jpg')],
+  'Waffle Baker': [pic('waffle-baker.jpg')],
+  'Sandwich Griller': [pic('sandwich-griller.jpg')],
+  'Electric Fryer 6\u00a0L': [pic('fryer-6l.jpg')],
+  'Electric Fryer 6+6\u00a0L': [pic('fryer-6-6l.jpg')],
+  'Gas Fryer 6\u00a0L': [pic('gas-fryer-6l.jpg')],
+  'Food Display Warmer': [pic('food-display-warmer.jpg')],
+  'Softy Ice Cream Machine': [pic('softy-machine.jpg')],
+  'Meat Mincer 12 No.': [pic('meat-mincer-12.jpg')],
+  'Pouch Packing Machine BR PPL 404 D': [pic('pouch-packing-machine.jpg')],
 };
 PRODUCTS.forEach(p => { const ph = PHOTOS[p.name]; if (ph) { p.imgs = ph; p.img = ph[0].src; p.fit = ph[0].fit; } });
 const imgFitClass = fit => fit === 'cover' ? 'absolute inset-0 w-full h-full object-cover' : 'absolute inset-0 w-full h-full object-contain p-3 bg-white';
@@ -574,7 +776,9 @@ const SLIDES = [
   { title: '2Deck 4Tray Gas Oven',        product: 'Gas Deck Oven 2 Deck 4 Tray' },
   { title: 'Spiral Dough Mixer 60Ltr',    product: 'Spiral Dough Mixer 60\u00a0L' },
   { title: 'Dough Sheeter 630',           product: 'Dough Sheeter 630' },
-  { title: 'Rotary Rack Oven 16 Tray',    product: 'Rotary Rack Oven 16 Tray' },
+  { title: 'Rotary Rack Oven 84 Tray',    product: 'Rotary Rack Oven 84 Tray' },
+  { title: 'Gas Convection Oven 10 Tray', product: 'Gas Convection Oven 10 Tray Digital' },
+  { title: 'Bun Divider Rounder',         product: 'Automatic Dough Divider Rounder' },
 ];
 
 /* ============ HELPERS ============ */
@@ -598,6 +802,64 @@ $('#emptyWa').href = wa(`${GREET}\nI am looking for a machine I could not find o
 /* stats (real counts from the data) */
 $('#statProducts').textContent = PRODUCTS.length; $('#statCats').textContent = CATS.length;
 $$('[data-stat="products"]').forEach(e => e.textContent = PRODUCTS.length); $$('[data-stat="cats"]').forEach(e => e.textContent = CATS.length);
+
+/* ============ HERO micro-interactions ============ */
+(function () {
+  // 1. the industry word turns like a dice to the next industry KHANEX supplies (similar lengths, so the line never jumps)
+  const INDUSTRIES = ['bakery', 'café', 'hotel', 'kitchen', 'pizzeria', 'canteen', 'factory'];
+  const dice = $('#heroDice'), cube = dice.querySelector('.dice-cube'), front = dice.querySelector('.dice-front'), next = dice.querySelector('.dice-next');
+  dice.querySelector('.dice-size').textContent = INDUSTRIES.reduce((a, b) => b.length > a.length ? b : a); // box as wide as the longest word
+  let w = 0;
+  if (!reduce) setInterval(() => {
+    if (document.hidden) return;
+    next.textContent = INDUSTRIES[(w + 1) % INDUSTRIES.length];
+    cube.classList.add('turn');
+    setTimeout(() => { w = (w + 1) % INDUSTRIES.length; front.textContent = INDUSTRIES[w]; cube.classList.remove('turn'); }, 720);
+  }, 2600);
+  // 2. machine counts count up once
+  if (!reduce) [['#statProducts', PRODUCTS.length], ['#statCats', CATS.length]].forEach(([sel, to]) => {
+    const el = $(sel), t0 = performance.now(), D = 1100;
+    const step = now => { const k = Math.min(1, (now - t0) / D); el.textContent = Math.round(to * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+  // 3. search box suggests real machine names while empty
+  const inp = $('#heroInput'), TIPS = ['spiral mixer', 'planetary mixer', 'gas deck oven', 'rotary rack oven', 'dough sheeter', 'bread slicer'];
+  let tip = 0;
+  if (!reduce) setInterval(() => { if (document.activeElement !== inp && !inp.value && !document.hidden) { tip = (tip + 1) % TIPS.length; inp.placeholder = `Try “${TIPS[tip]}”`; } }, 2600);
+  // 5. real machine photos float around the headline on large screens; click opens the machine
+  const HERO_FLOAT = [ // product name, distance of card centre from page centre (px, - = left), top %, size px, depth (parallax), tilt
+    ['Planetary Mixer 7\u00a0L',             -470, 12, 128, 1.2, -4],
+    ['Gas Deck Oven 2 Deck 6 Tray',         -520, 46, 144, .7,  3],
+    ['Bread Slicer 12\u00a0mm',              -450, 76, 116, 1.5, -2],
+    ['Spiral Dough Mixer 130\u00a0L',         480, 10, 124, 1.4,  4],
+    ['Rotary Rack Oven 84 Tray',            520, 44, 136, .8, -3],
+    ['Dough Sheeter 520\u00a0mm Floor Model',  455, 76, 126, 1.1, 2],
+  ];
+  const floatBox = $('#heroFloat');
+  floatBox.innerHTML = HERO_FLOAT.map(([name, x, y, size, depth, tilt], n) => {
+    const i = PRODUCTS.findIndex(p => p.name === name), p = PRODUCTS[i]; if (!p?.img) return '';
+    return `<div class="hf" data-depth="${depth}" style="left:clamp(${size / 2 + 12}px, calc(50% + ${x}px), calc(100% - ${size / 2 + 12}px));top:${y}%;width:${size}px;translate:-50% 0">
+      <div class="hf-in" style="--d:${5 + n % 3}s;--dl:${-n * .9}s;--r:${tilt * .4}deg">
+        <button data-detail="${i}" class="hf-card relative pointer-events-auto block w-full rounded-2xl bg-white p-2.5 border border-line shadow-[0_18px_40px_-26px_rgba(15,34,51,.5)]" style="rotate:${tilt}deg;transition-delay:${.25 + n * .12}s" aria-label="View ${p.name}">
+          <img src="${p.img}" alt="" class="block w-full aspect-square object-contain" loading="eager" draggable="false">
+          <span class="hf-tag absolute left-1/2 -bottom-3 -translate-x-1/2 whitespace-nowrap rounded-full bg-steel text-white px-2.5 py-1 text-[11px] font-semibold shadow">${p.badge} · View</span>
+        </button></div></div>`;
+  }).join('');
+  requestAnimationFrame(() => setTimeout(() => $$('.hf', floatBox).forEach(el => el.classList.add('show')), 60));
+  // hover delay should not apply after the entrance
+  setTimeout(() => $$('.hf-card', floatBox).forEach(c => c.style.transitionDelay = '0s'), 1400);
+  // 4. soft glow follows the mouse (desktop only); this transform adds to Tailwind's centring translate
+  const hero = $('#heroGlow').parentElement, glow = $('#heroGlow');
+  if (!reduce && matchMedia('(pointer: fine)').matches) {
+    const cards = $$('.hf', floatBox);
+    hero.addEventListener('mousemove', e => {
+      const r = hero.getBoundingClientRect(), dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5;
+      glow.style.transform = `translate(${dx * r.width * .25}px, ${(dy + .5) * r.height * .15}px)`;
+      cards.forEach(c => { const k = +c.dataset.depth; c.style.transform = `translate(${-dx * 26 * k}px, ${-dy * 20 * k}px)`; }); // cards drift away from the mouse, near ones more
+    });
+    hero.addEventListener('mouseleave', () => { glow.style.transform = ''; cards.forEach(c => c.style.transform = ''); });
+  }
+})();
 
 /* ============ CATEGORIES ============ */
 $('#catGrid').innerHTML = CATS.map(c => {
@@ -684,7 +946,7 @@ function openPanel(el) {
   document.body.style.overflow = 'hidden'; setTimeout(() => el.querySelector('[data-close]')?.focus(), 50);
 }
 function closePanel() {
-  if (!openEl) return; const el = openEl; openEl = null;
+  if (!openEl) return; const el = openEl; openEl = null; zoomOff();
   el.classList.remove('open'); $('#scrim').classList.remove('open'); document.body.style.overflow = '';
   setTimeout(() => { if (!el.classList.contains('open')) el.hidden = true; }, 320); lastFocus?.focus?.();
 }
@@ -701,14 +963,39 @@ function galleryHTML(p, n) {
   const main = ph.fit === 'cover'
     ? `<img src="${ph.src}" alt="${p.name}, photo ${n + 1}" class="absolute inset-0 w-full h-full object-cover" draggable="false">`
     : `<span class="absolute inset-0 bg-white"></span><img src="${ph.src}" alt="${p.name}" class="relative max-h-[88%] max-w-[88%] object-contain" draggable="false">`;
-  return main + `<span class="absolute left-4 top-4 md:left-6 md:top-6 rounded-full bg-steel text-white px-3 py-1 text-xs md:text-sm font-bold">${p.badge}</span>` + (many ? `
+  return main + `<span class="absolute left-4 top-4 md:left-6 md:top-6 rounded-full bg-steel text-white px-3 py-1 text-xs md:text-sm font-bold">${p.badge}</span><span data-zoom-hint class="zoom-hint absolute left-4 ${many ? 'bottom-16' : 'bottom-4'} items-center gap-1.5 rounded-full bg-white/90 backdrop-blur px-3 py-1 text-xs font-medium text-ink/70 pointer-events-none transition-opacity">${icon('zoom-in', 'w-3.5 h-3.5')}Hover to zoom</span>` + (many ? `
     <button data-gstep="-1" class="absolute left-3 top-1/2 -translate-y-1/2 grid place-items-center w-10 h-10 rounded-full bg-white/95 shadow-lg text-steel active:scale-95 transition" aria-label="Previous photo">${icon('chevron-left', 'w-5 h-5')}</button>
     <button data-gstep="1" class="absolute right-3 top-1/2 -translate-y-1/2 grid place-items-center w-10 h-10 rounded-full bg-white/95 shadow-lg text-steel active:scale-95 transition" aria-label="Next photo">${icon('chevron-right', 'w-5 h-5')}</button>
     <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 rounded-xl bg-white/85 backdrop-blur p-1.5">${p.imgs.map((x, k) => `<button data-gimg="${k}" class="w-12 h-9 md:w-14 md:h-10 rounded-lg overflow-hidden ring-2 ${k === n ? 'ring-flame' : 'ring-transparent opacity-70 hover:opacity-100'} transition" aria-label="Photo ${k + 1}"><img src="${x.src}" alt="" class="w-full h-full object-cover"></button>`).join('')}</div>` : '');
 }
-function showPhoto(n) { const p = PRODUCTS[current]; if (!p?.imgs) return; gIdx = (n + p.imgs.length) % p.imgs.length; $('#dMedia').innerHTML = galleryHTML(p, gIdx); refreshIcons(); }
+function showPhoto(n) { const p = PRODUCTS[current]; if (!p?.imgs) return; gIdx = (n + p.imgs.length) % p.imgs.length; $('#dMedia').innerHTML = galleryHTML(p, gIdx); refreshIcons(); zoomOff(); }
 $('#dMedia').addEventListener('click', e => { const st = e.target.closest('[data-gstep]'), th = e.target.closest('[data-gimg]'); if (st) showPhoto(gIdx + +st.dataset.gstep); if (th) showPhoto(+th.dataset.gimg); });
 let gx = null;
+/* Amazon-style hover zoom: lens on the photo, magnified view over the text side (desktop mouse only) */
+const ZOOM_OK = matchMedia('(min-width: 768px) and (pointer: fine)');
+function zoomOff() { $('#dZoom').classList.remove('on'); $('#dLens').classList.remove('on'); $('[data-zoom-hint]')?.classList.remove('opacity-0'); }
+$('#dMedia').addEventListener('mousemove', e => {
+  const p = PRODUCTS[current], ph = p?.imgs?.[gIdx], img = $('#dMedia > img');
+  if (!ZOOM_OK.matches || !ph || !img || !img.naturalWidth || e.target.closest('button')) return zoomOff();
+  const r = img.getBoundingClientRect(), nw = img.naturalWidth, nh = img.naturalHeight;
+  const sc = ph.fit === 'cover' ? Math.max(r.width / nw, r.height / nh) : Math.min(r.width / nw, r.height / nh);
+  const dw = nw * sc, dh = nh * sc, ox = r.left + (r.width - dw) / 2, oy = r.top + (r.height - dh) / 2;
+  const vis = { l: Math.max(ox, r.left), t: Math.max(oy, r.top), r: Math.min(ox + dw, r.right), b: Math.min(oy + dh, r.bottom) };
+  if (e.clientX < vis.l || e.clientX > vis.r || e.clientY < vis.t || e.clientY > vis.b) return zoomOff();
+  const pane = $('#dZoom'), W = pane.clientWidth, H = pane.clientHeight;
+  // lens covers at most ~45% of the visible photo, like Amazon; zoom = pane size / lens size
+  const Z = Math.min(6, Math.max(2, nw / dw * 1.3, W / (0.45 * (vis.r - vis.l)), H / (0.45 * (vis.b - vis.t)))), bw = dw * Z, bh = dh * Z;
+  const u = (e.clientX - ox) / dw, v = (e.clientY - oy) / dh;
+  const pos = (S, b, t) => b <= S ? (S - b) / 2 : Math.min(0, Math.max(S - b, S / 2 - t * b));
+  const bx = pos(W, bw, u), by = pos(H, bh, v);
+  pane.style.backgroundImage = `url("${ph.src}")`; pane.style.backgroundSize = `${bw}px ${bh}px`; pane.style.backgroundPosition = `${bx}px ${by}px`;
+  // lens = the part of the photo shown in the zoom pane
+  const wrap = $('#dMediaWrap').getBoundingClientRect(), lw = Math.min(W / Z, vis.r - vis.l), lh = Math.min(H / Z, vis.b - vis.t);
+  const lx = ox + (-bx / bw) * dw, ly = oy + (-by / bh) * dh, lens = $('#dLens');
+  Object.assign(lens.style, { width: `${lw}px`, height: `${lh}px`, left: `${Math.max(vis.l, Math.min(vis.r - lw, lx)) - wrap.left}px`, top: `${Math.max(vis.t, Math.min(vis.b - lh, ly)) - wrap.top}px` });
+  pane.classList.add('on'); lens.classList.add('on'); $('[data-zoom-hint]')?.classList.add('opacity-0');
+});
+$('#dMedia').addEventListener('mouseleave', zoomOff);
 $('#dMedia').addEventListener('touchstart', e => { gx = e.touches[0].clientX; }, { passive: true });
 $('#dMedia').addEventListener('touchend', e => { if (gx === null) return; const dx = e.changedTouches[0].clientX - gx; if (Math.abs(dx) > 40) showPhoto(gIdx + (dx < 0 ? 1 : -1)); gx = null; }, { passive: true });
 
@@ -723,9 +1010,11 @@ function showDetail(i) {
     <span class="relative grid place-items-center w-40 h-40 md:w-60 md:h-60 rounded-full bg-white text-steel shadow-[0_30px_60px_-24px_rgba(15,34,51,.45)]">${icon(c.icon, 'w-16 h-16 md:w-24 md:h-24')}</span>
     <span class="absolute left-4 top-4 md:left-6 md:top-6 rounded-full bg-steel text-white px-3 py-1 text-xs md:text-sm font-bold">${p.badge}</span>
     <span class="absolute bottom-4 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 rounded-full bg-white/90 backdrop-blur px-3 py-1.5 text-xs font-medium text-ink/70 whitespace-nowrap">${icon('camera', 'w-3.5 h-3.5')}Real photo coming soon</span>`;
-  $('#dSpecs').innerHTML = Object.entries(p.specs).map(([k, v]) => `<div class="rounded-2xl bg-mist p-3 md:p-3.5"><p class="text-[11px] font-medium uppercase tracking-wide text-ink/50">${k.replace('_', ' ')}</p><p class="mt-0.5 font-semibold text-sm leading-snug">${v}</p></div>`).join('');
+  const sp = Object.entries(p.specs);
+  $('#dMedia').classList.toggle('can-zoom', !!p.img); zoomOff();
+  $('#dSpecs').innerHTML = sp.map(([k, v], n) => `<div class="min-w-0 py-1.5 ${n < sp.length - (sp.length % 2 || 2) ? 'border-b border-line' : ''}"><dt class="text-[10px] font-medium uppercase tracking-wide text-ink/45">${k.replace('_', ' ')}</dt><dd class="text-[13px] font-semibold leading-snug line-clamp-2">${v}</dd></div>`).join('');
   const rel = PRODUCTS.map((x, j) => [x, j]).filter(([x, j]) => x.cat === p.cat && j !== i);
-  $('#dRelatedWrap').classList.toggle('hidden', !rel.length);
+  $('#dRelatedWrap').classList.toggle('md:block', rel.length > 0);
   $('#dRelated').innerHTML = rel.map(([x, j]) => `<button data-detail="${j}" class="shrink-0 inline-flex items-center gap-2 rounded-full border border-line pl-1.5 pr-3.5 py-1.5 text-sm font-medium hover:border-flame hover:text-flame transition-colors"><span class="rounded-full bg-steel text-white px-2 py-0.5 text-[10px] font-bold">${x.badge}</span>${x.name}</button>`).join('');
   $('#dWa').href = wa(`${GREET}\nPlease share the best price for: ${p.name}.\n\nName: \nCity: \nQuantity: \n\nThank you!`);
   $('#dBody').scrollTop = 0;

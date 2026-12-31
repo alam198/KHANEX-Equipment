@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KHANEX logo options</title>
+<meta name="claude:search" content="A logo proposal sheet for a bakery machine supplier, showing three logo concepts (a K monogram badge, a round seal and a wordmark) in two colour styles, Ocean Teal and Charcoal & Red. Each concept appears on white, reversed on a dark background, stacked, and at icon and favicon sizes. A brand identity board for choosing a logo."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Instrument+Sans:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#0f1c2a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Instrument Sans', system-ui, sans-serif; color: var(--ink); background: #f4f5f6; }
+  header { max-width: 1180px; margin: 0 auto; padding: 32px 20px 8px; }
+  h1 { font-family: Unbounded, sans-serif; font-size: 26px; margin: 0; letter-spacing: -.01em; }
+  header p { margin: 6px 0 0; color: #5b6670; }
+  section { max-width: 1180px; margin: 0 auto; padding: 22px 20px; }
+  h2 { font-family: Unbounded, sans-serif; font-size: 17px; margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
+  h2 i { display: inline-flex; gap: 4px; } h2 i b { width: 16px; height: 16px; border-radius: 50%; display: block; border: 1px solid #0001; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+  .card { border-radius: 20px; overflow: hidden; background: #fff; border: 1px solid #e3e6ea; }
+  .stage { height: 170px; display: grid; place-items: center; padding: 18px; }
+  .stage svg { max-width: 100%; height: auto; }
+  .cap { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; font-size: 13px; font-weight: 600; border-top: 1px solid #eef0f2; }
+  .cap span { color: #7b8690; font-weight: 500; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; }
+  .marks { display: flex; gap: 18px; align-items: flex-end; justify-content: center; }
+  .note { max-width: 1180px; margin: 0 auto; padding: 8px 20px 40px; color: #5b6670; font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>KHANEX logo options</h1>
+  <p>3 concepts × 2 colour styles. Each shown on light, on dark, as an icon, and at app/favicon size. Classic, modern, simple.</p>
+</header>
+<main id="app"></main>
+<p class="note">Concept A · Badge: K monogram in a rounded square, the lower leg in the accent colour (like a flame / mixer arm). Concept B · Seal: K inside a ring, a classic round stamp that also reads as a mixer bowl seen from above. Concept C · Wordmark: the name alone, with the X split in two colours. Fonts: Unbounded (same as the website headings). Tell me the concept + colour you like and I will make the final files (SVG + PNG, outlined text) and put it on the site.</p>
+<script>
+const PALETTES = {
+  teal:     { name: 'Ocean Teal',     dark: '#0b2e33', accent: '#0d9488', tint: '#e6f6f4' },
+  charcoal: { name: 'Charcoal & Red', dark: '#1b1b1d', accent: '#d62839', tint: '#fdecee' },
+};
+const FONT = "font-family:Unbounded,sans-serif";
+// K monogram on a 64×64 grid: bar + upper arm in `main`, lower leg in `acc`
+const K = (main, acc) => `<rect x="17" y="13" width="9" height="38" rx="1.5" fill="${main}"/>
+  <path d="M25 31 41 13h11L30.5 36.5z" fill="${main}"/><path d="M30 29.5 52 51H40.5L25 36z" fill="${acc}"/>`;
+const ICONS = {
+  A: (p, onDark) => `<rect width="64" height="64" rx="15" fill="${onDark ? '#fff' : p.dark}"/>${K(onDark ? p.dark : '#fff', p.accent)}`,
+  B: (p, onDark) => `<circle cx="32" cy="32" r="29" fill="none" stroke="${p.accent}" stroke-width="4"/><circle cx="32" cy="32" r="23.5" fill="none" stroke="${onDark ? '#ffffff55' : p.dark + '33'}" stroke-width="1.2"/>
+    <g transform="translate(32 32) scale(.62) translate(-34.5 -32)">${K(onDark ? '#fff' : p.dark, p.accent)}</g>`,
+};
+function lockup(c, p, onDark) {
+  const txt = onDark ? '#fff' : p.dark, sub = onDark ? '#ffffffb3' : p.dark + 'b3';
+  if (c === 'C') return `<svg viewBox="0 0 300 70" width="300" role="img" aria-label="KHANEX Equipment">
+    <text x="0" y="44" style="${FONT};font-weight:700;font-size:44px;letter-spacing:-1px" fill="${txt}">KHANE</text>
+    <g data-x transform="translate(222 11)"><path d="M0 0h11l25 33H25z" fill="${txt}"/><path d="M25 0h11L11 33H0z" fill="${p.accent}"/></g>
+    <rect x="1" y="55" width="40" height="3" rx="1.5" fill="${p.accent}"/>
+    <text x="50" y="59" style="font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:10.5px;letter-spacing:3.2px" fill="${sub}">EQUIPMENT PVT. LTD.</text></svg>`;
+  return `<svg viewBox="0 0 300 70" width="300" role="img" aria-label="KHANEX Equipment">
+    <svg x="0" y="3" width="64" height="64" viewBox="0 0 64 64">${ICONS[c](p, onDark)}</svg>
+    <text x="78" y="40" style="${FONT};font-weight:700;font-size:32px;letter-spacing:-.5px" fill="${txt}">KHANEX</text>
+    <text x="79" y="57" style="font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:9.6px;letter-spacing:2.9px" fill="${sub}">EQUIPMENT PVT. LTD.</text></svg>`;
+}
+function stacked(c, p) {
+  return `<svg viewBox="0 0 200 130" width="190"><svg x="70" y="0" width="60" height="60" viewBox="0 0 64 64">${ICONS[c](p, false)}</svg>
+    <text x="100" y="98" text-anchor="middle" style="${FONT};font-weight:700;font-size:28px" fill="${p.dark}">KHANEX</text>
+    <text x="100" y="118" text-anchor="middle" style="font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:9.5px;letter-spacing:3px" fill="${p.dark}b3">EQUIPMENT PVT. LTD.</text></svg>`;
+}
+function iconSizes(c, p) {
+  if (c === 'C') {
+    const m = s => `<svg width="${s}" height="${s}" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="${p.dark}"/><g transform="translate(14 15)"><path d="M0 0h11l25 33H25z" fill="#fff" transform="scale(1 1.03)"/><path d="M25 0h11L11 33H0z" fill="${p.accent}" transform="scale(1 1.03)"/></g></svg>`;
+    return `<div class="marks">${m(96)}${m(48)}${m(32)}${m(16)}</div>`;
+  }
+  return `<div class="marks">${[96, 48, 32, 16].map(s => `<svg width="${s}" height="${s}" viewBox="0 0 64 64">${ICONS[c](p, false)}</svg>`).join('')}</div>`;
+}
+const card = (stageBg, inner, title, sub) => `<div class="card"><div class="stage" style="background:${stageBg}">${inner}</div><div class="cap">${title}<span>${sub}</span></div></div>`;
+// ?p=teal or ?p=charcoal shows one colour style only (used to export images)
+const only = new URLSearchParams(location.search).get('p');
+if (only) document.querySelector('.note').remove();
+document.getElementById('app').innerHTML = Object.entries(PALETTES).filter(([k]) => !only || k === only).map(([, p]) => p).map(p => `<section>
+  <h2><i><b style="background:${p.dark}"></b><b style="background:${p.accent}"></b><b style="background:${p.tint}"></b></i>${p.name}</h2>
+  <div class="grid">${['A', 'B', 'C'].map(c => {
+    const label = { A: 'A · Badge', B: 'B · Seal', C: 'C · Wordmark' }[c];
+    return card('#fff', lockup(c, p, false), label, 'on white')
+      + card(p.dark, lockup(c, p, true), label, 'reversed')
+      + card(p.tint, c === 'C' ? lockup(c, p, false) : stacked(c, p), label, c === 'C' ? 'on tint' : 'stacked')
+      + card('#fff', iconSizes(c, p), label, 'icon · 96 / 48 / 32 / 16 px');
+  }).join('')}</div></section>`).join('');
+// place the split X right after "KHANE" once the font has loaded
+document.fonts.ready.then(() => document.querySelectorAll('[data-x]').forEach(g => {
+  const t = g.parentNode.querySelector('text'); const b = t.getBBox();
+  g.setAttribute('transform', `translate(${b.x + b.width + 1.5} 11)`);
+}));
+</script>
+</body>
+</html>
